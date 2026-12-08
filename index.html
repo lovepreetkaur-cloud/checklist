@@ -223,8 +223,8 @@
       box-shadow: 0 2px 6px rgba(37, 99, 235, 0.3);
     }
 
-    /* Scratchpad Area */
-    .scratchpad-card {
+    /* Sticky Notes Board (Replaces wide Scratchpad) */
+    .sticky-board-card {
       background: #fffbeb;
       border: 2px dashed #f59e0b;
       border-radius: 14px;
@@ -232,31 +232,115 @@
       margin-bottom: 20px;
     }
 
-    .scratchpad-card h3 {
-      margin: 0 0 10px 0;
-      color: #b45309;
-      font-size: 16px;
-      font-weight: 800;
+    .sticky-board-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
       gap: 10px;
+      margin-bottom: 12px;
     }
 
-    .scratchpad-input {
-      width: 100%;
-      border: 1.5px solid #fcd34d;
-      border-radius: 8px;
-      padding: 12px 14px;
-      font-size: 14px;
-      font-family: inherit;
-      box-sizing: border-box;
-      resize: vertical;
-      min-height: 60px;
-      background: #ffffff;
+    .sticky-board-header h3 {
+      margin: 0;
+      color: #b45309;
+      font-size: 16px;
+      font-weight: 800;
     }
-    .scratchpad-input:focus { outline: none; border-color: #d97706; box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.15); }
+
+    .add-sticky-btn {
+      background: #f59e0b;
+      color: #ffffff;
+      border: none;
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-weight: 800;
+      font-size: 13px;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .add-sticky-btn:hover { background: #d97706; }
+
+    .sticky-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 14px;
+    }
+
+    .sticky-note {
+      background: #fef08a;
+      border: 1px solid #fde047;
+      border-radius: 10px;
+      padding: 12px;
+      min-height: 155px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+      position: relative;
+      transition: transform 0.15s ease;
+    }
+
+    .sticky-note:hover { transform: translateY(-2px); }
+    .sticky-note.color-pink { background: #fce7f3; border-color: #fbcfe8; }
+    .sticky-note.color-blue { background: #e0f2fe; border-color: #bae6fd; }
+    .sticky-note.color-green { background: #dcfce7; border-color: #bbf7d0; }
+
+    .sticky-note-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      gap: 4px;
+    }
+
+    .sticky-color-dots {
+      display: flex;
+      gap: 5px;
+    }
+
+    .color-dot-btn {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      border: 1px solid rgba(0,0,0,0.2);
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .sticky-textarea {
+      width: 100%;
+      flex: 1;
+      border: none;
+      background: transparent;
+      resize: none;
+      font-family: inherit;
+      font-size: 13.5px;
+      color: #1f2937;
+      line-height: 1.4;
+      outline: none;
+    }
+
+    .sticky-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 8px;
+      padding-top: 6px;
+      border-top: 1px dashed rgba(0,0,0,0.12);
+    }
+
+    .sticky-mini-btn {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 7px;
+      border-radius: 5px;
+      border: none;
+      background: rgba(255,255,255,0.75);
+      color: #374151;
+      cursor: pointer;
+    }
+    .sticky-mini-btn:hover { background: #ffffff; color: #111827; }
 
     /* Side-by-side Top Banners */
     .top-banner-grid {
@@ -335,6 +419,23 @@
 
     .filter-btn { padding: 7px 14px; border: 1px solid var(--border); border-radius: 20px; background: #f8fafc; font-size: 13px; font-weight: 700; cursor: pointer; color: var(--text-muted); transition: all 0.15s ease; }
     .filter-btn.active { background: var(--primary); color: white; border-color: var(--primary); box-shadow: 0 2px 6px rgba(37,99,235,0.25); }
+
+    .sort-btn {
+      padding: 7px 14px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 20px;
+      background: #ffffff;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      color: #1e293b;
+      transition: all 0.15s ease;
+    }
+    .sort-btn.due-active {
+      background: #fef3c7;
+      border-color: #f59e0b;
+      color: #b45309;
+    }
 
     .backup-row { display: flex; justify-content: flex-end; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
     .input-group { display: flex; gap: 10px; flex-wrap: wrap; }
@@ -415,7 +516,7 @@
 
     .task-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
     .task-info { flex: 1; }
-    .task-title { font-weight: 800; font-size: 17px; color: #0f172a; margin-bottom: 8px; line-height: 1.35; }
+    .task-title { font-weight: 800; font-size: 17px; color: #0f172a; margin-bottom: 8px; line-height: 1.35; display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
     .task-meta { font-size: 13px; color: #475569; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
     
     .drag-handle {
@@ -427,8 +528,27 @@
       border-radius: 4px;
       cursor: grab;
       user-select: none;
-      margin-left: 6px;
     }
+
+    /* Traffic Light Indicator Pill */
+    .traffic-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      user-select: none;
+      border: 1.5px solid transparent;
+      transition: all 0.15s ease;
+    }
+    .traffic-pill:hover { filter: brightness(0.95); transform: scale(1.02); }
+    .traffic-pill.tl-green { background: #dcfce7; color: #15803d; border-color: #86efac; }
+    .traffic-pill.tl-amber { background: #fef3c7; color: #b45309; border-color: #fcd34d; }
+    .traffic-pill.tl-red   { background: #fee2e2; color: #991b1b; border-color: #fca5a5; }
+    .traffic-pill.tl-done  { background: #f1f5f9; color: #64748b; border-color: #cbd5e1; text-decoration: line-through; }
 
     .class-tag { padding: 3px 10px; border-radius: 6px; font-size: 12px; font-weight: 800; color: #ffffff; letter-spacing: 0.3px; }
     .class-tag.tag-class-13 { background: var(--color-eng-13); }
@@ -447,7 +567,48 @@
 
     .quick-actions-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
 
-    .task-notes-area { margin-top: 12px; padding-top: 10px; border-top: 1px dashed #cbd5e1; }
+    /* Activity Stamp Chips (Deletable & Editable!) */
+    .stamps-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .stamp-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      color: #334155;
+      padding: 3px 9px;
+      border-radius: 14px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .stamp-chip.stamp-chased { background: #f3e8ff; border-color: #d8b4fe; color: #6b21a8; }
+    .stamp-chip.stamp-seqta  { background: #dcfce7; border-color: #86efac; color: #15803d; }
+    .stamp-chip.stamp-email  { background: #e0f2fe; border-color: #7dd3fc; color: #0369a1; }
+    .stamp-chip.stamp-call   { background: #fef3c7; border-color: #fcd34d; color: #b45309; }
+
+    .stamp-chip-text { cursor: pointer; }
+    .stamp-chip-text:hover { text-decoration: underline; }
+
+    .stamp-chip-del {
+      background: none;
+      border: none;
+      color: #64748b;
+      font-weight: 900;
+      cursor: pointer;
+      padding: 0 2px;
+      font-size: 12px;
+      line-height: 1;
+    }
+    .stamp-chip-del:hover { color: #ef4444; }
+
+    .task-notes-area { margin-top: 10px; padding-top: 10px; border-top: 1px dashed #cbd5e1; }
     .notes-input { width: 100%; border: 1px solid #cbd5e1; border-radius: 8px; padding: 10px; font-size: 14px; font-family: inherit; box-sizing: border-box; resize: vertical; min-height: 42px; background: #f8fafc; color: #0f172a; }
     .notes-input:focus { background: #ffffff; border-color: var(--primary); outline: none; box-shadow: 0 0 0 3px rgba(37,99,235,0.12); }
 
@@ -459,13 +620,6 @@
     .chase-btn:hover { background: #e9d5ff; }
     .stamp-btn { background: #dcfce7; color: #15803d; font-weight: 700; }
     .stamp-btn:hover { background: #bbf7d0; }
-    .urgent-toggle-btn { background: #fee2e2; color: #991b1b; font-weight: 800; }
-    .waiting-toggle-btn { background: #f3e8ff; color: #6b21a8; font-weight: 800; }
-
-    .chip { padding: 6px 14px; border-radius: 20px; font-size: 13px; font-weight: 800; cursor: pointer; user-select: none; display: inline-block; text-align: center; min-width: 100px; }
-    .chip.in-progress { background: var(--progress-bg); color: var(--progress-text); border: 1px solid var(--progress-border); }
-    .chip.completed { background: var(--completed-bg); color: var(--completed-text); border: 1px solid var(--completed-border); text-decoration: line-through; opacity: 0.75; }
-    .chip.not-started { background: var(--notstarted-bg); color: var(--notstarted-text); border: 1px solid #d1d5db; }
 
     @media print {
       body { background: #ffffff; padding: 0; }
@@ -489,7 +643,7 @@
   </div>
 </div>
 
-<!-- Clean Inline Edit Modal (Replaces browser prompt()) -->
+<!-- Clean Inline Edit Modal -->
 <div class="modal-overlay" id="edit-modal" style="display: none;" onclick="if(event.target===this) closeEditModal()">
   <div class="modal-card">
     <h2>✏️ Edit Task</h2>
@@ -550,7 +704,7 @@
       <div class="header-role-pills">
         <span class="role-pill pta" onclick="quickFilterFromHeader('PTA')">🌱 PTA: <span id="count-pta">0</span></span>
         <span class="role-pill eng" onclick="quickFilterFromHeader('English')">📚 English: <span id="count-eng">0</span></span>
-        <span class="role-pill dhoy" onclick="quickFilterFromHeader('DHOY')">🏫 DHoY: <span id="count-dhoy">0</span></span>
+        <span class="role-pill dhoy" onclick="quickFilterFromHeader('DHOY')">🏫 DHOY: <span id="count-dhoy">0</span></span>
         <span class="role-pill house" onclick="quickFilterFromHeader('House')">🏆 House: <span id="count-house">0</span></span>
       </div>
     </div>
@@ -577,21 +731,13 @@
     </div>
   </div>
 
-  <!-- Quick Scratchpad Area -->
-  <div class="scratchpad-card" id="scratchpad-section">
-    <h3>
-      <span>📌 Quick Scratchpad (Unsorted Notes)</span>
-      <div>
-        <button class="action-btn snooze-btn" onclick="convertScratchpadToTask()">+ Convert Selected to Task</button>
-        <button class="action-btn" onclick="clearScratchpad()">Clear Note</button>
-      </div>
-    </h3>
-    <textarea 
-      id="scratchpad-text" 
-      class="scratchpad-input" 
-      placeholder="Type any quick thoughts, phone numbers, or raw notes here. Auto-saves to cloud..."
-      oninput="debouncedSaveScratchpad()"
-    ></textarea>
+  <!-- Sticky Notes Board (Cloud-Synced Squares) -->
+  <div class="sticky-board-card" id="scratchpad-section">
+    <div class="sticky-board-header">
+      <h3>📌 Sticky Notes Board (Synced Across Devices)</h3>
+      <button class="add-sticky-btn" onclick="addStickyNote()">+ New Sticky Note</button>
+    </div>
+    <div class="sticky-grid" id="sticky-grid"></div>
   </div>
 
   <!-- Side-by-Side Top Alert Banners -->
@@ -602,7 +748,7 @@
     </div>
 
     <div class="waiting-banner" id="waiting-banner" style="display:none;">
-      <h3 style="color: #6b21a8;">⏳ Waiting On Others (<span id="waiting-count">0</span>)</h3>
+      <h3 style="color: #6b21a8;">🟡 Waiting On Others (<span id="waiting-count">0</span>)</h3>
       <div id="waiting-container"></div>
     </div>
 
@@ -640,8 +786,7 @@
     <div class="affirmation-card" id="affirmations-section">
       <h3>🌟 Weekly Student Affirmations</h3>
       <div class="input-group">
-        <input type="text" id="aff-name" placeholder="Student Name & Class (e.g. Amelia 4H)" />
-        <input type="text" id="aff-reason" placeholder="Reason for Affirmation..." />
+        <input type="text" id="aff-single-input" placeholder="Type student name, class & reason in one row (e.g. Amelia 4H — helped new student)..." onkeydown="if(event.key==='Enter') addAffirmation()" />
         <button onclick="addAffirmation()">+ Add</button>
       </div>
       <div class="affirmation-list" id="affirmation-list"></div>
@@ -687,6 +832,7 @@
       <button class="filter-btn" id="btn-filter-English" onclick="setFilter('English', this)">English</button>
       <button class="filter-btn" id="btn-filter-DHOY" onclick="setFilter('DHOY', this)">DHOY F.1</button>
       <button class="filter-btn" id="btn-filter-House" onclick="setFilter('House', this)">Morrison House</button>
+      <button class="sort-btn" id="btn-sort-toggle" onclick="toggleSortMode()">↕️ Order: Manual</button>
     </div>
     <div class="backup-row">
       <button class="action-btn" onclick="toggleShowCompleted()">📁 <span id="archive-toggle-text">Show Completed / Archive</span></button>
@@ -700,7 +846,7 @@
   <!-- Priority Alert Section -->
   <div id="urgent-section" style="display: none;">
     <div class="section-title" style="color: var(--urgent-border);">
-      🚨 Urgent & Priority Items
+      🔴 Urgent & Priority Items
     </div>
     <div id="urgent-container" class="tasks-grid-container" data-role="urgent"></div>
   </div>
@@ -833,18 +979,26 @@
   let currentWeekView = detectCurrentWeek();
   let currentFocusMode = sessionStorage.getItem('dash_focus_mode') || 'ALL';
   let currentFilter = sessionStorage.getItem('dash_filter') || 'ALL';
+  let sortMode = sessionStorage.getItem('dash_sort_mode') || 'manual'; // 'manual' | 'due'
   let showCompleted = sessionStorage.getItem('dash_show_completed') === 'true';
   let draggedTaskId = null;
   let searchTimer = null;
   let notesSaveTimer = null;
-  let scratchpadSaveTimer = null;
+  let stickySaveTimers = {};
 
-  // Empty array so no personal info is hardcoded in public HTML source
   const initialTasks = [];
 
   let tasks = JSON.parse(localStorage.getItem('teacher_dashboard_tasks_v17')) || initialTasks;
   let affirmations = JSON.parse(localStorage.getItem('teacher_dashboard_affs_v17')) || [];
-  let scratchpadNote = localStorage.getItem('teacher_dashboard_scratchpad') || '';
+  let stickyNotes = JSON.parse(localStorage.getItem('teacher_dashboard_stickies_v1')) || [];
+
+  // Migrate legacy plain-text scratchpad if user had one saved
+  const legacyPad = localStorage.getItem('teacher_dashboard_scratchpad');
+  if (legacyPad && legacyPad.trim() && stickyNotes.length === 0) {
+    stickyNotes.push({ id: Date.now(), text: legacyPad.trim(), color: 'yellow' });
+    localStorage.setItem('teacher_dashboard_stickies_v1', JSON.stringify(stickyNotes));
+    localStorage.removeItem('teacher_dashboard_scratchpad');
+  }
 
   function formatDateShort(dateStr) {
     if (!dateStr) return '';
@@ -891,7 +1045,28 @@
     if (btn) setFilter(role, btn);
   }
 
-  // --- Supabase Sync Functions (Single-Row Upserts + Multi-Table Cloud Sync) ---
+  // --- Sort Toggle (Manual / Created Order vs Due Date) ---
+
+  function toggleSortMode() {
+    sortMode = sortMode === 'manual' ? 'due' : 'manual';
+    sessionStorage.setItem('dash_sort_mode', sortMode);
+    updateSortButtonUI();
+    render();
+  }
+
+  function updateSortButtonUI() {
+    const btn = document.getElementById('btn-sort-toggle');
+    if (!btn) return;
+    if (sortMode === 'due') {
+      btn.innerText = '📅 Order: Due Date (Urgent First)';
+      btn.classList.add('due-active');
+    } else {
+      btn.innerText = '↕️ Order: Manual / Created';
+      btn.classList.remove('due-active');
+    }
+  }
+
+  // --- Supabase Sync Functions (Tasks, Sticky Notes & Affirmations) ---
 
   async function loadAllFromSupabase() {
     updateDbStatusUI('connecting', 'Syncing...');
@@ -908,16 +1083,22 @@
         localStorage.setItem('teacher_dashboard_tasks_v17', JSON.stringify(tasks));
       }
 
-      // 2. Load Scratchpad (if 'scratchpad' table exists in Supabase)
-      const { data: padData, error: padError } = await supabaseClient.from('scratchpad').select('content').eq('id', 1).maybeSingle();
-      if (!padError && padData) {
-        scratchpadNote = padData.content || '';
-        localStorage.setItem('teacher_dashboard_scratchpad', scratchpadNote);
-        loadScratchpad();
+      // 2. Load Sticky Notes (from sticky_notes table)
+      const { data: stickyData, error: stickyError } = await supabaseClient
+        .from('sticky_notes')
+        .select('*')
+        .order('id', { ascending: true });
+      if (!stickyError && stickyData) {
+        stickyNotes = stickyData;
+        localStorage.setItem('teacher_dashboard_stickies_v1', JSON.stringify(stickyNotes));
+        renderStickyNotes();
       }
 
-      // 3. Load Affirmations (if 'affirmations' table exists in Supabase)
-      const { data: affData, error: affError } = await supabaseClient.from('affirmations').select('*');
+      // 3. Load Affirmations (from affirmations table)
+      const { data: affData, error: affError } = await supabaseClient
+        .from('affirmations')
+        .select('*')
+        .order('id', { ascending: true });
       if (!affError && affData) {
         affirmations = affData;
         localStorage.setItem('teacher_dashboard_affs_v17', JSON.stringify(affirmations));
@@ -945,6 +1126,28 @@
         }
         localStorage.setItem('teacher_dashboard_tasks_v17', JSON.stringify(tasks));
         render();
+      })
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'sticky_notes' }, (payload) => {
+        if (payload.eventType === 'INSERT' || payload.eventType === 'UPDATE') {
+          const idx = stickyNotes.findIndex(n => n.id === payload.new.id);
+          if (idx !== -1) stickyNotes[idx] = payload.new;
+          else stickyNotes.push(payload.new);
+        } else if (payload.eventType === 'DELETE') {
+          stickyNotes = stickyNotes.filter(n => n.id !== payload.old.id);
+        }
+        localStorage.setItem('teacher_dashboard_stickies_v1', JSON.stringify(stickyNotes));
+        renderStickyNotes();
+      })
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'affirmations' }, (payload) => {
+        if (payload.eventType === 'INSERT' || payload.eventType === 'UPDATE') {
+          const idx = affirmations.findIndex(a => a.id === payload.new.id);
+          if (idx !== -1) affirmations[idx] = payload.new;
+          else affirmations.push(payload.new);
+        } else if (payload.eventType === 'DELETE') {
+          affirmations = affirmations.filter(a => a.id !== payload.old.id);
+        }
+        localStorage.setItem('teacher_dashboard_affs_v17', JSON.stringify(affirmations));
+        renderAffirmations();
       })
       .subscribe();
   }
@@ -984,41 +1187,72 @@
     }
   }
 
-  // --- Scratchpad ---
+  // --- Sticky Notes Board (Square Cards Synced to Supabase) ---
 
-  function loadScratchpad() { document.getElementById('scratchpad-text').value = scratchpadNote; }
-  
-  async function saveScratchpad() {
-    scratchpadNote = document.getElementById('scratchpad-text').value;
-    localStorage.setItem('teacher_dashboard_scratchpad', scratchpadNote);
+  async function addStickyNote() {
+    const note = { id: Date.now(), text: '', color: 'yellow' };
+    stickyNotes.push(note);
+    localStorage.setItem('teacher_dashboard_stickies_v1', JSON.stringify(stickyNotes));
+    renderStickyNotes();
+
+    setTimeout(() => {
+      const el = document.getElementById(`sticky-ta-${note.id}`);
+      if (el) el.focus();
+    }, 30);
+
     try {
-      await supabaseClient.from('scratchpad').upsert({ id: 1, content: scratchpadNote }, { onConflict: 'id' });
-    } catch (e) { /* Fails silently if table not created yet */ }
+      const { error } = await supabaseClient.from('sticky_notes').upsert(note, { onConflict: 'id' });
+      if (!error) updateDbStatusUI('connected', 'DB Connected');
+    } catch (e) {}
   }
 
-  function debouncedSaveScratchpad() {
-    clearTimeout(scratchpadSaveTimer);
-    scratchpadSaveTimer = setTimeout(saveScratchpad, 500);
+  function updateStickyText(id, val) {
+    const note = stickyNotes.find(n => n.id === id);
+    if (!note) return;
+    note.text = val;
+    localStorage.setItem('teacher_dashboard_stickies_v1', JSON.stringify(stickyNotes));
+
+    clearTimeout(stickySaveTimers[id]);
+    stickySaveTimers[id] = setTimeout(async () => {
+      try {
+        const { error } = await supabaseClient.from('sticky_notes').upsert(note, { onConflict: 'id' });
+        if (!error) updateDbStatusUI('connected', 'DB Connected');
+      } catch (e) {}
+    }, 500);
   }
 
-  function clearScratchpad() {
-    if (confirm("Clear your quick scratchpad notes?")) {
-      scratchpadNote = '';
-      document.getElementById('scratchpad-text').value = '';
-      saveScratchpad();
-    }
+  async function changeStickyColor(id, color) {
+    const note = stickyNotes.find(n => n.id === id);
+    if (!note) return;
+    note.color = color;
+    localStorage.setItem('teacher_dashboard_stickies_v1', JSON.stringify(stickyNotes));
+    renderStickyNotes();
+
+    try {
+      await supabaseClient.from('sticky_notes').upsert(note, { onConflict: 'id' });
+    } catch (e) {}
   }
 
-  function convertScratchpadToTask() {
-    const textarea = document.getElementById('scratchpad-text');
-    const selectedText = textarea.value.substring(textarea.selectionStart, textarea.selectionEnd).trim() || textarea.value.trim();
-    if (!selectedText) {
-      alert("Please type or highlight a note in the scratchpad to convert!");
+  async function deleteStickyNote(id) {
+    stickyNotes = stickyNotes.filter(n => n.id !== id);
+    localStorage.setItem('teacher_dashboard_stickies_v1', JSON.stringify(stickyNotes));
+    renderStickyNotes();
+
+    try {
+      await supabaseClient.from('sticky_notes').delete().eq('id', id);
+    } catch (e) {}
+  }
+
+  function convertStickyToTask(id) {
+    const note = stickyNotes.find(n => n.id === id);
+    if (!note || !note.text.trim()) {
+      alert("Write something on the sticky note first!");
       return;
     }
+    const lines = note.text.trim().split('\n');
     const newTask = {
       id: Date.now(),
-      title: selectedText.split('\n')[0],
+      title: lines[0],
       role: 'DHOY',
       subClass: '',
       workType: 'Admin & Paperwork',
@@ -1028,36 +1262,180 @@
       date: todayStr,
       createdDate: todayStr,
       status: 'not-started',
-      notes: selectedText
+      notes: lines.length > 1 ? lines.slice(1).join('\n') : ''
     };
     tasks.push(newTask);
     syncSingleTaskToSupabase(newTask);
-    if (confirm("Task created! Clear converted text from scratchpad?")) {
-      textarea.value = '';
-      saveScratchpad();
+    deleteStickyNote(id);
+  }
+
+  function renderStickyNotes() {
+    const grid = document.getElementById('sticky-grid');
+    if (!grid) return;
+    grid.innerHTML = '';
+
+    if (stickyNotes.length === 0) {
+      grid.innerHTML = '<div style="font-size:13px; color:#92400e; grid-column: 1 / -1;">No sticky notes yet. Click <strong>+ New Sticky Note</strong> to pop up a quick square note.</div>';
+      return;
     }
+
+    stickyNotes.forEach(note => {
+      const card = document.createElement('div');
+      card.className = `sticky-note color-${note.color || 'yellow'}`;
+      card.innerHTML = `
+        <div class="sticky-note-top">
+          <div class="sticky-color-dots">
+            <button class="color-dot-btn" style="background:#fef08a;" title="Yellow" onclick="changeStickyColor(${note.id}, 'yellow')"></button>
+            <button class="color-dot-btn" style="background:#fce7f3;" title="Pink" onclick="changeStickyColor(${note.id}, 'pink')"></button>
+            <button class="color-dot-btn" style="background:#e0f2fe;" title="Blue" onclick="changeStickyColor(${note.id}, 'blue')"></button>
+            <button class="color-dot-btn" style="background:#dcfce7;" title="Green" onclick="changeStickyColor(${note.id}, 'green')"></button>
+          </div>
+          <button class="sticky-mini-btn" title="Delete sticky" onclick="deleteStickyNote(${note.id})">✕</button>
+        </div>
+        <textarea 
+          id="sticky-ta-${note.id}"
+          class="sticky-textarea" 
+          placeholder="Jot quick thought..."
+          oninput="updateStickyText(${note.id}, this.value)"
+        >${escapeHtml(note.text || '')}</textarea>
+        <div class="sticky-actions">
+          <button class="sticky-mini-btn" onclick="convertStickyToTask(${note.id})">→ Make Task</button>
+        </div>
+      `;
+      grid.appendChild(card);
+    });
+  }
+
+  // --- Deletable & Editable Activity Stamps (Stored inside task.notes cleanly) ---
+
+  function parseStampsAndNotes(rawNotes) {
+    const lines = (rawNotes || '').split('\n');
+    const stamps = [];
+    const freeLines = [];
+
+    lines.forEach(line => {
+      const trimmed = line.trim();
+      const match = trimmed.match(/^\[(.+?) @ (.+?)\]$/);
+      if (match) {
+        stamps.push({ raw: trimmed, label: match[1], date: match[2] });
+      } else {
+        freeLines.push(line);
+      }
+    });
+
+    return {
+      stamps,
+      cleanNotes: freeLines.join('\n').replace(/^\n+|\n+$/g, '')
+    };
+  }
+
+  function rebuildRawNotes(stamps, cleanNotes) {
+    const stampBlock = stamps.map(s => `[${s.label} @ ${s.date}]`).join('\n');
+    if (stampBlock && cleanNotes) return `${cleanNotes}\n${stampBlock}`;
+    return stampBlock || cleanNotes || '';
   }
 
   function appendStamp(id, stampText) {
     const task = tasks.find(t => t.id === id);
-    if (task) {
-      const dateTag = formatDateShort(todayStr);
-      task.notes = (task.notes || '') + `\n[${stampText} @ ${dateTag}]`;
-      syncSingleTaskToSupabase(task);
-    }
+    if (!task) return;
+    const { stamps, cleanNotes } = parseStampsAndNotes(task.notes);
+    stamps.push({ label: stampText, date: formatDateShort(todayStr) });
+    task.notes = rebuildRawNotes(stamps, cleanNotes);
+    syncSingleTaskToSupabase(task);
   }
 
   function chaseTask(id) {
     const task = tasks.find(t => t.id === id);
-    if (task) {
-      const dateTag = formatDateShort(todayStr);
-      task.notes = (task.notes || '') + `\n[Chased @ ${dateTag}]`;
-      const baseDate = task.date ? parseLocalDate(task.date) : new Date();
-      baseDate.setDate(baseDate.getDate() + 3);
-      task.date = `${baseDate.getFullYear()}-${String(baseDate.getMonth() + 1).padStart(2, '0')}-${String(baseDate.getDate()).padStart(2, '0')}`;
-      syncSingleTaskToSupabase(task);
-    }
+    if (!task) return;
+    const { stamps, cleanNotes } = parseStampsAndNotes(task.notes);
+    stamps.push({ label: 'Chased', date: formatDateShort(todayStr) });
+    task.notes = rebuildRawNotes(stamps, cleanNotes);
+
+    const baseDate = task.date ? parseLocalDate(task.date) : new Date();
+    baseDate.setDate(baseDate.getDate() + 3);
+    task.date = `${baseDate.getFullYear()}-${String(baseDate.getMonth() + 1).padStart(2, '0')}-${String(baseDate.getDate()).padStart(2, '0')}`;
+    syncSingleTaskToSupabase(task);
   }
+
+  function deleteStamp(id, stampIdx) {
+    const task = tasks.find(t => t.id === id);
+    if (!task) return;
+    const { stamps, cleanNotes } = parseStampsAndNotes(task.notes);
+    stamps.splice(stampIdx, 1);
+    task.notes = rebuildRawNotes(stamps, cleanNotes);
+    syncSingleTaskToSupabase(task);
+  }
+
+  function editStamp(id, stampIdx) {
+    const task = tasks.find(t => t.id === id);
+    if (!task) return;
+    const { stamps, cleanNotes } = parseStampsAndNotes(task.notes);
+    const target = stamps[stampIdx];
+    if (!target) return;
+
+    const updated = prompt("Edit stamp label & date:", `${target.label} @ ${target.date}`);
+    if (updated === null) return;
+    const trimmed = updated.trim();
+    if (!trimmed) {
+      stamps.splice(stampIdx, 1);
+    } else if (trimmed.includes('@')) {
+      const parts = trimmed.split('@');
+      target.label = parts[0].trim();
+      target.date = parts.slice(1).join('@').trim();
+    } else {
+      target.label = trimmed;
+    }
+    task.notes = rebuildRawNotes(stamps, cleanNotes);
+    syncSingleTaskToSupabase(task);
+  }
+
+  // --- Traffic Light System (Replaces Waiting / Un-Waiting / Urgent clutter) ---
+  // Cycle:
+  // 1) 'green' (On Track: isWaitingOn=false, isUrgent=false, status!='completed')
+  // 2) 'amber' (Waiting On Others: isWaitingOn=true, isUrgent=false)
+  // 3) 'red'   (Urgent / Blocked: isUrgent=true)
+  // 4) 'done'  (Completed: status='completed')
+
+  function getTrafficState(task) {
+    if (task.status === 'completed') return 'done';
+    if (task.isUrgent) return 'red';
+    if (task.isWaitingOn) return 'amber';
+    return 'green';
+  }
+
+  function cycleTrafficLight(id) {
+    const task = tasks.find(t => t.id === id);
+    if (!task) return;
+
+    const current = getTrafficState(task);
+    if (current === 'green') {
+      // Green -> Amber (Waiting)
+      task.isWaitingOn = true;
+      task.isUrgent = false;
+      if (task.status === 'not-started') task.status = 'in-progress';
+    } else if (current === 'amber') {
+      // Amber -> Red (Urgent)
+      task.isWaitingOn = false;
+      task.isUrgent = true;
+      if (task.status === 'not-started') task.status = 'in-progress';
+    } else if (current === 'red') {
+      // Red -> Done (Completed)
+      task.isWaitingOn = false;
+      task.isUrgent = false;
+      task.status = 'completed';
+      task.completedDate = todayStr;
+    } else {
+      // Done -> Green (On Track)
+      task.isWaitingOn = false;
+      task.isUrgent = false;
+      task.status = 'in-progress';
+      task.completedDate = null;
+    }
+
+    syncSingleTaskToSupabase(task);
+  }
+
+  // --- School Events & Timetable ---
 
   const schoolEvents = [
     { date: "2026-10-05", title: "SWT Meeting / Coffee Meeting F.1 & 2 / HKSSF Swimming" },
@@ -1212,21 +1590,22 @@
     }
   }
 
-  // --- Affirmations ---
+  // --- Single-Bar Affirmations (Cloud Synced) ---
 
   async function addAffirmation() {
-    const nameInput = document.getElementById('aff-name');
-    const reasonInput = document.getElementById('aff-reason');
-    if (!nameInput.value.trim()) return;
+    const singleInput = document.getElementById('aff-single-input');
+    const text = singleInput.value.trim();
+    if (!text) return;
 
-    const newAff = { id: Date.now(), name: nameInput.value.trim(), reason: reasonInput.value.trim() };
+    const newAff = { id: Date.now(), name: text, reason: '' };
     affirmations.push(newAff);
-    nameInput.value = '';
-    reasonInput.value = '';
+    singleInput.value = '';
     localStorage.setItem('teacher_dashboard_affs_v17', JSON.stringify(affirmations));
     renderAffirmations();
+
     try {
-      await supabaseClient.from('affirmations').upsert(newAff, { onConflict: 'id' });
+      const { error } = await supabaseClient.from('affirmations').upsert(newAff, { onConflict: 'id' });
+      if (!error) updateDbStatusUI('connected', 'DB Connected');
     } catch (e) {}
   }
 
@@ -1234,6 +1613,7 @@
     affirmations = affirmations.filter(a => a.id !== id);
     localStorage.setItem('teacher_dashboard_affs_v17', JSON.stringify(affirmations));
     renderAffirmations();
+
     try {
       await supabaseClient.from('affirmations').delete().eq('id', id);
     } catch (e) {}
@@ -1247,10 +1627,11 @@
       return;
     }
     affirmations.forEach(a => {
+      const displayText = a.reason ? `${a.name} — ${a.reason}` : a.name;
       const item = document.createElement('div');
       item.className = 'affirmation-item';
       item.innerHTML = `
-        <div><strong>🌟 ${escapeHtml(a.name)}</strong> ${a.reason ? '— ' + escapeHtml(a.reason) : ''}</div>
+        <div><strong>🌟 ${escapeHtml(displayText)}</strong></div>
         <button class="action-btn" onclick="deleteAffirmation(${a.id})">✓ Done</button>
       `;
       list.appendChild(item);
@@ -1279,31 +1660,21 @@
     render();
   }
 
-  function toggleStatus(id) {
-    const statuses = ['not-started', 'in-progress', 'completed'];
+  function markTaskDoneQuick(id) {
     const task = tasks.find(t => t.id === id);
     if (task) {
-      const nextIdx = (statuses.indexOf(task.status) + 1) % statuses.length;
-      task.status = statuses[nextIdx];
-      if (task.status === 'completed') {
-        task.completedDate = todayStr;
-      }
+      task.status = 'completed';
+      task.isUrgent = false;
+      task.isWaitingOn = false;
+      task.completedDate = todayStr;
       syncSingleTaskToSupabase(task);
     }
   }
 
-  function toggleUrgentFlag(id) {
+  function clearWaitingQuick(id) {
     const task = tasks.find(t => t.id === id);
     if (task) {
-      task.isUrgent = !task.isUrgent;
-      syncSingleTaskToSupabase(task);
-    }
-  }
-
-  function toggleWaitingFlag(id) {
-    const task = tasks.find(t => t.id === id);
-    if (task) {
-      task.isWaitingOn = !task.isWaitingOn;
+      task.isWaitingOn = false;
       syncSingleTaskToSupabase(task);
     }
   }
@@ -1333,10 +1704,11 @@
     render();
   }
 
-  function updateNotes(id, text) {
+  function updateNotes(id, newFreeText) {
     const task = tasks.find(t => t.id === id);
     if (task) {
-      task.notes = text;
+      const { stamps } = parseStampsAndNotes(task.notes);
+      task.notes = rebuildRawNotes(stamps, newFreeText);
       clearTimeout(notesSaveTimer);
       notesSaveTimer = setTimeout(() => {
         syncSingleTaskToSupabase(task, false);
@@ -1349,7 +1721,7 @@
     searchTimer = setTimeout(render, 150);
   }
 
-  // --- Clean Edit Modal (Replaces native prompt()) ---
+  // --- Clean Edit Modal ---
 
   function openEditModal(id) {
     const task = tasks.find(t => t.id === id);
@@ -1528,10 +1900,10 @@
 
   function exportData() {
     const fullBackup = {
-      version: "18.1",
+      version: "19.0",
       exportDate: new Date().toISOString(),
       user: "Lovepreet (DHoY)",
-      scratchpadNote: scratchpadNote,
+      stickyNotes: stickyNotes,
       tasks: tasks,
       affirmations: affirmations
     };
@@ -1567,23 +1939,23 @@
     const file = event.target.files[0];
     if (!file) return;
     const reader = new FileReader();
-    reader.onload = function(e) {
+    reader.onload = async function(e) {
       try {
         const imported = JSON.parse(e.target.result);
         if (imported.tasks) {
           tasks = imported.tasks;
           affirmations = imported.affirmations || [];
-          if (imported.scratchpadNote !== undefined) {
-            scratchpadNote = imported.scratchpadNote;
-            loadScratchpad();
-            saveScratchpad();
-          }
+          stickyNotes = imported.stickyNotes || [];
         } else if (Array.isArray(imported)) {
           tasks = imported;
         }
         saveAllTasksBatch();
         localStorage.setItem('teacher_dashboard_affs_v17', JSON.stringify(affirmations));
+        localStorage.setItem('teacher_dashboard_stickies_v1', JSON.stringify(stickyNotes));
         renderAffirmations();
+        renderStickyNotes();
+        if (affirmations.length > 0) await supabaseClient.from('affirmations').upsert(affirmations, { onConflict: 'id' });
+        if (stickyNotes.length > 0) await supabaseClient.from('sticky_notes').upsert(stickyNotes, { onConflict: 'id' });
         alert("Full backup imported and synced to Supabase!");
       } catch (err) {
         alert("Invalid backup file.");
@@ -1593,7 +1965,14 @@
   }
 
   function renderCardHTML(task, isClone = false) {
-    const statusLabels = { 'not-started': 'Not Started', 'in-progress': 'In Progress', 'completed': '✓ Done' };
+    const trafficState = getTrafficState(task);
+    const trafficMap = {
+      green: { cls: 'tl-green', label: '🟢 On Track' },
+      amber: { cls: 'tl-amber', label: '🟡 Waiting' },
+      red:   { cls: 'tl-red',   label: '🔴 Urgent' },
+      done:  { cls: 'tl-done',  label: '✅ Done' }
+    };
+    const tl = trafficMap[trafficState];
 
     let displayLabel = "";
     let tagCssClass = "";
@@ -1609,14 +1988,32 @@
     const labelBadgeHtml = displayLabel ? `<span class="class-tag ${tagCssClass}">${displayLabel}</span>` : '';
     const stakeholderBadgeHtml = task.stakeholder ? `<span class="stakeholder-tag">👤 ${escapeHtml(task.stakeholder)}</span>` : '';
 
+    // Parse deletable/editable stamps separately from freeform notes
+    const { stamps, cleanNotes } = parseStampsAndNotes(task.notes);
+    let stampsHtml = '';
+    if (stamps.length > 0) {
+      const chips = stamps.map((s, idx) => {
+        let sCls = 'stamp-chip';
+        if (s.label.toLowerCase().includes('chase')) sCls += ' stamp-chased';
+        else if (s.label.toLowerCase().includes('seqta')) sCls += ' stamp-seqta';
+        else if (s.label.toLowerCase().includes('email')) sCls += ' stamp-email';
+        else if (s.label.toLowerCase().includes('call')) sCls += ' stamp-call';
+        return `
+          <span class="${sCls}">
+            <span class="stamp-chip-text" title="Click to edit stamp" onclick="editStamp(${task.id}, ${idx})">${escapeHtml(s.label)} · ${escapeHtml(s.date)}</span>
+            <button class="stamp-chip-del" title="Remove stamp" onclick="deleteStamp(${task.id}, ${idx})">✕</button>
+          </span>
+        `;
+      }).join('');
+      stampsHtml = `<div class="stamps-container">${chips}</div>`;
+    }
+
     return `
       <div>
         <div class="task-header">
           <div class="task-info">
             <div class="task-title">
-              ${escapeHtml(task.title)}
-              ${task.isUrgent ? '🚨' : ''}
-              ${task.isWaitingOn ? '⏳' : ''}
+              <span>${escapeHtml(task.title)}</span>
               ${!isClone ? '<span class="drag-handle" title="Drag to reorder">⋮⋮</span>' : ''}
             </div>
             <div class="task-meta">
@@ -1628,28 +2025,28 @@
             </div>
           </div>
           <div>
-            <span class="chip ${task.status}" onclick="toggleStatus(${task.id})">${statusLabels[task.status] || 'Not Started'}</span>
+            <span class="traffic-pill ${tl.cls}" title="Click to cycle: On Track → Waiting → Urgent → Done" onclick="cycleTrafficLight(${task.id})">${tl.label}</span>
           </div>
         </div>
         
         <div class="quick-actions-row">
-          ${!isClone ? `<button class="action-btn" title="Move Up" onclick="moveTaskPriority(${task.id}, -1)">↑</button>` : ''}
-          ${!isClone ? `<button class="action-btn" title="Move Down" onclick="moveTaskPriority(${task.id}, 1)">↓</button>` : ''}
+          ${!isClone && sortMode === 'manual' ? `<button class="action-btn" title="Move Up" onclick="moveTaskPriority(${task.id}, -1)">↑</button>` : ''}
+          ${!isClone && sortMode === 'manual' ? `<button class="action-btn" title="Move Down" onclick="moveTaskPriority(${task.id}, 1)">↓</button>` : ''}
           <button class="action-btn snooze-btn" onclick="snoozeTask(${task.id}, 1)">+1 Day</button>
           <button class="action-btn snooze-btn" onclick="snoozeTask(${task.id}, 7)">+1 Wk</button>
           <button class="action-btn chase-btn" onclick="chaseTask(${task.id})">⏰ Chase</button>
           <button class="action-btn stamp-btn" onclick="appendStamp(${task.id}, 'SEQTA Logged')">+SEQTA</button>
           <button class="action-btn stamp-btn" onclick="appendStamp(${task.id}, 'Email Sent')">+Email</button>
           <button class="action-btn stamp-btn" onclick="appendStamp(${task.id}, 'Parent Called')">+Call</button>
-          <button class="action-btn urgent-toggle-btn" onclick="toggleUrgentFlag(${task.id})">${task.isUrgent ? 'Un-Urgent' : '🚨 Urgent'}</button>
-          <button class="action-btn waiting-toggle-btn" onclick="toggleWaitingFlag(${task.id})">${task.isWaitingOn ? 'Un-Waiting' : '⏳ Waiting'}</button>
           <button class="action-btn" onclick="openEditModal(${task.id})">✏️ Edit</button>
           <button class="action-btn" onclick="deleteTask(${task.id})">✕</button>
         </div>
+
+        ${stampsHtml}
       </div>
 
       <div class="task-notes-area">
-        <textarea class="notes-input" placeholder="Add notes or updates here..." oninput="updateNotes(${task.id}, this.value)">${escapeHtml(task.notes || '')}</textarea>
+        <textarea class="notes-input" placeholder="Add notes or updates here..." oninput="updateNotes(${task.id}, this.value)">${escapeHtml(cleanNotes)}</textarea>
       </div>
     `;
   }
@@ -1684,7 +2081,18 @@
 
     const liveNow = new Date();
 
-    tasks.forEach(task => {
+    // Sort tasks if 'due' mode is active (earliest due date first; tasks without due dates at bottom)
+    const displayTasks = [...tasks];
+    if (sortMode === 'due') {
+      displayTasks.sort((a, b) => {
+        if (a.date && b.date) return a.date.localeCompare(b.date);
+        if (a.date && !b.date) return -1;
+        if (!a.date && b.date) return 1;
+        return (a.id || 0) - (b.id || 0);
+      });
+    }
+
+    displayTasks.forEach(task => {
       if (task.status !== 'completed') {
         if (counts[task.role] !== undefined) counts[task.role]++;
       }
@@ -1700,7 +2108,7 @@
         todayItem.style.cssText = "background:#fff; padding:10px 14px; margin-bottom:8px; border-radius:8px; display:flex; justify-content:space-between; align-items:center; font-size:14px; border-left:4px solid #2563eb; box-shadow: 0 1px 3px rgba(0,0,0,0.03);";
         todayItem.innerHTML = `
           <div><strong>${escapeHtml(task.title)}</strong> (${task.role}) ${task.date < todayStr ? '<span style="color:#dc2626; font-weight:800;">[OVERDUE]</span>' : ''}</div>
-          <button class="action-btn" onclick="toggleStatus(${task.id})">Mark Done</button>
+          <button class="action-btn" onclick="markTaskDoneQuick(${task.id})">✅ Done</button>
         `;
         todayContainer.appendChild(todayItem);
       }
@@ -1708,12 +2116,12 @@
       if (task.isWaitingOn && task.status !== 'completed') {
         waitingCount++;
         const waitingItem = document.createElement('div');
-        waitingItem.style.cssText = "background:#fff; padding:10px 14px; margin-bottom:8px; border-radius:8px; display:flex; justify-content:space-between; align-items:center; font-size:14px; border-left:4px solid #9333ea; box-shadow: 0 1px 3px rgba(0,0,0,0.03);";
+        waitingItem.style.cssText = "background:#fff; padding:10px 14px; margin-bottom:8px; border-radius:8px; display:flex; justify-content:space-between; align-items:center; font-size:14px; border-left:4px solid #f59e0b; box-shadow: 0 1px 3px rgba(0,0,0,0.03);";
         waitingItem.innerHTML = `
           <div><strong>${escapeHtml(task.title)}</strong> ${task.stakeholder ? '— 👤 ' + escapeHtml(task.stakeholder) : ''} (${task.role})</div>
           <div>
             <button class="action-btn chase-btn" onclick="chaseTask(${task.id})">⏰ Chase</button>
-            <button class="action-btn" onclick="toggleWaitingFlag(${task.id})">✓ Clear</button>
+            <button class="action-btn" onclick="clearWaitingQuick(${task.id})">🟢 On Track</button>
           </div>
         `;
         waitingContainer.appendChild(waitingItem);
@@ -1728,7 +2136,7 @@
           <div>
             <button class="action-btn snooze-btn" onclick="openEditModal(${task.id})">📅 Assign Date</button>
             <button class="action-btn" onclick="resetCreationTimer(${task.id})">⏳ Reset 7 Days</button>
-            <button class="action-btn" onclick="toggleStatus(${task.id})">✓ Done</button>
+            <button class="action-btn" onclick="markTaskDoneQuick(${task.id})">✅ Done</button>
           </div>
         `;
         staleContainer.appendChild(staleItem);
@@ -1748,10 +2156,12 @@
       const isUrgent = task.isUrgent || isDueDateNear;
       
       card.className = `task-card role-${task.role} ${task.subClass} ${isUrgent ? 'urgent-border' : ''}`;
-      card.setAttribute('draggable', 'true');
+      card.setAttribute('draggable', sortMode === 'manual' ? 'true' : 'false');
       card.setAttribute('data-task-id', task.id);
-      card.addEventListener('dragstart', handleDragStart);
-      card.addEventListener('dragend', handleDragEnd);
+      if (sortMode === 'manual') {
+        card.addEventListener('dragstart', handleDragStart);
+        card.addEventListener('dragend', handleDragEnd);
+      }
 
       card.innerHTML = renderCardHTML(task, false);
 
@@ -1813,12 +2223,13 @@
   }, 30000);
 
   // Restore saved UI state on boot
-  loadScratchpad();
+  renderStickyNotes();
   renderTimetable();
   renderEvents();
   renderAffirmations();
   setFocusMode(currentFocusMode, null);
   setFilter(currentFilter, null);
+  updateSortButtonUI();
   document.getElementById('archive-toggle-text').innerText = showCompleted ? "Hide Completed Tasks" : "Show Completed / Archive";
   checkAuthSession();
 </script>
