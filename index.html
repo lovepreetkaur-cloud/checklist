@@ -59,8 +59,8 @@
 
     .container { max-width: 1280px; margin: 0 auto; position: relative; }
 
-    /* Login Modal Overlay */
-    .auth-overlay {
+    /* Modal Overlays (Login & Task Editor) */
+    .modal-overlay {
       position: fixed;
       top: 0; left: 0; right: 0; bottom: 0;
       background: rgba(15, 23, 42, 0.85);
@@ -72,23 +72,26 @@
       padding: 20px;
     }
 
-    .auth-card {
+    .modal-card {
       background: #ffffff;
-      padding: 32px;
+      padding: 28px 32px;
       border-radius: 16px;
-      max-width: 400px;
+      max-width: 440px;
       width: 100%;
       box-shadow: 0 20px 25px -5px rgba(0,0,0,0.2);
       border: 1px solid var(--border);
-      text-align: center;
     }
 
-    .auth-card h2 { margin-top: 0; color: var(--primary); font-size: 22px; font-weight: 800; }
-    .auth-card p { font-size: 13px; color: var(--text-muted); margin-bottom: 16px; }
-    .auth-card input { width: 100%; padding: 12px 14px; margin-bottom: 12px; border: 1.5px solid var(--border); border-radius: 8px; font-size: 14px; outline: none; }
-    .auth-card input:focus { border-color: var(--primary); }
-    .auth-card button { width: 100%; padding: 12px; background: var(--primary); color: white; border: none; border-radius: 8px; font-weight: 800; cursor: pointer; font-size: 14px; transition: background 0.15s ease; }
-    .auth-card button:hover { background: var(--primary-hover); }
+    .auth-card { text-align: center; max-width: 400px; }
+    .modal-card h2 { margin-top: 0; color: var(--primary); font-size: 21px; font-weight: 800; }
+    .modal-card p { font-size: 13px; color: var(--text-muted); margin-bottom: 16px; }
+    .modal-card label { display: block; font-size: 12px; font-weight: 700; color: var(--text-muted); margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.4px; }
+    .modal-card input, .modal-card select { width: 100%; padding: 11px 14px; margin-bottom: 14px; border: 1.5px solid var(--border); border-radius: 8px; font-size: 14px; outline: none; background: #fff; }
+    .modal-card input:focus, .modal-card select:focus { border-color: var(--primary); }
+    .modal-btn-primary { width: 100%; padding: 12px; background: var(--primary); color: white; border: none; border-radius: 8px; font-weight: 800; cursor: pointer; font-size: 14px; transition: background 0.15s ease; }
+    .modal-btn-primary:hover { background: var(--primary-hover); }
+    .modal-btn-secondary { padding: 10px 16px; background: #f1f5f9; color: #334155; border: none; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 14px; }
+    .modal-btn-secondary:hover { background: #e2e8f0; }
 
     /* Top Corner Database Connection Status Badge */
     .db-status-badge {
@@ -278,7 +281,7 @@
       border: 1px solid var(--border);
     }
 
-    .tt-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .tt-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; flex-wrap: wrap; gap: 10px; }
     .tt-header h3 { margin: 0; font-size: 18px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
 
     .tt-toggle-btn {
@@ -475,14 +478,60 @@
 <body>
 
 <!-- Standard Email & Password Login Overlay -->
-<div class="auth-overlay" id="auth-modal" style="display: none;">
-  <div class="auth-card">
+<div class="modal-overlay" id="auth-modal" style="display: none;">
+  <div class="modal-card auth-card">
     <h2>🔒 Dashboard Login</h2>
     <p>Sign in using the email and password you created in Supabase.</p>
-    <input type="email" id="auth-email" placeholder="Email address..." />
-    <input type="password" id="auth-password" placeholder="Password..." />
-    <button onclick="loginWithPassword()">Sign In</button>
+    <input type="email" id="auth-email" placeholder="Email address..." onkeydown="if(event.key==='Enter') document.getElementById('auth-password').focus()" />
+    <input type="password" id="auth-password" placeholder="Password..." onkeydown="if(event.key==='Enter') loginWithPassword()" />
+    <button class="modal-btn-primary" onclick="loginWithPassword()">Sign In</button>
     <p id="auth-msg" style="font-size: 12px; margin-top: 12px; font-weight: bold;"></p>
+  </div>
+</div>
+
+<!-- Clean Inline Edit Modal (Replaces browser prompt()) -->
+<div class="modal-overlay" id="edit-modal" style="display: none;" onclick="if(event.target===this) closeEditModal()">
+  <div class="modal-card">
+    <h2>✏️ Edit Task</h2>
+    <input type="hidden" id="edit-task-id" />
+    
+    <label for="edit-task-title">Task Title</label>
+    <input type="text" id="edit-task-title" placeholder="Task title..." />
+
+    <label for="edit-task-role">Role / Class</label>
+    <select id="edit-task-role">
+      <option value="PTA">PTA Coordinator</option>
+      <option value="ENG-1.3">ENG 1.3</option>
+      <option value="ENG-2.3">ENG 2.3</option>
+      <option value="ENG-2.6">ENG 2.6</option>
+      <option value="ENG-3.2">ENG 3.2</option>
+      <option value="ENG-4.2">ENG 4.2</option>
+      <option value="DHOY">Deputy Head of Year (F.1)</option>
+      <option value="House">Head of Morrison House</option>
+    </select>
+
+    <label for="edit-task-worktype">Work Type</label>
+    <select id="edit-task-worktype">
+      <option value="Admin & Paperwork">📄 Admin & Paperwork</option>
+      <option value="Lesson Planning & PPT">💻 Lesson Planning & PPT</option>
+      <option value="Event Attendance">🏟️ Event Attendance</option>
+      <option value="Liaison & Email">💬 Liaison & Email</option>
+      <option value="SEQTA Logging">📧 SEQTA / Logging</option>
+      <option value="Pastoral Care">💛 Pastoral Care</option>
+      <option value="Physical Duty">🚶 Physical Duty</option>
+      <option value="Marking & Grading">✏️ Marking & Grading</option>
+    </select>
+
+    <label for="edit-task-stakeholder">Stakeholder</label>
+    <input type="text" id="edit-task-stakeholder" placeholder="e.g. Mr. Lau, Derek..." />
+
+    <label for="edit-task-date">Due Date</label>
+    <input type="date" id="edit-task-date" />
+
+    <div style="display: flex; gap: 10px; margin-top: 8px;">
+      <button class="modal-btn-secondary" style="flex: 1;" onclick="closeEditModal()">Cancel</button>
+      <button class="modal-btn-primary" style="flex: 2;" onclick="saveEditModal()">Save Changes</button>
+    </div>
   </div>
 </div>
 
@@ -497,7 +546,7 @@
   <header>
     <div class="header-title">
       <h1>Personal Leadership & Teaching Dashboard</h1>
-      <p>Lovepreet (DHoY) Schedule & Complete State Backup</p>
+      <p>Lovepreet (DHoY) Schedule & Cloud Sync</p>
       <div class="header-role-pills">
         <span class="role-pill pta" onclick="quickFilterFromHeader('PTA')">🌱 PTA: <span id="count-pta">0</span></span>
         <span class="role-pill eng" onclick="quickFilterFromHeader('English')">📚 English: <span id="count-eng">0</span></span>
@@ -521,10 +570,10 @@
   <div class="focus-mode-card">
     <div class="focus-mode-title">⚡ Focus Preset Modes:</div>
     <div class="focus-btn-group">
-      <button class="focus-btn active" onclick="setFocusMode('ALL', this)">🌐 All Views</button>
-      <button class="focus-btn" onclick="setFocusMode('TEACHING', this)">📖 Teaching Mode</button>
-      <button class="focus-btn" onclick="setFocusMode('LEADERSHIP', this)">🏫 Leadership Mode</button>
-      <button class="focus-btn" onclick="setFocusMode('MORNING', this)">☀️ Morning Rush View</button>
+      <button class="focus-btn active" data-mode="ALL" onclick="setFocusMode('ALL', this)">🌐 All Views</button>
+      <button class="focus-btn" data-mode="TEACHING" onclick="setFocusMode('TEACHING', this)">📖 Teaching Mode</button>
+      <button class="focus-btn" data-mode="LEADERSHIP" onclick="setFocusMode('LEADERSHIP', this)">🏫 Leadership Mode</button>
+      <button class="focus-btn" data-mode="MORNING" onclick="setFocusMode('MORNING', this)">☀️ Morning Rush View</button>
     </div>
   </div>
 
@@ -540,7 +589,7 @@
     <textarea 
       id="scratchpad-text" 
       class="scratchpad-input" 
-      placeholder="Type any quick thoughts, phone numbers, or raw notes here. Auto-saves automatically..."
+      placeholder="Type any quick thoughts, phone numbers, or raw notes here. Auto-saves to cloud..."
       oninput="debouncedSaveScratchpad()"
     ></textarea>
   </div>
@@ -601,7 +650,7 @@
     <div class="brain-dump-card" id="braindump-section">
       <h3>💡 Quick Brain Dump / New Task</h3>
       <div class="input-group">
-        <input type="text" id="new-task-text" placeholder="Type task or raw info here..." />
+        <input type="text" id="new-task-text" placeholder="Type task or raw info here..." onkeydown="if(event.key==='Enter') addTask()" />
         <select id="new-task-role">
           <option value="PTA">PTA Coordinator</option>
           <option value="ENG-1.3">ENG 1.3</option>
@@ -622,7 +671,7 @@
           <option value="Physical Duty">🚶 Physical Duty</option>
           <option value="Marking & Grading">✏️ Marking & Grading</option>
         </select>
-        <input type="text" id="new-task-stakeholder" placeholder="Stakeholder (e.g. Mr. Lau, Derek)..." style="width: 140px;" />
+        <input type="text" id="new-task-stakeholder" placeholder="Stakeholder..." style="width: 140px;" />
         <input type="date" id="new-task-date" />
         <button onclick="addTask()">Add Task</button>
       </div>
@@ -692,6 +741,9 @@
   const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_9V2c5Q6DYisRaHN71xcTtA_YigFok-J";
   const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 
+  // Set your Term Start Monday (YYYY-MM-DD) for automatic Week A / Week B detection
+  const TERM_WEEK_A_START = "2026-08-31";
+
   function updateDbStatusUI(status, label) {
     const dot = document.getElementById('db-status-dot');
     const text = document.getElementById('db-status-text');
@@ -710,7 +762,8 @@
     } else {
       document.getElementById('auth-modal').style.display = 'none';
       document.getElementById('logout-btn').style.display = 'inline';
-      loadTasksFromSupabase();
+      await loadAllFromSupabase();
+      subscribeToRealtimeChanges();
     }
   }
 
@@ -725,7 +778,7 @@
       return;
     }
 
-    const { data, error } = await supabaseClient.auth.signInWithPassword({
+    const { error } = await supabaseClient.auth.signInWithPassword({
       email: email,
       password: password
     });
@@ -756,6 +809,16 @@
     return new Date(parts[0], parts[1] - 1, parts[2]);
   }
 
+  function detectCurrentWeek() {
+    const start = parseLocalDate(TERM_WEEK_A_START);
+    if (!start) return 'A';
+    const now = new Date();
+    const diffDays = Math.floor((now - start) / (1000 * 60 * 60 * 24));
+    if (diffDays < 0) return 'A';
+    const weekNum = Math.floor(diffDays / 7);
+    return weekNum % 2 === 0 ? 'A' : 'B';
+  }
+
   function escapeHtml(str) {
     if (!str) return '';
     return String(str)
@@ -767,11 +830,21 @@
   }
 
   let todayStr = getTodayLocalStr();
-  let currentWeekView = 'A';
-  let currentFocusMode = 'ALL';
+  let currentWeekView = detectCurrentWeek();
+  let currentFocusMode = sessionStorage.getItem('dash_focus_mode') || 'ALL';
+  let currentFilter = sessionStorage.getItem('dash_filter') || 'ALL';
+  let showCompleted = sessionStorage.getItem('dash_show_completed') === 'true';
   let draggedTaskId = null;
   let searchTimer = null;
   let notesSaveTimer = null;
+  let scratchpadSaveTimer = null;
+
+  // Empty array so no personal info is hardcoded in public HTML source
+  const initialTasks = [];
+
+  let tasks = JSON.parse(localStorage.getItem('teacher_dashboard_tasks_v17')) || initialTasks;
+  let affirmations = JSON.parse(localStorage.getItem('teacher_dashboard_affs_v17')) || [];
+  let scratchpadNote = localStorage.getItem('teacher_dashboard_scratchpad') || '';
 
   function formatDateShort(dateStr) {
     if (!dateStr) return '';
@@ -787,8 +860,14 @@
 
   function setFocusMode(mode, btn) {
     currentFocusMode = mode;
+    sessionStorage.setItem('dash_focus_mode', mode);
     document.querySelectorAll('.focus-btn').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
+    if (btn) {
+      btn.classList.add('active');
+    } else {
+      const target = document.querySelector(`.focus-btn[data-mode="${mode}"]`);
+      if (target) target.classList.add('active');
+    }
 
     const showAll = mode === 'ALL';
     const isTeaching = mode === 'TEACHING';
@@ -812,24 +891,121 @@
     if (btn) setFilter(role, btn);
   }
 
-  let scratchpadNote = localStorage.getItem('teacher_dashboard_scratchpad') || '';
+  // --- Supabase Sync Functions (Single-Row Upserts + Multi-Table Cloud Sync) ---
+
+  async function loadAllFromSupabase() {
+    updateDbStatusUI('connecting', 'Syncing...');
+    try {
+      // 1. Load Tasks
+      const { data: taskData, error: taskError } = await supabaseClient.from('tasks').select('*');
+      if (taskError) {
+        console.warn("Supabase fetch error (local fallback mode):", taskError);
+        updateDbStatusUI('disconnected', 'Offline (Local)');
+        return;
+      }
+      if (taskData) {
+        tasks = taskData;
+        localStorage.setItem('teacher_dashboard_tasks_v17', JSON.stringify(tasks));
+      }
+
+      // 2. Load Scratchpad (if 'scratchpad' table exists in Supabase)
+      const { data: padData, error: padError } = await supabaseClient.from('scratchpad').select('content').eq('id', 1).maybeSingle();
+      if (!padError && padData) {
+        scratchpadNote = padData.content || '';
+        localStorage.setItem('teacher_dashboard_scratchpad', scratchpadNote);
+        loadScratchpad();
+      }
+
+      // 3. Load Affirmations (if 'affirmations' table exists in Supabase)
+      const { data: affData, error: affError } = await supabaseClient.from('affirmations').select('*');
+      if (!affError && affData) {
+        affirmations = affData;
+        localStorage.setItem('teacher_dashboard_affs_v17', JSON.stringify(affirmations));
+        renderAffirmations();
+      }
+
+      render();
+      updateDbStatusUI('connected', 'DB Connected');
+    } catch (err) {
+      console.warn("Supabase network error:", err);
+      updateDbStatusUI('disconnected', 'Offline (Local)');
+    }
+  }
+
+  function subscribeToRealtimeChanges() {
+    supabaseClient
+      .channel('dashboard-realtime')
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'tasks' }, (payload) => {
+        if (payload.eventType === 'INSERT' || payload.eventType === 'UPDATE') {
+          const idx = tasks.findIndex(t => t.id === payload.new.id);
+          if (idx !== -1) tasks[idx] = payload.new;
+          else tasks.push(payload.new);
+        } else if (payload.eventType === 'DELETE') {
+          tasks = tasks.filter(t => t.id !== payload.old.id);
+        }
+        localStorage.setItem('teacher_dashboard_tasks_v17', JSON.stringify(tasks));
+        render();
+      })
+      .subscribe();
+  }
+
+  async function syncSingleTaskToSupabase(taskObj, reRender = true) {
+    localStorage.setItem('teacher_dashboard_tasks_v17', JSON.stringify(tasks));
+    if (reRender) render();
+
+    try {
+      const { error } = await supabaseClient
+        .from('tasks')
+        .upsert(taskObj, { onConflict: 'id' });
+      
+      if (error) {
+        console.error("Error syncing task to Supabase:", error);
+        updateDbStatusUI('disconnected', 'Offline (Local)');
+      } else {
+        updateDbStatusUI('connected', 'DB Connected');
+      }
+    } catch (err) {
+      console.error("Supabase network error:", err);
+      updateDbStatusUI('disconnected', 'Offline (Local)');
+    }
+  }
+
+  async function saveAllTasksBatch(reRender = true) {
+    localStorage.setItem('teacher_dashboard_tasks_v17', JSON.stringify(tasks));
+    if (reRender) render();
+
+    try {
+      const { error } = await supabaseClient
+        .from('tasks')
+        .upsert(tasks, { onConflict: 'id' });
+      if (!error) updateDbStatusUI('connected', 'DB Connected');
+    } catch (err) {
+      updateDbStatusUI('disconnected', 'Offline (Local)');
+    }
+  }
+
+  // --- Scratchpad ---
 
   function loadScratchpad() { document.getElementById('scratchpad-text').value = scratchpadNote; }
-  function saveScratchpad() {
+  
+  async function saveScratchpad() {
     scratchpadNote = document.getElementById('scratchpad-text').value;
     localStorage.setItem('teacher_dashboard_scratchpad', scratchpadNote);
+    try {
+      await supabaseClient.from('scratchpad').upsert({ id: 1, content: scratchpadNote }, { onConflict: 'id' });
+    } catch (e) { /* Fails silently if table not created yet */ }
   }
 
   function debouncedSaveScratchpad() {
-    clearTimeout(notesSaveTimer);
-    notesSaveTimer = setTimeout(saveScratchpad, 300);
+    clearTimeout(scratchpadSaveTimer);
+    scratchpadSaveTimer = setTimeout(saveScratchpad, 500);
   }
 
   function clearScratchpad() {
     if (confirm("Clear your quick scratchpad notes?")) {
       scratchpadNote = '';
       document.getElementById('scratchpad-text').value = '';
-      localStorage.removeItem('teacher_dashboard_scratchpad');
+      saveScratchpad();
     }
   }
 
@@ -840,9 +1016,10 @@
       alert("Please type or highlight a note in the scratchpad to convert!");
       return;
     }
-    tasks.push({
+    const newTask = {
       id: Date.now(),
-      title: selectedText.split('\n')[0],
+      title: selectedText.split('
+')[0],
       role: 'DHOY',
       subClass: '',
       workType: 'Admin & Paperwork',
@@ -853,8 +1030,9 @@
       createdDate: todayStr,
       status: 'not-started',
       notes: selectedText
-    });
-    saveTasks();
+    };
+    tasks.push(newTask);
+    syncSingleTaskToSupabase(newTask);
     if (confirm("Task created! Clear converted text from scratchpad?")) {
       textarea.value = '';
       saveScratchpad();
@@ -865,8 +1043,9 @@
     const task = tasks.find(t => t.id === id);
     if (task) {
       const dateTag = formatDateShort(todayStr);
-      task.notes = (task.notes || '') + `\n[${stampText} @ ${dateTag}]`;
-      saveTasks();
+      task.notes = (task.notes || '') + `
+[${stampText} @ ${dateTag}]`;
+      syncSingleTaskToSupabase(task);
     }
   }
 
@@ -874,11 +1053,12 @@
     const task = tasks.find(t => t.id === id);
     if (task) {
       const dateTag = formatDateShort(todayStr);
-      task.notes = (task.notes || '') + `\n[Chased @ ${dateTag}]`;
+      task.notes = (task.notes || '') + `
+[Chased @ ${dateTag}]`;
       const baseDate = task.date ? parseLocalDate(task.date) : new Date();
       baseDate.setDate(baseDate.getDate() + 3);
       task.date = `${baseDate.getFullYear()}-${String(baseDate.getMonth() + 1).padStart(2, '0')}-${String(baseDate.getDate()).padStart(2, '0')}`;
-      saveTasks();
+      syncSingleTaskToSupabase(task);
     }
   }
 
@@ -940,85 +1120,15 @@
     ]
   };
 
-  const initialTasks = [
-    { id: 1, title: "Signed 1st EXCO Minutes to Mr. Lau", role: "PTA", subClass: "", workType: "Admin & Paperwork", stakeholder: "Mr. Lau", isWaitingOn: false, isUrgent: true, date: "2026-10-12", createdDate: "2026-10-01", status: "not-started", notes: "Find Amelia (4H IGCSE 17) -> Give dad to sign -> Collect back -> Hand to Mr. Lau" },
-    { id: 2, title: "PTA Teachers Meeting Presentation", role: "PTA", subClass: "", workType: "Event Attendance", stakeholder: "", isWaitingOn: false, isUrgent: false, date: "2026-10-09", createdDate: "2026-10-01", status: "in-progress", notes: "Update on plan for the year & IFF (Parents day in SEM 2)" },
-    { id: 3, title: "Book meeting room with Derek", role: "PTA", subClass: "", workType: "Liaison & Email", stakeholder: "Derek", isWaitingOn: true, isUrgent: false, date: "2026-11-05", createdDate: "2026-10-02", status: "not-started", notes: "Prep for PTA EXCO Meeting" },
-    { id: 4, title: "Make PPT & Agenda for EXCO Meeting", role: "PTA", subClass: "", workType: "Admin & Paperwork", stakeholder: "", isWaitingOn: false, isUrgent: false, date: "2026-11-05", createdDate: "2026-10-02", status: "not-started", notes: "Prep for PTA EXCO Meeting" },
-    { id: 5, title: "Remind parents via email & WhatsApp", role: "PTA", subClass: "", workType: "Liaison & Email", stakeholder: "Parents", isWaitingOn: false, isUrgent: false, date: "2026-11-05", createdDate: "2026-10-02", status: "not-started", notes: "Prep for PTA EXCO Meeting" },
-    { id: 6, title: "Send minutes template to Richard", role: "PTA", subClass: "", workType: "Liaison & Email", stakeholder: "Richard", isWaitingOn: true, isUrgent: false, date: "2026-11-05", createdDate: "2026-10-02", status: "not-started", notes: "Prep for PTA EXCO Meeting" },
-    { id: 7, title: "PTA EXCO Meeting Discussion", role: "PTA", subClass: "", workType: "Event Attendance", stakeholder: "Andrew Koo", isWaitingOn: false, isUrgent: false, date: "2026-11-06", createdDate: "2026-10-02", status: "not-started", notes: "Ask IFF prep (Booth # & reply to Andrew Koo)" },
-    { id: 8, title: "Speaking Test", role: "English", subClass: "class-13", workType: "Marking & Grading", stakeholder: "", isWaitingOn: false, isUrgent: false, date: "", createdDate: "2026-09-25", status: "in-progress", notes: "Class 1.3" },
-    { id: 9, title: "Short Story", role: "English", subClass: "class-23", workType: "Marking & Grading", stakeholder: "", isWaitingOn: false, isUrgent: false, date: "", createdDate: "2026-09-20", status: "not-started", notes: "Class 2.3 - Not needed for LOA" },
-    { id: 10, title: "Short Story", role: "English", subClass: "class-26", workType: "Marking & Grading", stakeholder: "", isWaitingOn: false, isUrgent: false, date: "", createdDate: "2026-09-20", status: "not-started", notes: "Class 2.6 - Not needed for LOA" },
-    { id: 11, title: "Reading Test (Directed Writing)", role: "English", subClass: "class-32", workType: "Marking & Grading", stakeholder: "", isWaitingOn: false, isUrgent: false, date: "", createdDate: "2026-09-20", status: "not-started", notes: "Class 3.2 - Not needed for LOA" },
-    { id: 12, title: "SBA & Writing Final (Blog Post)", role: "English", subClass: "class-42", workType: "Marking & Grading", stakeholder: "", isWaitingOn: false, isUrgent: false, date: "", createdDate: "2026-09-28", status: "in-progress", notes: "Class 4.2 - Savva SBA & Exam stress" },
-    { id: 13, title: "F.1 Pastoral Care & Student Support", role: "DHOY", subClass: "", workType: "Pastoral Care", stakeholder: "", isWaitingOn: false, isUrgent: false, date: "", createdDate: "2026-09-01", status: "in-progress", notes: "Ongoing support & SEQTA entries" },
-    { id: 14, title: "Morrison House Events & Points", role: "House", subClass: "", workType: "Event Attendance", stakeholder: "", isWaitingOn: false, isUrgent: false, date: "", createdDate: "2026-09-01", status: "in-progress", notes: "Ongoing coordination" }
-  ];
-
-  let tasks = JSON.parse(localStorage.getItem('teacher_dashboard_tasks_v17')) || initialTasks;
-  let affirmations = JSON.parse(localStorage.getItem('teacher_dashboard_affs_v17')) || [];
-  let currentFilter = 'ALL';
-  let showCompleted = false;
-
-  async function loadTasksFromSupabase() {
-    updateDbStatusUI('connecting', 'Connecting...');
-    try {
-      const { data, error } = await supabaseClient.from('tasks').select('*');
-      if (error) {
-        console.warn("Supabase fetch error (local fallback mode):", error);
-        updateDbStatusUI('disconnected', 'Offline (Local)');
-        return;
-      }
-      if (data && data.length > 0) {
-        tasks = data;
-        localStorage.setItem('teacher_dashboard_tasks_v17', JSON.stringify(tasks));
-        render();
-      } else if (data && data.length === 0) {
-        await saveTasks(true);
-      }
-      updateDbStatusUI('connected', 'DB Connected');
-    } catch (err) {
-      console.warn("Supabase network error:", err);
-      updateDbStatusUI('disconnected', 'Offline (Local)');
-    }
-  }
-
-  async function saveTasks(reRender = true) {
-    localStorage.setItem('teacher_dashboard_tasks_v17', JSON.stringify(tasks));
-    if (reRender) render();
-
-    try {
-      const { error } = await supabaseClient
-        .from('tasks')
-        .upsert(tasks, { onConflict: 'id' });
-      
-      if (error) {
-        console.error("Error syncing to Supabase:", error);
-        updateDbStatusUI('disconnected', 'Offline (Local)');
-      } else {
-        updateDbStatusUI('connected', 'DB Connected');
-      }
-    } catch (err) {
-      console.error("Supabase network error:", err);
-      updateDbStatusUI('disconnected', 'Offline (Local)');
-    }
-  }
-
-  function saveAffirmations() {
-    localStorage.setItem('teacher_dashboard_affs_v17', JSON.stringify(affirmations));
-    renderAffirmations();
-  }
-
   function toggleWeekView() {
     currentWeekView = currentWeekView === 'A' ? 'B' : 'A';
-    document.getElementById('week-label').innerText = `Week ${currentWeekView}`;
-    document.getElementById('toggle-week-text').innerText = currentWeekView === 'A' ? 'B' : 'A';
     renderTimetable();
   }
 
   function renderTimetable() {
+    document.getElementById('week-label').innerText = `Week ${currentWeekView}`;
+    document.getElementById('toggle-week-text').innerText = currentWeekView === 'A' ? 'B' : 'A';
+
     const table = document.getElementById('timetable-table');
     const rows = timetableData[currentWeekView];
     const liveNow = new Date();
@@ -1097,38 +1207,39 @@
     if (weekEventsCount === 0) weekBox.innerHTML = '<div style="font-size:13px; color:#666;">No upcoming school events in the next 7 days.</div>';
   }
 
-  function assignDatePrompt(id) {
-    const task = tasks.find(t => t.id === id);
-    if (!task) return;
-    const newDate = prompt("Assign Due Date (YYYY-MM-DD):", todayStr);
-    if (newDate && newDate.trim()) {
-      task.date = newDate.trim();
-      saveTasks();
-    }
-  }
-
   function resetCreationTimer(id) {
     const task = tasks.find(t => t.id === id);
     if (task) {
       task.createdDate = todayStr;
-      saveTasks();
+      syncSingleTaskToSupabase(task);
     }
   }
 
-  function addAffirmation() {
+  // --- Affirmations ---
+
+  async function addAffirmation() {
     const nameInput = document.getElementById('aff-name');
     const reasonInput = document.getElementById('aff-reason');
     if (!nameInput.value.trim()) return;
 
-    affirmations.push({ id: Date.now(), name: nameInput.value.trim(), reason: reasonInput.value.trim() });
+    const newAff = { id: Date.now(), name: nameInput.value.trim(), reason: reasonInput.value.trim() };
+    affirmations.push(newAff);
     nameInput.value = '';
     reasonInput.value = '';
-    saveAffirmations();
+    localStorage.setItem('teacher_dashboard_affs_v17', JSON.stringify(affirmations));
+    renderAffirmations();
+    try {
+      await supabaseClient.from('affirmations').upsert(newAff, { onConflict: 'id' });
+    } catch (e) {}
   }
 
-  function deleteAffirmation(id) {
+  async function deleteAffirmation(id) {
     affirmations = affirmations.filter(a => a.id !== id);
-    saveAffirmations();
+    localStorage.setItem('teacher_dashboard_affs_v17', JSON.stringify(affirmations));
+    renderAffirmations();
+    try {
+      await supabaseClient.from('affirmations').delete().eq('id', id);
+    } catch (e) {}
   }
 
   function renderAffirmations() {
@@ -1149,15 +1260,24 @@
     });
   }
 
+  // --- Filtering & Task Actions ---
+
   function setFilter(role, btn) {
     currentFilter = role;
+    sessionStorage.setItem('dash_filter', role);
     document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-    if (btn) btn.classList.add('active');
+    if (btn) {
+      btn.classList.add('active');
+    } else {
+      const target = document.getElementById('btn-filter-' + role);
+      if (target) target.classList.add('active');
+    }
     render();
   }
 
   function toggleShowCompleted() {
     showCompleted = !showCompleted;
+    sessionStorage.setItem('dash_show_completed', showCompleted);
     document.getElementById('archive-toggle-text').innerText = showCompleted ? "Hide Completed Tasks" : "Show Completed / Archive";
     render();
   }
@@ -1171,7 +1291,7 @@
       if (task.status === 'completed') {
         task.completedDate = todayStr;
       }
-      saveTasks();
+      syncSingleTaskToSupabase(task);
     }
   }
 
@@ -1179,7 +1299,7 @@
     const task = tasks.find(t => t.id === id);
     if (task) {
       task.isUrgent = !task.isUrgent;
-      saveTasks();
+      syncSingleTaskToSupabase(task);
     }
   }
 
@@ -1187,7 +1307,7 @@
     const task = tasks.find(t => t.id === id);
     if (task) {
       task.isWaitingOn = !task.isWaitingOn;
-      saveTasks();
+      syncSingleTaskToSupabase(task);
     }
   }
 
@@ -1197,8 +1317,23 @@
       const baseDate = task.date ? parseLocalDate(task.date) : new Date();
       baseDate.setDate(baseDate.getDate() + days);
       task.date = `${baseDate.getFullYear()}-${String(baseDate.getMonth() + 1).padStart(2, '0')}-${String(baseDate.getDate()).padStart(2, '0')}`;
-      saveTasks();
+      syncSingleTaskToSupabase(task);
     }
+  }
+
+  function moveTaskPriority(id, direction) {
+    const idx = tasks.findIndex(t => t.id === id);
+    if (idx === -1) return;
+    const role = tasks[idx].role;
+    const sameRoleIndices = tasks.map((t, i) => t.role === role ? i : -1).filter(i => i !== -1);
+    const posInRole = sameRoleIndices.indexOf(idx);
+    const targetPos = posInRole + direction;
+    if (targetPos < 0 || targetPos >= sameRoleIndices.length) return;
+    
+    const swapIdx = sameRoleIndices[targetPos];
+    [tasks[idx], tasks[swapIdx]] = [tasks[swapIdx], tasks[idx]];
+    localStorage.setItem('teacher_dashboard_tasks_v17', JSON.stringify(tasks));
+    render();
   }
 
   function updateNotes(id, text) {
@@ -1207,8 +1342,8 @@
       task.notes = text;
       clearTimeout(notesSaveTimer);
       notesSaveTimer = setTimeout(() => {
-        saveTasks(false);
-      }, 500);
+        syncSingleTaskToSupabase(task, false);
+      }, 600);
     }
   }
 
@@ -1217,23 +1352,61 @@
     searchTimer = setTimeout(render, 150);
   }
 
-  function editTask(id) {
+  // --- Clean Edit Modal (Replaces native prompt()) ---
+
+  function openEditModal(id) {
     const task = tasks.find(t => t.id === id);
     if (!task) return;
-    const newTitle = prompt("Edit Task Title:", task.title);
-    if (newTitle === null) return;
-    const newStakeholder = prompt("Edit Stakeholder (e.g., Mr. Lau, Derek):", task.stakeholder || "");
-    const newDate = prompt("Edit Due Date (YYYY-MM-DD):", task.date || "");
-    task.title = newTitle.trim() || task.title;
-    task.stakeholder = newStakeholder !== null ? newStakeholder.trim() : task.stakeholder;
-    task.date = newDate !== null ? newDate.trim() : task.date;
-    saveTasks();
+
+    document.getElementById('edit-task-id').value = task.id;
+    document.getElementById('edit-task-title').value = task.title || '';
+    document.getElementById('edit-task-stakeholder').value = task.stakeholder || '';
+    document.getElementById('edit-task-date').value = task.date || '';
+    document.getElementById('edit-task-worktype').value = task.workType || 'Admin & Paperwork';
+
+    let roleVal = task.role;
+    if (task.role === 'English' && task.subClass) {
+      const num = task.subClass.replace('class-', '');
+      roleVal = `ENG-${num[0]}.${num[1]}`;
+    }
+    document.getElementById('edit-task-role').value = roleVal;
+
+    document.getElementById('edit-modal').style.display = 'flex';
+  }
+
+  function closeEditModal() {
+    document.getElementById('edit-modal').style.display = 'none';
+  }
+
+  function saveEditModal() {
+    const id = parseInt(document.getElementById('edit-task-id').value);
+    const task = tasks.find(t => t.id === id);
+    if (!task) return;
+
+    const newTitle = document.getElementById('edit-task-title').value.trim();
+    if (newTitle) task.title = newTitle;
+
+    let selectedRole = document.getElementById('edit-task-role').value;
+    let subClass = "";
+    if (selectedRole.startsWith("ENG-")) {
+      subClass = "class-" + selectedRole.replace("ENG-", "").replace(".", "");
+      selectedRole = "English";
+    }
+    task.role = selectedRole;
+    task.subClass = subClass;
+    task.workType = document.getElementById('edit-task-worktype').value;
+    task.stakeholder = document.getElementById('edit-task-stakeholder').value.trim();
+    task.date = document.getElementById('edit-task-date').value;
+
+    closeEditModal();
+    syncSingleTaskToSupabase(task);
   }
 
   async function deleteTask(id) {
     if (confirm("Delete this task?")) {
       tasks = tasks.filter(t => t.id !== id);
-      saveTasks();
+      localStorage.setItem('teacher_dashboard_tasks_v17', JSON.stringify(tasks));
+      render();
       try {
         await supabaseClient.from('tasks').delete().eq('id', id);
       } catch (e) {
@@ -1258,7 +1431,7 @@
       selectedRole = "English";
     }
 
-    tasks.push({
+    const newTask = {
       id: Date.now(),
       title: textInput.value.trim(),
       role: selectedRole,
@@ -1271,12 +1444,14 @@
       createdDate: todayStr,
       status: 'not-started',
       notes: ''
-    });
+    };
+
+    tasks.push(newTask);
 
     textInput.value = '';
     stakeholderInput.value = '';
     dateInput.value = '';
-    saveTasks();
+    syncSingleTaskToSupabase(newTask);
   }
 
   /* HTML5 Drag & Drop Logic */
@@ -1315,6 +1490,7 @@
 
     if (newRole && newRole !== 'urgent' && tasks[taskIdx].role !== newRole) {
       tasks[taskIdx].role = newRole;
+      if (newRole !== 'English') tasks[taskIdx].subClass = '';
     }
 
     const draggedTask = tasks.splice(taskIdx, 1)[0];
@@ -1341,7 +1517,7 @@
       tasks.push(draggedTask);
     }
 
-    saveTasks();
+    syncSingleTaskToSupabase(draggedTask);
   }
 
   function attachDragListeners() {
@@ -1355,14 +1531,12 @@
 
   function exportData() {
     const fullBackup = {
-      version: "17.0",
+      version: "18.0",
       exportDate: new Date().toISOString(),
       user: "Lovepreet (DHoY)",
       scratchpadNote: scratchpadNote,
       tasks: tasks,
-      affirmations: affirmations,
-      schoolEvents: schoolEvents,
-      timetableData: timetableData
+      affirmations: affirmations
     };
     const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(fullBackup, null, 2));
     const downloadAnchor = document.createElement('a');
@@ -1374,11 +1548,13 @@
   }
 
   function exportCSV() {
-    let csv = "ID,Title,Role,WorkType,Stakeholder,Status,Urgent,WaitingOn,DueDate,CreatedDate,CompletedDate,Notes\n";
+    let csv = "ID,Title,Role,WorkType,Stakeholder,Status,Urgent,WaitingOn,DueDate,CreatedDate,CompletedDate,Notes
+";
     tasks.forEach(t => {
       const cleanTitle = `"${(t.title || '').replace(/"/g, '""')}"`;
       const cleanNotes = `"${(t.notes || '').replace(/"/g, '""')}"`;
-      csv += `${t.id},${cleanTitle},${t.role},${t.workType},"${t.stakeholder || ''}",${t.status},${t.isUrgent ? 'Yes' : 'No'},${t.isWaitingOn ? 'Yes' : 'No'},${t.date || ''},${t.createdDate || ''},${t.completedDate || ''},${cleanNotes}\n`;
+      csv += `${t.id},${cleanTitle},${t.role},${t.workType},"${t.stakeholder || ''}",${t.status},${t.isUrgent ? 'Yes' : 'No'},${t.isWaitingOn ? 'Yes' : 'No'},${t.date || ''},${t.createdDate || ''},${t.completedDate || ''},${cleanNotes}
+`;
     });
     const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
     const url = URL.createObjectURL(blob);
@@ -1404,15 +1580,16 @@
           affirmations = imported.affirmations || [];
           if (imported.scratchpadNote !== undefined) {
             scratchpadNote = imported.scratchpadNote;
-            localStorage.setItem('teacher_dashboard_scratchpad', scratchpadNote);
             loadScratchpad();
+            saveScratchpad();
           }
         } else if (Array.isArray(imported)) {
           tasks = imported;
         }
-        saveTasks();
-        saveAffirmations();
-        alert("Full backup imported successfully!");
+        saveAllTasksBatch();
+        localStorage.setItem('teacher_dashboard_affs_v17', JSON.stringify(affirmations));
+        renderAffirmations();
+        alert("Full backup imported and synced to Supabase!");
       } catch (err) {
         alert("Invalid backup file.");
       }
@@ -1445,7 +1622,7 @@
               ${escapeHtml(task.title)}
               ${task.isUrgent ? '🚨' : ''}
               ${task.isWaitingOn ? '⏳' : ''}
-              ${!isClone ? '<span class="drag-handle" title="Drag to reorder">⋮⋮ Drag</span>' : ''}
+              ${!isClone ? '<span class="drag-handle" title="Drag to reorder">⋮⋮</span>' : ''}
             </div>
             <div class="task-meta">
               ${labelBadgeHtml}
@@ -1461,6 +1638,8 @@
         </div>
         
         <div class="quick-actions-row">
+          ${!isClone ? `<button class="action-btn" title="Move Up" onclick="moveTaskPriority(${task.id}, -1)">↑</button>` : ''}
+          ${!isClone ? `<button class="action-btn" title="Move Down" onclick="moveTaskPriority(${task.id}, 1)">↓</button>` : ''}
           <button class="action-btn snooze-btn" onclick="snoozeTask(${task.id}, 1)">+1 Day</button>
           <button class="action-btn snooze-btn" onclick="snoozeTask(${task.id}, 7)">+1 Wk</button>
           <button class="action-btn chase-btn" onclick="chaseTask(${task.id})">⏰ Chase</button>
@@ -1469,7 +1648,7 @@
           <button class="action-btn stamp-btn" onclick="appendStamp(${task.id}, 'Parent Called')">+Call</button>
           <button class="action-btn urgent-toggle-btn" onclick="toggleUrgentFlag(${task.id})">${task.isUrgent ? 'Un-Urgent' : '🚨 Urgent'}</button>
           <button class="action-btn waiting-toggle-btn" onclick="toggleWaitingFlag(${task.id})">${task.isWaitingOn ? 'Un-Waiting' : '⏳ Waiting'}</button>
-          <button class="action-btn" onclick="editTask(${task.id})">✏️ Edit</button>
+          <button class="action-btn" onclick="openEditModal(${task.id})">✏️ Edit</button>
           <button class="action-btn" onclick="deleteTask(${task.id})">✕</button>
         </div>
       </div>
@@ -1552,7 +1731,7 @@
         staleItem.innerHTML = `
           <div><strong>${escapeHtml(task.title)}</strong> (${task.role}) — <span style="color:#ea580c; font-weight:800;">Created ${daysOld} days ago</span></div>
           <div>
-            <button class="action-btn snooze-btn" onclick="assignDatePrompt(${task.id})">📅 Assign Date</button>
+            <button class="action-btn snooze-btn" onclick="openEditModal(${task.id})">📅 Assign Date</button>
             <button class="action-btn" onclick="resetCreationTimer(${task.id})">⏳ Reset 7 Days</button>
             <button class="action-btn" onclick="toggleStatus(${task.id})">✓ Done</button>
           </div>
@@ -1638,10 +1817,14 @@
     document.getElementById('current-date').innerText = formatDateShort(todayStr);
   }, 30000);
 
+  // Restore saved UI state on boot
   loadScratchpad();
   renderTimetable();
   renderEvents();
   renderAffirmations();
+  setFocusMode(currentFocusMode, null);
+  setFilter(currentFilter, null);
+  document.getElementById('archive-toggle-text').innerText = showCompleted ? "Hide Completed Tasks" : "Show Completed / Archive";
   checkAuthSession();
 </script>
 
