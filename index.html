@@ -1018,8 +1018,7 @@
     }
     const newTask = {
       id: Date.now(),
-      title: selectedText.split('
-')[0],
+      title: selectedText.split('\n')[0],
       role: 'DHOY',
       subClass: '',
       workType: 'Admin & Paperwork',
@@ -1043,8 +1042,7 @@
     const task = tasks.find(t => t.id === id);
     if (task) {
       const dateTag = formatDateShort(todayStr);
-      task.notes = (task.notes || '') + `
-[${stampText} @ ${dateTag}]`;
+      task.notes = (task.notes || '') + `\n[${stampText} @ ${dateTag}]`;
       syncSingleTaskToSupabase(task);
     }
   }
@@ -1053,8 +1051,7 @@
     const task = tasks.find(t => t.id === id);
     if (task) {
       const dateTag = formatDateShort(todayStr);
-      task.notes = (task.notes || '') + `
-[Chased @ ${dateTag}]`;
+      task.notes = (task.notes || '') + `\n[Chased @ ${dateTag}]`;
       const baseDate = task.date ? parseLocalDate(task.date) : new Date();
       baseDate.setDate(baseDate.getDate() + 3);
       task.date = `${baseDate.getFullYear()}-${String(baseDate.getMonth() + 1).padStart(2, '0')}-${String(baseDate.getDate()).padStart(2, '0')}`;
@@ -1531,7 +1528,7 @@
 
   function exportData() {
     const fullBackup = {
-      version: "18.0",
+      version: "18.1",
       exportDate: new Date().toISOString(),
       user: "Lovepreet (DHoY)",
       scratchpadNote: scratchpadNote,
@@ -1548,13 +1545,11 @@
   }
 
   function exportCSV() {
-    let csv = "ID,Title,Role,WorkType,Stakeholder,Status,Urgent,WaitingOn,DueDate,CreatedDate,CompletedDate,Notes
-";
+    let csv = "ID,Title,Role,WorkType,Stakeholder,Status,Urgent,WaitingOn,DueDate,CreatedDate,CompletedDate,Notes\n";
     tasks.forEach(t => {
       const cleanTitle = `"${(t.title || '').replace(/"/g, '""')}"`;
       const cleanNotes = `"${(t.notes || '').replace(/"/g, '""')}"`;
-      csv += `${t.id},${cleanTitle},${t.role},${t.workType},"${t.stakeholder || ''}",${t.status},${t.isUrgent ? 'Yes' : 'No'},${t.isWaitingOn ? 'Yes' : 'No'},${t.date || ''},${t.createdDate || ''},${t.completedDate || ''},${cleanNotes}
-`;
+      csv += `${t.id},${cleanTitle},${t.role},${t.workType},"${t.stakeholder || ''}",${t.status},${t.isUrgent ? 'Yes' : 'No'},${t.isWaitingOn ? 'Yes' : 'No'},${t.date || ''},${t.createdDate || ''},${t.completedDate || ''},${cleanNotes}\n`;
     });
     const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
     const url = URL.createObjectURL(blob);
