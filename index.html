@@ -643,6 +643,52 @@
   </div>
 </div>
 
+<!-- Sticky Note -> Task Conversion Modal -->
+<div class="modal-overlay" id="sticky-task-modal" style="display: none;" onclick="if(event.target===this) closeStickyTaskModal()">
+  <div class="modal-card">
+    <h2>📌 Convert Sticky Note to Task</h2>
+    <input type="hidden" id="sticky-convert-id" />
+
+    <label for="sticky-task-title">Task Title</label>
+    <input type="text" id="sticky-task-title" placeholder="Task title..." />
+
+    <label for="sticky-task-role">Role / Class</label>
+    <select id="sticky-task-role">
+      <option value="PTA">PTA Coordinator</option>
+      <option value="ENG-1.3">ENG 1.3</option>
+      <option value="ENG-2.3">ENG 2.3</option>
+      <option value="ENG-2.6">ENG 2.6</option>
+      <option value="ENG-3.2">ENG 3.2</option>
+      <option value="ENG-4.2">ENG 4.2</option>
+      <option value="DHOY">Deputy Head of Year (F.1)</option>
+      <option value="House">Head of Morrison House</option>
+    </select>
+
+    <label for="sticky-task-worktype">Work Type</label>
+    <select id="sticky-task-worktype">
+      <option value="Admin & Paperwork">📄 Admin & Paperwork</option>
+      <option value="Lesson Planning & PPT">💻 Lesson Planning & PPT</option>
+      <option value="Event Attendance">🏟️ Event Attendance</option>
+      <option value="Liaison & Email">💬 Liaison & Email</option>
+      <option value="SEQTA Logging">📧 SEQTA / Logging</option>
+      <option value="Pastoral Care">💛 Pastoral Care</option>
+      <option value="Physical Duty">🚶 Physical Duty</option>
+      <option value="Marking & Grading">✏️ Marking & Grading</option>
+    </select>
+
+    <label for="sticky-task-stakeholder">Stakeholder (Optional)</label>
+    <input type="text" id="sticky-task-stakeholder" placeholder="e.g. Mr. Lau, Derek..." />
+
+    <label for="sticky-task-date">Due Date (Leave blank if no fixed date)</label>
+    <input type="date" id="sticky-task-date" />
+
+    <div style="display: flex; gap: 10px; margin-top: 8px;">
+      <button class="modal-btn-secondary" style="flex: 1;" onclick="closeStickyTaskModal()">Cancel</button>
+      <button class="modal-btn-primary" style="flex: 2;" onclick="confirmStickyToTask()">Create Task</button>
+    </div>
+  </div>
+</div>
+
 <!-- Clean Inline Edit Modal -->
 <div class="modal-overlay" id="edit-modal" style="display: none;" onclick="if(event.target===this) closeEditModal()">
   <div class="modal-card">
@@ -1250,23 +1296,58 @@
       return;
     }
     const lines = note.text.trim().split('\n');
+    document.getElementById('sticky-convert-id').value = id;
+    document.getElementById('sticky-task-title').value = lines[0];
+    document.getElementById('sticky-task-role').value = 'PTA';
+    document.getElementById('sticky-task-worktype').value = 'Admin & Paperwork';
+    document.getElementById('sticky-task-stakeholder').value = '';
+    document.getElementById('sticky-task-date').value = '';
+    document.getElementById('sticky-task-modal').style.display = 'flex';
+  }
+
+  function closeStickyTaskModal() {
+    document.getElementById('sticky-task-modal').style.display = 'none';
+  }
+
+  function confirmStickyToTask() {
+    const id = parseInt(document.getElementById('sticky-convert-id').value);
+    const note = stickyNotes.find(n => n.id === id);
+    const titleVal = document.getElementById('sticky-task-title').value.trim();
+    if (!titleVal) {
+      alert("Please enter a task title.");
+      return;
+    }
+
+    let selectedRole = document.getElementById('sticky-task-role').value;
+    let subClass = "";
+    if (selectedRole.startsWith("ENG-")) {
+      subClass = "class-" + selectedRole.replace("ENG-", "").replace(".", "");
+      selectedRole = "English";
+    }
+
+    const lines = note && note.text ? note.text.trim().split('\n') : [];
+    const extraNotes = lines.length > 1 ? lines.slice(1).join('\n') : '';
+
     const newTask = {
       id: Date.now(),
-      title: lines[0],
-      role: 'DHOY',
-      subClass: '',
-      workType: 'Admin & Paperwork',
-      stakeholder: '',
+      title: titleVal,
+      role: selectedRole,
+      subClass: subClass,
+      workType: document.getElementById('sticky-task-worktype').value,
+      stakeholder: document.getElementById('sticky-task-stakeholder').value.trim(),
       isWaitingOn: false,
       isUrgent: false,
-      date: todayStr,
+      date: document.getElementById('sticky-task-date').value,
       createdDate: todayStr,
       status: 'not-started',
-      notes: lines.length > 1 ? lines.slice(1).join('\n') : ''
+      notes: extraNotes
     };
-    tasks.push(newTask);
+
+    // Place at the top of the list so it's immediately visible instead of buried at the bottom
+    tasks.unshift(newTask);
+    closeStickyTaskModal();
     syncSingleTaskToSupabase(newTask);
-    deleteStickyNote(id);
+    if (note) deleteStickyNote(id);
   }
 
   function renderStickyNotes() {
