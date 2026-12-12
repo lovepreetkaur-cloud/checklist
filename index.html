@@ -223,7 +223,7 @@
       box-shadow: 0 2px 6px rgba(37, 99, 235, 0.3);
     }
 
-    /* Sticky Notes Board (Replaces wide Scratchpad) */
+    /* Sticky Notes Board */
     .sticky-board-card {
       background: #fffbeb;
       border: 2px dashed #f59e0b;
@@ -278,7 +278,7 @@
       justify-content: space-between;
       box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
       position: relative;
-      transition: transform 0.15s ease;
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
     }
 
     .sticky-note:hover { transform: translateY(-2px); }
@@ -399,7 +399,7 @@
     .events-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 20px; margin-bottom: 20px; }
     .events-box { background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 14px; padding: 18px 20px; }
     .events-box h4 { margin: 0 0 12px 0; color: #1e40af; font-size: 16px; font-weight: 800; }
-    .event-item { background: #ffffff; padding: 10px 14px; border-radius: 8px; margin-bottom: 8px; font-size: 14px; font-weight: 600; border-left: 4px solid var(--primary); box-shadow: 0 1px 3px rgba(0,0,0,0.03); }
+    .event-item { background: #ffffff; padding: 10px 14px; border-radius: 8px; margin-bottom: 8px; font-size: 14px; font-weight: 600; border-left: 4px solid var(--primary); box-shadow: 0 1px 3px rgba(0,0,0,0.03); display: flex; justify-content: space-between; align-items: center; gap: 8px; }
 
     /* Mid Tools Grid */
     .mid-tools-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 20px; margin-bottom: 20px; }
@@ -419,6 +419,7 @@
 
     .filter-btn { padding: 7px 14px; border: 1px solid var(--border); border-radius: 20px; background: #f8fafc; font-size: 13px; font-weight: 700; cursor: pointer; color: var(--text-muted); transition: all 0.15s ease; }
     .filter-btn.active { background: var(--primary); color: white; border-color: var(--primary); box-shadow: 0 2px 6px rgba(37,99,235,0.25); }
+    .filter-btn:disabled { opacity: 0.45; cursor: not-allowed; }
 
     .sort-btn {
       padding: 7px 14px;
@@ -494,6 +495,7 @@
     }
 
     .task-card:active { cursor: grabbing; }
+    .task-card:focus { outline: 2.5px solid #2563eb; outline-offset: 2px; }
 
     .task-card.dragging {
       opacity: 0.4;
@@ -565,9 +567,28 @@
     .due-date-text { font-weight: 800; color: #1e293b; }
     .created-tag { font-size: 12px; color: #64748b; font-style: italic; }
 
+    .est-time-chip {
+      background: #ecfeff;
+      color: #0e7490;
+      border: 1px solid #a5f3fc;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+    .age-chip {
+      background: #fff7ed;
+      color: #c2410c;
+      border: 1px solid #fed7aa;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+
     .quick-actions-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
 
-    /* Activity Stamp Chips (Deletable & Editable!) */
+    /* Activity Stamp Chips */
     .stamps-container {
       display: flex;
       flex-wrap: wrap;
@@ -621,15 +642,259 @@
     .stamp-btn { background: #dcfce7; color: #15803d; font-weight: 700; }
     .stamp-btn:hover { background: #bbf7d0; }
 
+    /* WP2 Toast Component */
+    .toast-container {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 20000;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      pointer-events: none;
+    }
+    .toast-msg {
+      pointer-events: auto;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #ffffff;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.22);
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      max-width: 92vw;
+      text-align: center;
+    }
+    .toast-msg.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .toast-info { background: #2563eb; }
+    .toast-warn { background: #d97706; }
+    .toast-error { background: #dc2626; }
+
+    /* WP1 Affirmation timestamp chip */
+    .aff-time-chip {
+      display: inline-block;
+      font-size: 11.5px;
+      color: #6b7280;
+      margin-top: 3px;
+      font-weight: 500;
+    }
+
+    /* WP3 My Day Panel */
+    .my-day-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      user-select: none;
+      margin-bottom: 10px;
+    }
+    .my-day-header h3 { margin: 0; color: #1e40af; }
+    .my-day-group-title {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #1e3a8a;
+      margin: 10px 0 6px 0;
+    }
+    .my-day-group-title.overdue-hdr { color: #b91c1c; }
+    .my-day-slot {
+      background: #ffffff;
+      border: 1px solid #dbeafe;
+      border-left: 4px solid #3b82f6;
+      border-radius: 8px;
+      padding: 8px 12px;
+      margin-bottom: 6px;
+      font-size: 13.5px;
+    }
+    .my-day-slot.slot-now {
+      border-color: #2563eb;
+      background: #eff6ff;
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
+    }
+    .my-day-slot.slot-duty {
+      border-left-color: #f97316;
+      background: #fff7ed;
+    }
+    .my-day-slot-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      color: #1e293b;
+    }
+    .my-day-now-badge {
+      background: #2563eb;
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 6px;
+      margin-left: 6px;
+    }
+    .my-day-task-row {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      padding: 6px 10px;
+      margin-top: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+    }
+    .my-day-task-row.overdue-row {
+      background: #fef2f2;
+      border-color: #fecaca;
+      border-left: 4px solid #dc2626;
+      margin-top: 0;
+      margin-bottom: 6px;
+    }
+
+    /* WP5 Global Search Results */
+    .search-results-card {
+      background: #ffffff;
+      border: 2px solid #3b82f6;
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-bottom: 22px;
+      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.1);
+    }
+    .search-results-card h3 {
+      margin: 0 0 12px 0;
+      font-size: 17px;
+      font-weight: 800;
+      color: #1d4ed8;
+    }
+    .search-subgroup-title {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: #475569;
+      margin: 12px 0 6px 0;
+      letter-spacing: 0.4px;
+    }
+    .search-result-item {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 8px 12px;
+      margin-bottom: 6px;
+      font-size: 13.5px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: background 0.15s ease;
+    }
+    .search-result-item:hover {
+      background: #eff6ff;
+      border-color: #93c5fd;
+    }
+    .sticky-highlight {
+      box-shadow: 0 0 0 4px #2563eb !important;
+      transform: scale(1.03);
+    }
+
+    /* WP6 School Events Add Form & Delete Button */
+    .event-del-btn {
+      background: none;
+      border: none;
+      color: #94a3b8;
+      font-weight: 900;
+      cursor: pointer;
+      font-size: 13px;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+    .event-del-btn:hover {
+      color: #ef4444;
+      background: #fee2e2;
+    }
+    .add-event-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed #93c5fd;
+    }
+    .add-event-row input {
+      padding: 6px 10px;
+      border: 1px solid #bfdbfe;
+      border-radius: 6px;
+      font-size: 13px;
+      background: #ffffff;
+    }
+    .add-event-row button {
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* WP7 Timetable Now Strip, Duty Remind & Jump Link */
+    .tt-now-strip {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: #1e40af;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .duty-remind-btn {
+      display: inline-block;
+      margin-top: 4px;
+      background: #ea580c;
+      color: #ffffff;
+      border: none;
+      border-radius: 5px;
+      padding: 2px 7px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .duty-remind-btn:hover { background: #c2410c; }
+    .jump-week-link {
+      background: none;
+      border: none;
+      color: #2563eb;
+      text-decoration: underline;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 2px 6px;
+    }
+
     @media print {
       body { background: #ffffff; padding: 0; }
-      header, .focus-mode-card, .controls-card, .brain-dump-card, .tt-toggle-btn, .action-btn, .drag-handle, .db-status-badge { display: none !important; }
+      #auth-modal, .db-status-badge, .focus-mode-card, .controls-card, .brain-dump-card, .tt-toggle-btn, .jump-week-link, .duty-remind-btn, .add-event-row, .event-del-btn, .action-btn, .drag-handle, .toast-container { display: none !important; }
+      #events-section, #timetable-section, .task-notes-area, .notes-input { display: block !important; }
+      #events-section { display: grid !important; }
       .container { max-width: 100%; }
-      .task-card { break-inside: avoid; shadow: none; border: 1px solid #000; margin-bottom: 12px; }
+      .task-card { break-inside: avoid; box-shadow: none; border: 1px solid #000; margin-bottom: 12px; }
     }
   </style>
 </head>
 <body>
+
+<!-- WP2 Non-blocking Toast Container -->
+<div class="toast-container" id="toast-container" aria-live="polite"></div>
 
 <!-- Standard Email & Password Login Overlay -->
 <div class="modal-overlay" id="auth-modal" style="display: none;">
@@ -679,8 +944,16 @@
     <label for="sticky-task-stakeholder">Stakeholder (Optional)</label>
     <input type="text" id="sticky-task-stakeholder" placeholder="e.g. Mr. Lau, Derek..." />
 
-    <label for="sticky-task-date">Due Date (Leave blank if no fixed date)</label>
-    <input type="date" id="sticky-task-date" />
+    <div style="display: flex; gap: 10px;">
+      <div style="flex: 1;">
+        <label for="sticky-task-date">Due Date (Optional)</label>
+        <input type="date" id="sticky-task-date" />
+      </div>
+      <div style="flex: 1;">
+        <label for="sticky-task-time">Due Time (Optional)</label>
+        <input type="time" id="sticky-task-time" />
+      </div>
+    </div>
 
     <div style="display: flex; gap: 10px; margin-top: 8px;">
       <button class="modal-btn-secondary" style="flex: 1;" onclick="closeStickyTaskModal()">Cancel</button>
@@ -725,8 +998,32 @@
     <label for="edit-task-stakeholder">Stakeholder</label>
     <input type="text" id="edit-task-stakeholder" placeholder="e.g. Mr. Lau, Derek..." />
 
-    <label for="edit-task-date">Due Date</label>
-    <input type="date" id="edit-task-date" />
+    <div style="display: flex; gap: 10px;">
+      <div style="flex: 1;">
+        <label for="edit-task-date">Due Date</label>
+        <input type="date" id="edit-task-date" />
+      </div>
+      <div style="flex: 1;">
+        <label for="edit-task-time">Due Time</label>
+        <input type="time" id="edit-task-time" />
+      </div>
+    </div>
+
+    <div style="display: flex; gap: 10px;">
+      <div style="flex: 1;">
+        <label for="edit-task-est">Est. Minutes</label>
+        <input type="number" id="edit-task-est" min="1" step="5" placeholder="e.g. 15" />
+      </div>
+      <div style="flex: 1;">
+        <label for="edit-task-priority">Priority Tier</label>
+        <select id="edit-task-priority">
+          <option value="">Auto / None</option>
+          <option value="blocking">🔴 Blocking (Urgent)</option>
+          <option value="important">🟡 Important (Waiting/Focus)</option>
+          <option value="whenever">🟢 Whenever (On Track)</option>
+        </select>
+      </div>
+    </div>
 
     <div style="display: flex; gap: 10px; margin-top: 8px;">
       <button class="modal-btn-secondary" style="flex: 1;" onclick="closeEditModal()">Cancel</button>
@@ -786,10 +1083,13 @@
     <div class="sticky-grid" id="sticky-grid"></div>
   </div>
 
-  <!-- Side-by-Side Top Alert Banners -->
+  <!-- Side-by-Side Top Alert Banners (WP3 My Day + Waiting + Stale) -->
   <div class="top-banner-grid">
     <div class="today-banner" id="today-banner">
-      <h3 style="color: #1e40af;">📅 Due Today & Overdue Items</h3>
+      <div class="my-day-header" onclick="toggleMyDayPanel()">
+        <h3>📅 My Day — Period & Task Plan</h3>
+        <span id="my-day-toggle-label" style="font-size:12px; font-weight:700; color:#1e40af;">▼ Hide</span>
+      </div>
       <div id="today-container"></div>
     </div>
 
@@ -804,7 +1104,7 @@
     </div>
   </div>
 
-  <!-- Events Calendar Section -->
+  <!-- Events Calendar Section (WP6 Cloud-Synced + Add Event) -->
   <div class="events-grid" id="events-section">
     <div class="events-box">
       <h4>📌 School Events Today</h4>
@@ -813,15 +1113,25 @@
     <div class="events-box">
       <h4>🗓️ School Events This Week</h4>
       <div id="events-week-container"></div>
+      <div class="add-event-row">
+        <input type="date" id="new-event-date" aria-label="Event date" />
+        <input type="text" id="new-event-title" placeholder="New school event..." style="flex:1; min-width:140px;" onkeydown="if(event.key==='Enter') addSchoolEvent()" />
+        <button onclick="addSchoolEvent()">➕ Add event</button>
+      </div>
     </div>
   </div>
 
-  <!-- Full Week Timetable Visual -->
+  <!-- Full Week Timetable Visual (WP6 ICS Export + WP7 Now Strip & Jump Link) -->
   <div class="timetable-card" id="timetable-section">
     <div class="tt-header">
       <h3>📚 Teaching & Duty Schedule — <span id="week-label" style="color:var(--primary);">Week A</span></h3>
-      <button class="tt-toggle-btn" onclick="toggleWeekView()">Switch to Week <span id="toggle-week-text">B</span></button>
+      <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+        <button class="jump-week-link" id="jump-current-week-btn" style="display:none;" onclick="jumpToCurrentWeek()">Jump to current week</button>
+        <button class="tt-toggle-btn" onclick="exportWeekICS()">📅 Export this week (.ics)</button>
+        <button class="tt-toggle-btn" onclick="toggleWeekView()">Switch to Week <span id="toggle-week-text">B</span></button>
+      </div>
     </div>
+    <div class="tt-now-strip" id="tt-now-strip">Now: checking schedule...</div>
     <div style="overflow-x:auto;">
       <table class="tt-table" id="timetable-table"></table>
     </div>
@@ -863,7 +1173,8 @@
           <option value="Marking & Grading">✏️ Marking & Grading</option>
         </select>
         <input type="text" id="new-task-stakeholder" placeholder="Stakeholder..." style="width: 140px;" />
-        <input type="date" id="new-task-date" />
+        <input type="date" id="new-task-date" aria-label="Due date" />
+        <input type="time" id="new-task-time" aria-label="Due time" />
         <button onclick="addTask()">Add Task</button>
       </div>
     </div>
@@ -872,12 +1183,13 @@
   <!-- Search & Filter Bar -->
   <div class="controls-card" id="controls-section">
     <div class="search-filter-row">
-      <input type="text" id="search-bar" class="search-input" placeholder="🔍 Search tasks, students, notes, or stakeholders..." oninput="debouncedSearch()" />
+      <input type="text" id="search-bar" class="search-input" placeholder="🔍 Search tasks, affirmations, stickies, events..." oninput="debouncedSearch()" />
       <button class="filter-btn active" id="btn-filter-ALL" onclick="setFilter('ALL', this)">All Roles</button>
       <button class="filter-btn" id="btn-filter-PTA" onclick="setFilter('PTA', this)">PTA</button>
       <button class="filter-btn" id="btn-filter-English" onclick="setFilter('English', this)">English</button>
       <button class="filter-btn" id="btn-filter-DHOY" onclick="setFilter('DHOY', this)">DHOY F.1</button>
       <button class="filter-btn" id="btn-filter-House" onclick="setFilter('House', this)">Morrison House</button>
+      <button class="filter-btn" id="btn-filter-FREE" onclick="toggleFreePeriodFilter(this)">⏱️ Fits in free period</button>
       <button class="sort-btn" id="btn-sort-toggle" onclick="toggleSortMode()">↕️ Order: Manual</button>
     </div>
     <div class="backup-row">
@@ -887,6 +1199,12 @@
       <button class="action-btn" onclick="importData()">📥 Import Backup</button>
       <input type="file" id="import-file" style="display:none" onchange="handleFileImport(event)" />
     </div>
+  </div>
+
+  <!-- WP5 Global Search Results Section -->
+  <div class="search-results-card" id="search-results-section" style="display: none;">
+    <h3>🔎 Search Results</h3>
+    <div id="search-results-container"></div>
   </div>
 
   <!-- Priority Alert Section -->
@@ -928,6 +1246,38 @@
 </div>
 
 <script>
+  /*
+   * CHANGES:
+   * - WP1: Added created_at ISO timestamp on new affirmations, sorted ascending, rendered muted local time chip.
+   * - WP2: Added throttled non-blocking toast system, pure dbRowToTask/taskToDbRow mappers, updatedAt LWW conflict guard, active textarea race protection + blur flush, error surfacing, and timestamp exports.
+   * - WP3: Replaced flat Due Today banner with collapsible "My Day" period-merged agenda (Overdue, Timetable Slots + Duties, Today No Time).
+   * - WP4: Added optional dueTime, estimatedMinutes ("Fits in free period" filter), priority tier synced with traffic lights, and age chip on undated tasks.
+   * - WP5: Extended search bar across tasks, affirmations, sticky notes, and school events with an interactive Search Results panel.
+   * - WP6: Added cloud-synced school_events table with fallback seed, inline Add/Delete event controls, realtime subscription, and .ics calendar export.
+   * - WP7: Added live "Now:" timetable strip, duty 10-min Reminder button via Notification API, and "Jump to current week" link.
+   * - WP8: Added aria-labels to icon buttons, task card keyboard shortcuts (Enter/x/s), visibility-paused 30s interval, DOM-diff card skipping, and print unhide rules.
+   * - WP9: Documented required Supabase RLS policies and added persistent red toast detection for RLS (42501 / row-level security) errors.
+   * - WP10: Added schema_version 20 to JSON export, backward-compatible updatedAt backfill on import, pre-export/import notes flush, and count toast.
+   *
+   * REQUIRED SUPABASE SQL MIGRATIONS & RLS VERIFICATION:
+   *   alter table affirmations add column if not exists created_at timestamptz default now();
+   *   alter table tasks add column if not exists updated_at timestamptz default now();
+   *   alter table tasks add column if not exists due_time text;
+   *   alter table tasks add column if not exists estimated_minutes integer;
+   *   alter table tasks add column if not exists priority text;
+   *   create table if not exists school_events (
+   *     id bigint primary key,
+   *     date date not null,
+   *     title text not null,
+   *     created_at timestamptz default now()
+   *   );
+   *
+   * RLS POLICIES TO VERIFY IN SUPABASE (WP9):
+   *   Add `owner uuid default auth.uid()` column to `tasks`, `sticky_notes`, `affirmations`, and `school_events`,
+   *   enable RLS on all 4 tables, and create SELECT/INSERT/UPDATE/DELETE policies with `using (auth.uid() = owner)`
+   *   and `with check (auth.uid() = owner)`.
+   */
+
   // Supabase Credentials Connection
   const SUPABASE_URL = "https://fxxbpocjmfosltaawyzd.supabase.co";
   const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_9V2c5Q6DYisRaHN71xcTtA_YigFok-J";
@@ -935,6 +1285,53 @@
 
   // Set your Term Start Monday (YYYY-MM-DD) for automatic Week A / Week B detection
   const TERM_WEEK_A_START = "2026-08-31";
+
+  // --- WP2 & WP9: Non-blocking Toast & RLS / Missing Column Error Helper ---
+  const toastThrottleMap = {};
+
+  function showToast(message, variant = 'info', persistent = false) {
+    const now = Date.now();
+    const key = `${variant}:${message}`;
+    if (!persistent && toastThrottleMap[key] && (now - toastThrottleMap[key] < 5000)) {
+      return;
+    }
+    toastThrottleMap[key] = now;
+
+    const container = document.getElementById('toast-container');
+    if (!container) return;
+
+    const el = document.createElement('div');
+    el.className = `toast-msg toast-${variant}`;
+    el.innerText = message;
+    container.appendChild(el);
+
+    requestAnimationFrame(() => el.classList.add('show'));
+
+    if (!persistent) {
+      setTimeout(() => {
+        el.classList.remove('show');
+        setTimeout(() => el.remove(), 260);
+      }, 4000);
+    }
+  }
+
+  function handleSupabaseError(err, fallbackMsg = 'Sync failed — saved locally') {
+    if (!err) return;
+    console.error('Supabase error:', err);
+    const code = String(err.code || '');
+    const msg = String(err.message || '').toLowerCase();
+
+    if (code === '42501' || msg.includes('row-level security')) {
+      showToast('RLS blocks access — check Supabase policies.', 'error', true);
+      return;
+    }
+    if (code === 'PGRST204' || code === '42703' || msg.includes('column') || msg.includes('schema cache')) {
+      console.warn('Missing Supabase column detected:', err.message);
+      showToast(`DB schema mismatch: ${err.message}`, 'warn');
+      return;
+    }
+    showToast(fallbackMsg, 'warn');
+  }
 
   function updateDbStatusUI(status, label) {
     const dot = document.getElementById('db-status-dot');
@@ -988,7 +1385,7 @@
     location.reload();
   }
 
-  // Local Timezone Safe Helpers (Hong Kong UTC+8 Fix)
+  // Local Timezone Safe Helpers
   function getTodayLocalStr() {
     const d = new Date();
     return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
@@ -1021,24 +1418,138 @@
       .replace(/'/g, '&#039;');
   }
 
+  function formatAffirmationTimestamp(isoStr) {
+    if (!isoStr) return '';
+    const d = new Date(isoStr);
+    if (isNaN(d.getTime())) return '';
+    const weekday = d.toLocaleDateString('en-GB', { weekday: 'short' });
+    const day = d.toLocaleDateString('en-GB', { day: '2-digit' });
+    const month = d.toLocaleDateString('en-GB', { month: 'short' });
+    const time = d.toLocaleTimeString('en-GB', { hour: 'numeric', minute: '2-digit', hour12: true }).toLowerCase();
+    return `${weekday} ${day} ${month}, ${time}`;
+  }
+
+  // --- WP2: Pure snake_case <-> camelCase Mapping Functions for Tasks ---
+  function dbRowToTask(row, existingLocal = null) {
+    const base = existingLocal ? { ...existingLocal } : {};
+    const mapped = { ...base };
+
+    if (row.id !== undefined) mapped.id = row.id;
+    if (row.title !== undefined) mapped.title = row.title;
+    if (row.role !== undefined) mapped.role = row.role;
+    if (row.stakeholder !== undefined) mapped.stakeholder = row.stakeholder;
+    if (row.date !== undefined) mapped.date = row.date;
+    if (row.status !== undefined) mapped.status = row.status;
+    if (row.notes !== undefined) mapped.notes = row.notes;
+
+    const subClassVal = row.sub_class !== undefined ? row.sub_class : row.subClass;
+    if (subClassVal !== undefined) mapped.subClass = subClassVal;
+
+    const workTypeVal = row.work_type !== undefined ? row.work_type : row.workType;
+    if (workTypeVal !== undefined) mapped.workType = workTypeVal;
+
+    const isWaitingVal = row.is_waiting_on !== undefined ? row.is_waiting_on : row.isWaitingOn;
+    if (isWaitingVal !== undefined) mapped.isWaitingOn = Boolean(isWaitingVal);
+
+    const isUrgentVal = row.is_urgent !== undefined ? row.is_urgent : row.isUrgent;
+    if (isUrgentVal !== undefined) mapped.isUrgent = Boolean(isUrgentVal);
+
+    const createdDateVal = row.created_date !== undefined ? row.created_date : row.createdDate;
+    if (createdDateVal !== undefined) mapped.createdDate = createdDateVal;
+
+    const completedDateVal = row.completed_date !== undefined ? row.completed_date : row.completedDate;
+    if (completedDateVal !== undefined) mapped.completedDate = completedDateVal;
+
+    const updatedAtVal = row.updated_at !== undefined ? row.updated_at : row.updatedAt;
+    if (updatedAtVal !== undefined) mapped.updatedAt = updatedAtVal;
+
+    const dueTimeVal = row.due_time !== undefined ? row.due_time : row.dueTime;
+    if (dueTimeVal !== undefined) mapped.dueTime = dueTimeVal || '';
+
+    const estMinVal = row.estimated_minutes !== undefined ? row.estimated_minutes : row.estimatedMinutes;
+    if (estMinVal !== undefined) mapped.estimatedMinutes = estMinVal !== null && estMinVal !== '' ? Number(estMinVal) : null;
+
+    if (row.priority !== undefined) mapped.priority = row.priority || null;
+
+    return mapped;
+  }
+
+  function taskToDbRow(task) {
+    const nowIso = new Date().toISOString();
+    task.updatedAt = nowIso;
+    return {
+      id: task.id,
+      title: task.title || '',
+      role: task.role || 'PTA',
+      sub_class: task.subClass || '',
+      work_type: task.workType || 'Admin & Paperwork',
+      stakeholder: task.stakeholder || '',
+      is_waiting_on: Boolean(task.isWaitingOn),
+      is_urgent: Boolean(task.isUrgent),
+      date: task.date || null,
+      due_time: task.dueTime || null,
+      estimated_minutes: task.estimatedMinutes !== undefined && task.estimatedMinutes !== null && task.estimatedMinutes !== '' ? Number(task.estimatedMinutes) : null,
+      priority: task.priority || null,
+      created_date: task.createdDate || todayStr,
+      completed_date: task.completedDate || null,
+      status: task.status || 'not-started',
+      notes: task.notes || '',
+      updated_at: nowIso
+    };
+  }
+
   let todayStr = getTodayLocalStr();
   let currentWeekView = detectCurrentWeek();
   let currentFocusMode = sessionStorage.getItem('dash_focus_mode') || 'ALL';
   let currentFilter = sessionStorage.getItem('dash_filter') || 'ALL';
-  let sortMode = sessionStorage.getItem('dash_sort_mode') || 'manual'; // 'manual' | 'due'
+  let filterFreePeriodOnly = false;
+  let sortMode = sessionStorage.getItem('dash_sort_mode') || 'manual';
   let showCompleted = sessionStorage.getItem('dash_show_completed') === 'true';
+  let myDayCollapsed = sessionStorage.getItem('dash_myday_collapsed') === 'true';
   let draggedTaskId = null;
   let searchTimer = null;
-  let notesSaveTimer = null;
+  let notesSaveTimers = {};
   let stickySaveTimers = {};
+  let dutyReminderTimeouts = [];
+  let deferredRenderAfterBlur = false;
+  const lastRenderedCardHash = {};
 
-  const initialTasks = [];
+  const seedSchoolEvents = [
+    { id: 1001, date: "2026-10-05", title: "SWT Meeting / Coffee Meeting F.1 & 2 / HKSSF Swimming" },
+    { id: 1002, date: "2026-10-06", title: "KMS Survey (F.4) / Coffee Meeting F.3-6 / HKSSF Swimming" },
+    { id: 1003, date: "2026-10-07", title: "Assembly / 1st Progress Report LOA & Effort Grade Input" },
+    { id: 1004, date: "2026-10-08", title: "Inter-house Badminton Competition (After School)" },
+    { id: 1005, date: "2026-10-09", title: "PTA Teachers Meeting Presentation & Australia Study Tour" },
+    { id: 1006, date: "2026-10-10", title: "Admission Briefing (Back-up Day) / UK Study Tour" },
+    { id: 1007, date: "2026-10-12", title: "Student Council Campaign Day" },
+    { id: 1008, date: "2026-10-13", title: "Student Council Campaign Day" },
+    { id: 1009, date: "2026-10-14", title: "Life-wide Learning Week (F.1-F.6)" },
+    { id: 1010, date: "2026-10-15", title: "Life-wide Learning Week (F.1-F.6)" },
+    { id: 1011, date: "2026-10-16", title: "Life-wide Learning Week (F.1-F.6)" },
+    { id: 1012, date: "2026-10-23", title: "1st Progress Report SEQTA Release" },
+    { id: 1013, date: "2026-10-26", title: "Student-Teacher Conference (PM)" },
+    { id: 1014, date: "2026-10-27", title: "Student-Teacher Conference (PM) / KMS Survey (F.3)" },
+    { id: 1015, date: "2026-10-28", title: "Assembly / Academic Meeting / Student Council Debate" },
+    { id: 1016, date: "2026-10-30", title: "Parent-Teacher Conference (Whole Day)" },
+    { id: 1017, date: "2026-10-31", title: "Parent-Teacher Conference (Whole Day)" },
+    { id: 1018, date: "2026-11-02", title: "HKSSF Cross Country / Student Council Election" },
+    { id: 1019, date: "2026-11-03", title: "Inter-house Volleyball Competition (Lunch) / Student Council Election" },
+    { id: 1020, date: "2026-11-04", title: "Department Meeting / Inter-house Volleyball Competition (Lunch)" },
+    { id: 1021, date: "2026-11-05", title: "International Fun Fair Preparation (Half Day School)" },
+    { id: 1022, date: "2026-11-06", title: "International Fun Fair 2026 / PTA EXCO Meeting" },
+    { id: 1023, date: "2026-11-07", title: "Staff Development Day (No School for Students)" },
+    { id: 1024, date: "2026-11-09", title: "SWT Meeting / Inter-house Volleyball Competition (Lunch)" },
+    { id: 1025, date: "2026-11-10", title: "KMS Survey (F.2)" },
+    { id: 1026, date: "2026-11-11", title: "Assembly / Casual Dress Day (Watoto)" },
+    { id: 1027, date: "2026-11-12", title: "Inter-house Drama Competition (After School)" },
+    { id: 1028, date: "2026-11-13", title: "Influenza Seasonal Vaccination" }
+  ];
 
-  let tasks = JSON.parse(localStorage.getItem('teacher_dashboard_tasks_v17')) || initialTasks;
+  let tasks = (JSON.parse(localStorage.getItem('teacher_dashboard_tasks_v17')) || []).map(r => dbRowToTask(r));
   let affirmations = JSON.parse(localStorage.getItem('teacher_dashboard_affs_v17')) || [];
   let stickyNotes = JSON.parse(localStorage.getItem('teacher_dashboard_stickies_v1')) || [];
+  let schoolEvents = JSON.parse(localStorage.getItem('teacher_dashboard_events_v1')) || [...seedSchoolEvents];
 
-  // Migrate legacy plain-text scratchpad if user had one saved
   const legacyPad = localStorage.getItem('teacher_dashboard_scratchpad');
   if (legacyPad && legacyPad.trim() && stickyNotes.length === 0) {
     stickyNotes.push({ id: Date.now(), text: legacyPad.trim(), color: 'yellow' });
@@ -1091,8 +1602,6 @@
     if (btn) setFilter(role, btn);
   }
 
-  // --- Sort Toggle (Manual / Created Order vs Due Date) ---
-
   function toggleSortMode() {
     sortMode = sortMode === 'manual' ? 'due' : 'manual';
     sessionStorage.setItem('dash_sort_mode', sortMode);
@@ -1112,7 +1621,7 @@
     }
   }
 
-  // --- Supabase Sync Functions (Tasks, Sticky Notes & Affirmations) ---
+  // --- Supabase Sync Functions ---
 
   async function loadAllFromSupabase() {
     updateDbStatusUI('connecting', 'Syncing...');
@@ -1120,43 +1629,75 @@
       // 1. Load Tasks
       const { data: taskData, error: taskError } = await supabaseClient.from('tasks').select('*');
       if (taskError) {
-        console.warn("Supabase fetch error (local fallback mode):", taskError);
+        handleSupabaseError(taskError);
         updateDbStatusUI('disconnected', 'Offline (Local)');
         return;
       }
       if (taskData) {
-        tasks = taskData;
+        const localById = new Map(tasks.map(t => [t.id, t]));
+        tasks = taskData.map(row => dbRowToTask(row, localById.get(row.id) || null));
         localStorage.setItem('teacher_dashboard_tasks_v17', JSON.stringify(tasks));
       }
 
-      // 2. Load Sticky Notes (from sticky_notes table)
+      // 2. Load Sticky Notes
       const { data: stickyData, error: stickyError } = await supabaseClient
         .from('sticky_notes')
         .select('*')
         .order('id', { ascending: true });
-      if (!stickyError && stickyData) {
+      if (stickyError) {
+        handleSupabaseError(stickyError);
+      } else if (stickyData) {
         stickyNotes = stickyData;
         localStorage.setItem('teacher_dashboard_stickies_v1', JSON.stringify(stickyNotes));
         renderStickyNotes();
       }
 
-      // 3. Load Affirmations (from affirmations table)
+      // 3. Load Affirmations
       const { data: affData, error: affError } = await supabaseClient
         .from('affirmations')
         .select('*')
         .order('id', { ascending: true });
-      if (!affError && affData) {
-        affirmations = affData;
+      if (affError) {
+        handleSupabaseError(affError);
+      } else if (affData) {
+        affirmations = affData.map(a => ({
+          id: a.id,
+          name: a.name,
+          reason: a.reason,
+          created_at: a.created_at || null
+        }));
         localStorage.setItem('teacher_dashboard_affs_v17', JSON.stringify(affirmations));
         renderAffirmations();
       }
 
+      // 4. Load School Events (WP6)
+      const { data: eventData, error: eventError } = await supabaseClient
+        .from('school_events')
+        .select('*')
+        .order('date', { ascending: true });
+      if (eventError) {
+        console.warn('school_events table unreachable or missing, using local/seed events:', eventError.message);
+        handleSupabaseError(eventError, 'Events loaded from local backup');
+      } else if (eventData && eventData.length > 0) {
+        schoolEvents = eventData;
+        localStorage.setItem('teacher_dashboard_events_v1', JSON.stringify(schoolEvents));
+      } else if (eventData && eventData.length === 0) {
+        schoolEvents = [...seedSchoolEvents];
+        localStorage.setItem('teacher_dashboard_events_v1', JSON.stringify(schoolEvents));
+      }
+
+      renderEvents();
       render();
       updateDbStatusUI('connected', 'DB Connected');
     } catch (err) {
-      console.warn("Supabase network error:", err);
+      handleSupabaseError(err);
       updateDbStatusUI('disconnected', 'Offline (Local)');
     }
+  }
+
+  function isNotesTextareaFocusedForTask(taskId) {
+    const active = document.activeElement;
+    return active && active.classList && active.classList.contains('notes-input') && String(active.getAttribute('data-task-id')) === String(taskId);
   }
 
   function subscribeToRealtimeChanges() {
@@ -1165,12 +1706,32 @@
       .on('postgres_changes', { event: '*', schema: 'public', table: 'tasks' }, (payload) => {
         if (payload.eventType === 'INSERT' || payload.eventType === 'UPDATE') {
           const idx = tasks.findIndex(t => t.id === payload.new.id);
-          if (idx !== -1) tasks[idx] = payload.new;
-          else tasks.push(payload.new);
+          const existing = idx !== -1 ? tasks[idx] : null;
+          const incomingTask = dbRowToTask(payload.new, existing);
+
+          // WP2: Last-write-wins by updated_at timestamp
+          if (existing && existing.updatedAt && incomingTask.updatedAt) {
+            const localTime = Date.parse(existing.updatedAt);
+            const incomingTime = Date.parse(incomingTask.updatedAt);
+            if (!isNaN(localTime) && !isNaN(incomingTime) && incomingTime < localTime) {
+              return;
+            }
+          }
+
+          if (idx !== -1) tasks[idx] = incomingTask;
+          else tasks.push(incomingTask);
+
+          localStorage.setItem('teacher_dashboard_tasks_v17', JSON.stringify(tasks));
+
+          // WP2: Skip re-render while user is actively typing in this task's notes textarea
+          if (isNotesTextareaFocusedForTask(incomingTask.id)) {
+            deferredRenderAfterBlur = true;
+            return;
+          }
         } else if (payload.eventType === 'DELETE') {
           tasks = tasks.filter(t => t.id !== payload.old.id);
+          localStorage.setItem('teacher_dashboard_tasks_v17', JSON.stringify(tasks));
         }
-        localStorage.setItem('teacher_dashboard_tasks_v17', JSON.stringify(tasks));
         render();
       })
       .on('postgres_changes', { event: '*', schema: 'public', table: 'sticky_notes' }, (payload) => {
@@ -1186,54 +1747,79 @@
       })
       .on('postgres_changes', { event: '*', schema: 'public', table: 'affirmations' }, (payload) => {
         if (payload.eventType === 'INSERT' || payload.eventType === 'UPDATE') {
-          const idx = affirmations.findIndex(a => a.id === payload.new.id);
-          if (idx !== -1) affirmations[idx] = payload.new;
-          else affirmations.push(payload.new);
+          const mappedAff = {
+            id: payload.new.id,
+            name: payload.new.name,
+            reason: payload.new.reason,
+            created_at: payload.new.created_at || null
+          };
+          const idx = affirmations.findIndex(a => a.id === mappedAff.id);
+          if (idx !== -1) affirmations[idx] = mappedAff;
+          else affirmations.push(mappedAff);
         } else if (payload.eventType === 'DELETE') {
           affirmations = affirmations.filter(a => a.id !== payload.old.id);
         }
         localStorage.setItem('teacher_dashboard_affs_v17', JSON.stringify(affirmations));
         renderAffirmations();
       })
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'school_events' }, (payload) => {
+        if (payload.eventType === 'INSERT' || payload.eventType === 'UPDATE') {
+          const idx = schoolEvents.findIndex(ev => ev.id === payload.new.id);
+          if (idx !== -1) schoolEvents[idx] = payload.new;
+          else schoolEvents.push(payload.new);
+        } else if (payload.eventType === 'DELETE') {
+          schoolEvents = schoolEvents.filter(ev => ev.id !== payload.old.id);
+        }
+        localStorage.setItem('teacher_dashboard_events_v1', JSON.stringify(schoolEvents));
+        renderEvents();
+      })
       .subscribe();
   }
 
   async function syncSingleTaskToSupabase(taskObj, reRender = true) {
+    const dbRow = taskToDbRow(taskObj);
     localStorage.setItem('teacher_dashboard_tasks_v17', JSON.stringify(tasks));
     if (reRender) render();
 
     try {
       const { error } = await supabaseClient
         .from('tasks')
-        .upsert(taskObj, { onConflict: 'id' });
+        .upsert(dbRow, { onConflict: 'id' });
       
       if (error) {
-        console.error("Error syncing task to Supabase:", error);
+        handleSupabaseError(error);
         updateDbStatusUI('disconnected', 'Offline (Local)');
       } else {
         updateDbStatusUI('connected', 'DB Connected');
       }
     } catch (err) {
-      console.error("Supabase network error:", err);
+      handleSupabaseError(err);
       updateDbStatusUI('disconnected', 'Offline (Local)');
     }
   }
 
   async function saveAllTasksBatch(reRender = true) {
+    const dbRows = tasks.map(t => taskToDbRow(t));
     localStorage.setItem('teacher_dashboard_tasks_v17', JSON.stringify(tasks));
     if (reRender) render();
 
     try {
       const { error } = await supabaseClient
         .from('tasks')
-        .upsert(tasks, { onConflict: 'id' });
-      if (!error) updateDbStatusUI('connected', 'DB Connected');
+        .upsert(dbRows, { onConflict: 'id' });
+      if (error) {
+        handleSupabaseError(error);
+        updateDbStatusUI('disconnected', 'Offline (Local)');
+      } else {
+        updateDbStatusUI('connected', 'DB Connected');
+      }
     } catch (err) {
+      handleSupabaseError(err);
       updateDbStatusUI('disconnected', 'Offline (Local)');
     }
   }
 
-  // --- Sticky Notes Board (Square Cards Synced to Supabase) ---
+  // --- Sticky Notes Board ---
 
   async function addStickyNote() {
     const note = { id: Date.now(), text: '', color: 'yellow' };
@@ -1248,8 +1834,11 @@
 
     try {
       const { error } = await supabaseClient.from('sticky_notes').upsert(note, { onConflict: 'id' });
-      if (!error) updateDbStatusUI('connected', 'DB Connected');
-    } catch (e) {}
+      if (error) handleSupabaseError(error);
+      else updateDbStatusUI('connected', 'DB Connected');
+    } catch (e) {
+      handleSupabaseError(e);
+    }
   }
 
   function updateStickyText(id, val) {
@@ -1262,8 +1851,11 @@
     stickySaveTimers[id] = setTimeout(async () => {
       try {
         const { error } = await supabaseClient.from('sticky_notes').upsert(note, { onConflict: 'id' });
-        if (!error) updateDbStatusUI('connected', 'DB Connected');
-      } catch (e) {}
+        if (error) handleSupabaseError(error);
+        else updateDbStatusUI('connected', 'DB Connected');
+      } catch (e) {
+        handleSupabaseError(e);
+      }
     }, 500);
   }
 
@@ -1275,8 +1867,11 @@
     renderStickyNotes();
 
     try {
-      await supabaseClient.from('sticky_notes').upsert(note, { onConflict: 'id' });
-    } catch (e) {}
+      const { error } = await supabaseClient.from('sticky_notes').upsert(note, { onConflict: 'id' });
+      if (error) handleSupabaseError(error);
+    } catch (e) {
+      handleSupabaseError(e);
+    }
   }
 
   async function deleteStickyNote(id) {
@@ -1285,14 +1880,17 @@
     renderStickyNotes();
 
     try {
-      await supabaseClient.from('sticky_notes').delete().eq('id', id);
-    } catch (e) {}
+      const { error } = await supabaseClient.from('sticky_notes').delete().eq('id', id);
+      if (error) handleSupabaseError(error);
+    } catch (e) {
+      handleSupabaseError(e);
+    }
   }
 
   function convertStickyToTask(id) {
     const note = stickyNotes.find(n => n.id === id);
     if (!note || !note.text.trim()) {
-      alert("Write something on the sticky note first!");
+      showToast('Write something on the sticky note first!', 'warn');
       return;
     }
     const lines = note.text.trim().split('\n');
@@ -1302,6 +1900,7 @@
     document.getElementById('sticky-task-worktype').value = 'Admin & Paperwork';
     document.getElementById('sticky-task-stakeholder').value = '';
     document.getElementById('sticky-task-date').value = '';
+    document.getElementById('sticky-task-time').value = '';
     document.getElementById('sticky-task-modal').style.display = 'flex';
   }
 
@@ -1314,7 +1913,7 @@
     const note = stickyNotes.find(n => n.id === id);
     const titleVal = document.getElementById('sticky-task-title').value.trim();
     if (!titleVal) {
-      alert("Please enter a task title.");
+      showToast('Please enter a task title.', 'warn');
       return;
     }
 
@@ -1338,12 +1937,15 @@
       isWaitingOn: false,
       isUrgent: false,
       date: document.getElementById('sticky-task-date').value,
+      dueTime: document.getElementById('sticky-task-time').value,
+      estimatedMinutes: null,
+      priority: null,
       createdDate: todayStr,
+      updatedAt: new Date().toISOString(),
       status: 'not-started',
       notes: extraNotes
     };
 
-    // Place at the top of the list so it's immediately visible instead of buried at the bottom
     tasks.unshift(newTask);
     closeStickyTaskModal();
     syncSingleTaskToSupabase(newTask);
@@ -1362,16 +1964,17 @@
 
     stickyNotes.forEach(note => {
       const card = document.createElement('div');
+      card.id = `sticky-card-${note.id}`;
       card.className = `sticky-note color-${note.color || 'yellow'}`;
       card.innerHTML = `
         <div class="sticky-note-top">
           <div class="sticky-color-dots">
-            <button class="color-dot-btn" style="background:#fef08a;" title="Yellow" onclick="changeStickyColor(${note.id}, 'yellow')"></button>
-            <button class="color-dot-btn" style="background:#fce7f3;" title="Pink" onclick="changeStickyColor(${note.id}, 'pink')"></button>
-            <button class="color-dot-btn" style="background:#e0f2fe;" title="Blue" onclick="changeStickyColor(${note.id}, 'blue')"></button>
-            <button class="color-dot-btn" style="background:#dcfce7;" title="Green" onclick="changeStickyColor(${note.id}, 'green')"></button>
+            <button class="color-dot-btn" style="background:#fef08a;" aria-label="Yellow sticky color" title="Yellow" onclick="changeStickyColor(${note.id}, 'yellow')"></button>
+            <button class="color-dot-btn" style="background:#fce7f3;" aria-label="Pink sticky color" title="Pink" onclick="changeStickyColor(${note.id}, 'pink')"></button>
+            <button class="color-dot-btn" style="background:#e0f2fe;" aria-label="Blue sticky color" title="Blue" onclick="changeStickyColor(${note.id}, 'blue')"></button>
+            <button class="color-dot-btn" style="background:#dcfce7;" aria-label="Green sticky color" title="Green" onclick="changeStickyColor(${note.id}, 'green')"></button>
           </div>
-          <button class="sticky-mini-btn" title="Delete sticky" onclick="deleteStickyNote(${note.id})">✕</button>
+          <button class="sticky-mini-btn" aria-label="Delete sticky note" title="Delete sticky" onclick="deleteStickyNote(${note.id})">✕</button>
         </div>
         <textarea 
           id="sticky-ta-${note.id}"
@@ -1387,7 +1990,7 @@
     });
   }
 
-  // --- Deletable & Editable Activity Stamps (Stored inside task.notes cleanly) ---
+  // --- Activity Stamps ---
 
   function parseStampsAndNotes(rawNotes) {
     const lines = (rawNotes || '').split('\n');
@@ -1470,18 +2073,40 @@
     syncSingleTaskToSupabase(task);
   }
 
-  // --- Traffic Light System (Replaces Waiting / Un-Waiting / Urgent clutter) ---
-  // Cycle:
-  // 1) 'green' (On Track: isWaitingOn=false, isUrgent=false, status!='completed')
-  // 2) 'amber' (Waiting On Others: isWaitingOn=true, isUrgent=false)
-  // 3) 'red'   (Urgent / Blocked: isUrgent=true)
-  // 4) 'done'  (Completed: status='completed')
+  // --- WP4: Traffic Light & Priority Tier Sync ---
 
   function getTrafficState(task) {
     if (task.status === 'completed') return 'done';
-    if (task.isUrgent) return 'red';
-    if (task.isWaitingOn) return 'amber';
+    if (task.priority === 'blocking' || task.isUrgent) return 'red';
+    if (task.priority === 'important' || task.isWaitingOn) return 'amber';
     return 'green';
+  }
+
+  function applyTrafficToTask(task, state) {
+    if (state === 'green') {
+      task.priority = 'whenever';
+      task.isWaitingOn = false;
+      task.isUrgent = false;
+      if (task.status === 'completed') task.status = 'in-progress';
+      task.completedDate = null;
+    } else if (state === 'amber') {
+      task.priority = 'important';
+      task.isWaitingOn = true;
+      task.isUrgent = false;
+      if (task.status === 'not-started' || task.status === 'completed') task.status = 'in-progress';
+      task.completedDate = null;
+    } else if (state === 'red') {
+      task.priority = 'blocking';
+      task.isWaitingOn = false;
+      task.isUrgent = true;
+      if (task.status === 'not-started' || task.status === 'completed') task.status = 'in-progress';
+      task.completedDate = null;
+    } else if (state === 'done') {
+      task.isWaitingOn = false;
+      task.isUrgent = false;
+      task.status = 'completed';
+      task.completedDate = todayStr;
+    }
   }
 
   function cycleTrafficLight(id) {
@@ -1489,101 +2114,213 @@
     if (!task) return;
 
     const current = getTrafficState(task);
-    if (current === 'green') {
-      // Green -> Amber (Waiting)
-      task.isWaitingOn = true;
-      task.isUrgent = false;
-      if (task.status === 'not-started') task.status = 'in-progress';
-    } else if (current === 'amber') {
-      // Amber -> Red (Urgent)
-      task.isWaitingOn = false;
-      task.isUrgent = true;
-      if (task.status === 'not-started') task.status = 'in-progress';
-    } else if (current === 'red') {
-      // Red -> Done (Completed)
-      task.isWaitingOn = false;
-      task.isUrgent = false;
-      task.status = 'completed';
-      task.completedDate = todayStr;
-    } else {
-      // Done -> Green (On Track)
-      task.isWaitingOn = false;
-      task.isUrgent = false;
-      task.status = 'in-progress';
-      task.completedDate = null;
-    }
-
+    const nextMap = {
+      green: 'amber',
+      amber: 'red',
+      red: 'done',
+      done: 'green'
+    };
+    applyTrafficToTask(task, nextMap[current]);
     syncSingleTaskToSupabase(task);
   }
 
-  // --- School Events & Timetable ---
-
-  const schoolEvents = [
-    { date: "2026-10-05", title: "SWT Meeting / Coffee Meeting F.1 & 2 / HKSSF Swimming" },
-    { date: "2026-10-06", title: "KMS Survey (F.4) / Coffee Meeting F.3-6 / HKSSF Swimming" },
-    { date: "2026-10-07", title: "Assembly / 1st Progress Report LOA & Effort Grade Input" },
-    { date: "2026-10-08", title: "Inter-house Badminton Competition (After School)" },
-    { date: "2026-10-09", title: "PTA Teachers Meeting Presentation & Australia Study Tour" },
-    { date: "2026-10-10", title: "Admission Briefing (Back-up Day) / UK Study Tour" },
-    { date: "2026-10-12", title: "Student Council Campaign Day" },
-    { date: "2026-10-13", title: "Student Council Campaign Day" },
-    { date: "2026-10-14", title: "Life-wide Learning Week (F.1-F.6)" },
-    { date: "2026-10-15", title: "Life-wide Learning Week (F.1-F.6)" },
-    { date: "2026-10-16", title: "Life-wide Learning Week (F.1-F.6)" },
-    { date: "2026-10-23", title: "1st Progress Report SEQTA Release" },
-    { date: "2026-10-26", title: "Student-Teacher Conference (PM)" },
-    { date: "2026-10-27", title: "Student-Teacher Conference (PM) / KMS Survey (F.3)" },
-    { date: "2026-10-28", title: "Assembly / Academic Meeting / Student Council Debate" },
-    { date: "2026-10-30", title: "Parent-Teacher Conference (Whole Day)" },
-    { date: "2026-10-31", title: "Parent-Teacher Conference (Whole Day)" },
-    { date: "2026-11-02", title: "HKSSF Cross Country / Student Council Election" },
-    { date: "2026-11-03", title: "Inter-house Volleyball Competition (Lunch) / Student Council Election" },
-    { date: "2026-11-04", title: "Department Meeting / Inter-house Volleyball Competition (Lunch)" },
-    { date: "2026-11-05", title: "International Fun Fair Preparation (Half Day School)" },
-    { date: "2026-11-06", title: "International Fun Fair 2026 / PTA EXCO Meeting" },
-    { date: "2026-11-07", title: "Staff Development Day (No School for Students)" },
-    { date: "2026-11-09", title: "SWT Meeting / Inter-house Volleyball Competition (Lunch)" },
-    { date: "2026-11-10", title: "KMS Survey (F.2)" },
-    { date: "2026-11-11", title: "Assembly / Casual Dress Day (Watoto)" },
-    { date: "2026-11-12", title: "Inter-house Drama Competition (After School)" },
-    { date: "2026-11-13", title: "Influenza Seasonal Vaccination" }
-  ];
+  // --- Timetable, Free Period Detection (WP4), Now Strip & Duty Reminders (WP7) ---
 
   const timetableData = {
     A: [
-      { time: "8:10-8:35", start: "08:10", end: "08:35", mon: "CTP 1", tue: "SB", wed: "", thu: "CTP 1", fri: "" },
-      { time: "8:40-9:35", start: "08:40", end: "09:35", mon: "3.2 (103)", tue: "PSHE (F1 2/F)", wed: "2.3 (103)", thu: "4.2 (514B)", fri: "4.2 (213B)" },
-      { time: "9:40-10:35", start: "09:40", end: "10:35", mon: "2.6 (103)", tue: "2.3 (103)", wed: "2.6 (103)", thu: "4.2 (514B)", fri: "2.3 (104)" },
-      { time: "10:35-10:55", start: "10:35", end: "10:55", mon: "RECESS", tue: "RECESS", wed: "RECESS", thu: "RECESS", fri: "RECESS" },
-      { time: "10:55-11:50", start: "10:55", end: "11:50", mon: "2.3 (104)", tue: "", wed: "4.2 (103)", thu: "", fri: "1.3 (103)" },
-      { time: "11:55-12:50", start: "11:55", end: "12:50", mon: "Personal Lunch Time", tue: "Personal Lunch Time", wed: "Personal Lunch Time", thu: "Personal Lunch Time", fri: "Personal Lunch Time" },
-      { time: "12:50-1:55", start: "12:50", end: "13:55", mon: "LUNCH (Paul Duty)", tue: "LUNCH 🚶 Lovepreet Duty (F1 Hall)", wed: "LUNCH (Paul Duty)", thu: "LUNCH 🚶 Lovepreet Duty (F1 Hall)", fri: "LUNCH (Paul Duty)" },
-      { time: "1:55-2:50", start: "13:55", end: "14:50", mon: "Bi-weekly F1 HOY Meeting", tue: "2.6 (103)", wed: "3.2 (103)", thu: "3.2 (103)", fri: "" },
-      { time: "2:55-3:50", start: "14:55", end: "15:50", mon: "", tue: "1.3 (103)", wed: "ASSEMBLY / STAFF", thu: "2.6 (103)", fri: "3.2 (103)" },
-      { time: "3:55-4:00", start: "15:55", end: "16:00", mon: "CTP 2", tue: "CTP 2", wed: "CTP 2", thu: "CTP 2", fri: "CTP 2" }
+      { period: "CTP 1 / Morning", time: "8:10-8:35", start: "08:10", end: "08:35", mon: "CTP 1", tue: "SB", wed: "", thu: "CTP 1", fri: "" },
+      { period: "Period 1", time: "8:40-9:35", start: "08:40", end: "09:35", mon: "3.2 (103)", tue: "PSHE (F1 2/F)", wed: "2.3 (103)", thu: "4.2 (514B)", fri: "4.2 (213B)" },
+      { period: "Period 2", time: "9:40-10:35", start: "09:40", end: "10:35", mon: "2.6 (103)", tue: "2.3 (103)", wed: "2.6 (103)", thu: "4.2 (514B)", fri: "2.3 (104)" },
+      { period: "Recess", time: "10:35-10:55", start: "10:35", end: "10:55", mon: "RECESS", tue: "RECESS", wed: "RECESS", thu: "RECESS", fri: "RECESS" },
+      { period: "Period 3", time: "10:55-11:50", start: "10:55", end: "11:50", mon: "2.3 (104)", tue: "", wed: "4.2 (103)", thu: "", fri: "1.3 (103)" },
+      { period: "Personal Lunch", time: "11:55-12:50", start: "11:55", end: "12:50", mon: "Personal Lunch Time", tue: "Personal Lunch Time", wed: "Personal Lunch Time", thu: "Personal Lunch Time", fri: "Personal Lunch Time" },
+      { period: "Lunch / Duty", time: "12:50-1:55", start: "12:50", end: "13:55", mon: "LUNCH (Paul Duty)", tue: "LUNCH 🚶 Lovepreet Duty (F1 Hall)", wed: "LUNCH (Paul Duty)", thu: "LUNCH 🚶 Lovepreet Duty (F1 Hall)", fri: "LUNCH (Paul Duty)" },
+      { period: "Period 4", time: "1:55-2:50", start: "13:55", end: "14:50", mon: "Bi-weekly F1 HOY Meeting", tue: "2.6 (103)", wed: "3.2 (103)", thu: "3.2 (103)", fri: "" },
+      { period: "Period 5", time: "2:55-3:50", start: "14:55", end: "15:50", mon: "", tue: "1.3 (103)", wed: "ASSEMBLY / STAFF", thu: "2.6 (103)", fri: "3.2 (103)" },
+      { period: "CTP 2", time: "3:55-4:00", start: "15:55", end: "16:00", mon: "CTP 2", tue: "CTP 2", wed: "CTP 2", thu: "CTP 2", fri: "CTP 2" }
     ],
     B: [
-      { time: "8:10-8:35", start: "08:10", end: "08:35", mon: "CTP 1", tue: "SB", wed: "", thu: "CTP 1", fri: "" },
-      { time: "8:40-9:35", start: "08:40", end: "09:35", mon: "4.2 (213B)", tue: "PSHE (F1 2/F)", wed: "4.2 (514B)", thu: "1.3 (103)", fri: "1.3 (103)" },
-      { time: "9:40-10:35", start: "09:40", end: "10:35", mon: "3.2 (103)", tue: "2.3 (104)", wed: "", thu: "3.2 (103)", fri: "" },
-      { time: "10:35-10:55", start: "10:35", end: "10:55", mon: "RECESS", tue: "RECESS", wed: "RECESS", thu: "RECESS", fri: "RECESS" },
-      { time: "10:55-11:50", start: "10:55", end: "11:50", mon: "2.6 (103)", tue: "3.2 (103)", wed: "2.6 (103)", thu: "2.6 (103)", fri: "2.3 (104)" },
-      { time: "11:55-12:50", start: "11:55", end: "12:50", mon: "Personal Lunch Time", tue: "Personal Lunch Time", wed: "Personal Lunch Time", thu: "Personal Lunch Time", fri: "Personal Lunch Time" },
-      { time: "12:50-1:55", start: "12:50", end: "13:55", mon: "LUNCH 🚶 Lovepreet Duty (F1 Hall)", tue: "LUNCH 🚶 Lovepreet Duty (F1 Hall)", wed: "LUNCH (Paul Duty)", thu: "LUNCH (Paul Duty)", fri: "LUNCH 🚶 Lovepreet Duty (F1 Hall)" },
-      { time: "1:55-2:50", start: "13:55", end: "14:50", mon: "2.3 (104)", tue: "4.2 (103)", wed: "3.2 (103)", thu: "2.3 (104)", fri: "" },
-      { time: "2:55-3:50", start: "14:55", end: "15:50", mon: "", tue: "4.2 (103)", wed: "ASSEMBLY / STAFF", thu: "4.2 (103)", fri: "2.6 (103)" },
-      { time: "3:55-4:00", start: "15:55", end: "16:00", mon: "CTP 2", tue: "CTP 2", wed: "CTP 2", thu: "CTP 2", fri: "CTP 2" }
+      { period: "CTP 1 / Morning", time: "8:10-8:35", start: "08:10", end: "08:35", mon: "CTP 1", tue: "SB", wed: "", thu: "CTP 1", fri: "" },
+      { period: "Period 1", time: "8:40-9:35", start: "08:40", end: "09:35", mon: "4.2 (213B)", tue: "PSHE (F1 2/F)", wed: "4.2 (514B)", thu: "1.3 (103)", fri: "1.3 (103)" },
+      { period: "Period 2", time: "9:40-10:35", start: "09:40", end: "10:35", mon: "3.2 (103)", tue: "2.3 (104)", wed: "", thu: "3.2 (103)", fri: "" },
+      { period: "Recess", time: "10:35-10:55", start: "10:35", end: "10:55", mon: "RECESS", tue: "RECESS", wed: "RECESS", thu: "RECESS", fri: "RECESS" },
+      { period: "Period 3", time: "10:55-11:50", start: "10:55", end: "11:50", mon: "2.6 (103)", tue: "3.2 (103)", wed: "2.6 (103)", thu: "2.6 (103)", fri: "2.3 (104)" },
+      { period: "Personal Lunch", time: "11:55-12:50", start: "11:55", end: "12:50", mon: "Personal Lunch Time", tue: "Personal Lunch Time", wed: "Personal Lunch Time", thu: "Personal Lunch Time", fri: "Personal Lunch Time" },
+      { period: "Lunch / Duty", time: "12:50-1:55", start: "12:50", end: "13:55", mon: "LUNCH 🚶 Lovepreet Duty (F1 Hall)", tue: "LUNCH 🚶 Lovepreet Duty (F1 Hall)", wed: "LUNCH (Paul Duty)", thu: "LUNCH (Paul Duty)", fri: "LUNCH 🚶 Lovepreet Duty (F1 Hall)" },
+      { period: "Period 4", time: "1:55-2:50", start: "13:55", end: "14:50", mon: "2.3 (104)", tue: "4.2 (103)", wed: "3.2 (103)", thu: "2.3 (104)", fri: "" },
+      { period: "Period 5", time: "2:55-3:50", start: "14:55", end: "15:50", mon: "", tue: "4.2 (103)", wed: "ASSEMBLY / STAFF", thu: "4.2 (103)", fri: "2.6 (103)" },
+      { period: "CTP 2", time: "3:55-4:00", start: "15:55", end: "16:00", mon: "CTP 2", tue: "CTP 2", wed: "CTP 2", thu: "CTP 2", fri: "CTP 2" }
     ]
   };
+
+  const dayKeyByIndex = { 1: 'mon', 2: 'tue', 3: 'wed', 4: 'thu', 5: 'fri' };
+  const dayLabelByIndex = { 0: 'Sun', 1: 'Mon', 2: 'Tue', 3: 'Wed', 4: 'Thu', 5: 'Fri', 6: 'Sat' };
+
+  function hhmmToMinutes(hhmm) {
+    const [h, m] = hhmm.split(':').map(Number);
+    return h * 60 + m;
+  }
+
+  function getTodayTimetableSlots(weekOverride = null) {
+    const week = weekOverride || detectCurrentWeek();
+    const liveNow = new Date();
+    const dayIdx = liveNow.getDay();
+    const dayKey = dayKeyByIndex[dayIdx];
+    if (!dayKey) return [];
+
+    return timetableData[week].map(r => ({
+      period: r.period,
+      time: r.time,
+      start: r.start,
+      end: r.end,
+      label: r[dayKey] || ''
+    }));
+  }
+
+  function getNextFreeSlotMinutesToday() {
+    const slots = getTodayTimetableSlots();
+    if (slots.length === 0) return null;
+    const liveNow = new Date();
+    const nowMins = liveNow.getHours() * 60 + liveNow.getMinutes();
+
+    for (const s of slots) {
+      const sStart = hhmmToMinutes(s.start);
+      const sEnd = hhmmToMinutes(s.end);
+      const isFreeLabel = s.label.trim() === '' || s.label.includes('(Paul Duty)');
+      if (isFreeLabel && sEnd > nowMins) {
+        const available = sStart >= nowMins ? (sEnd - sStart) : (sEnd - nowMins);
+        if (available > 0) return available;
+      }
+    }
+    return null;
+  }
+
+  function updateFreePeriodFilterButtonState() {
+    const btn = document.getElementById('btn-filter-FREE');
+    if (!btn) return;
+    const freeMins = getNextFreeSlotMinutesToday();
+    if (!freeMins) {
+      btn.disabled = true;
+      btn.title = 'No free period remaining in timetable today';
+      if (filterFreePeriodOnly) {
+        filterFreePeriodOnly = false;
+        btn.classList.remove('active');
+      }
+    } else {
+      btn.disabled = false;
+      btn.title = `Show tasks up to ${freeMins} mins (next free slot)`;
+    }
+  }
+
+  function toggleFreePeriodFilter(btn) {
+    if (btn && btn.disabled) return;
+    filterFreePeriodOnly = !filterFreePeriodOnly;
+    if (btn) btn.classList.toggle('active', filterFreePeriodOnly);
+    render();
+  }
 
   function toggleWeekView() {
     currentWeekView = currentWeekView === 'A' ? 'B' : 'A';
     renderTimetable();
   }
 
+  function jumpToCurrentWeek() {
+    currentWeekView = detectCurrentWeek();
+    renderTimetable();
+  }
+
+  function scheduleDutyReminder(slotStart, dutyLabel) {
+    if (!('Notification' in window)) {
+      showToast('Browser notifications not supported on this device.', 'warn');
+      return;
+    }
+
+    const scheduleIt = () => {
+      const now = new Date();
+      const [h, m] = slotStart.split(':').map(Number);
+      const target = new Date(now.getFullYear(), now.getMonth(), now.getDate(), h, m - 10, 0);
+      const delayMs = target.getTime() - now.getTime();
+
+      if (delayMs <= 0) {
+        showToast(`Duty "${dutyLabel}" starts at ${slotStart} (within 10 mins or already started).`, 'info');
+        return;
+      }
+
+      const timeoutId = setTimeout(() => {
+        new Notification('⏰ Duty Reminder (10 mins)', {
+          body: `${dutyLabel} starts at ${slotStart}`
+        });
+      }, delayMs);
+
+      dutyReminderTimeouts.push(timeoutId);
+      const remindTimeStr = `${String(target.getHours()).padStart(2, '0')}:${String(target.getMinutes()).padStart(2, '0')}`;
+      showToast(`Reminder set for ${remindTimeStr} (10m before ${slotStart})`, 'info');
+    };
+
+    if (Notification.permission === 'granted') {
+      scheduleIt();
+    } else if (Notification.permission === 'denied') {
+      showToast('Enable notifications to get reminders', 'warn');
+    } else {
+      Notification.requestPermission().then(perm => {
+        if (perm === 'granted') {
+          scheduleIt();
+        } else {
+          showToast('Enable notifications to get reminders', 'warn');
+        }
+      });
+    }
+  }
+
+  function renderTimetableNowStrip() {
+    const strip = document.getElementById('tt-now-strip');
+    if (!strip) return;
+
+    const liveNow = new Date();
+    const dayIdx = liveNow.getDay();
+    const dayName = dayLabelByIndex[dayIdx];
+    const currentTimeStr = `${String(liveNow.getHours()).padStart(2, '0')}:${String(liveNow.getMinutes()).padStart(2, '0')}`;
+    const detectedWeek = detectCurrentWeek();
+    const slots = getTodayTimetableSlots(detectedWeek);
+
+    if (slots.length === 0) {
+      strip.innerText = `Now: ${dayName} — weekend (no scheduled classes)`;
+      return;
+    }
+
+    const activeSlot = slots.find(s => currentTimeStr >= s.start && currentTimeStr <= s.end);
+    if (activeSlot) {
+      if (!activeSlot.label || activeSlot.label.includes('(Paul Duty)')) {
+        strip.innerText = `Now: ${dayName} — ${activeSlot.period} (${activeSlot.start}–${activeSlot.end}) — free period`;
+      } else {
+        strip.innerText = `Now: ${dayName} — ${activeSlot.period} (${activeSlot.start}–${activeSlot.end}) — ${activeSlot.label}`;
+      }
+      return;
+    }
+
+    const lastEnd = slots[slots.length - 1].end;
+    const firstStart = slots[0].start;
+    if (currentTimeStr > lastEnd) {
+      strip.innerText = `Now: ${dayName} — after school`;
+    } else if (currentTimeStr < firstStart) {
+      strip.innerText = `Now: ${dayName} — before school (starts ${firstStart})`;
+    } else {
+      strip.innerText = `Now: ${dayName} — free period / transition`;
+    }
+  }
+
   function renderTimetable() {
     document.getElementById('week-label').innerText = `Week ${currentWeekView}`;
     document.getElementById('toggle-week-text').innerText = currentWeekView === 'A' ? 'B' : 'A';
+
+    const detectedWeek = detectCurrentWeek();
+    const jumpBtn = document.getElementById('jump-current-week-btn');
+    if (jumpBtn) {
+      jumpBtn.style.display = currentWeekView !== detectedWeek ? 'inline-block' : 'none';
+    }
+
+    renderTimetableNowStrip();
+    updateFreePeriodFilterButtonState();
 
     const table = document.getElementById('timetable-table');
     const rows = timetableData[currentWeekView];
@@ -1617,20 +2354,78 @@
       return "";
     };
 
+    const formatCellContent = (val, slotStart, isTodayCol) => {
+      const safeVal = escapeHtml(val);
+      if (val.includes("Lovepreet Duty") && isTodayCol) {
+        return `<div>${safeVal}</div><button class="duty-remind-btn" onclick="scheduleDutyReminder('${slotStart}', '${escapeHtml(val).replace(/'/g, "\\'")}')">⏰ Remind</button>`;
+      }
+      return safeVal;
+    };
+
     rows.forEach(r => {
       const isCurrentPeriod = currentTimeStr >= r.start && currentTimeStr <= r.end;
       html += `
         <tr>
           <td><strong>${r.time}</strong></td>
-          <td class="${getClassStyle(r.mon)} ${currentDayIdx===1 && isCurrentPeriod ? 'cell-now' : ''}">${r.mon}</td>
-          <td class="${getClassStyle(r.tue)} ${currentDayIdx===2 && isCurrentPeriod ? 'cell-now' : ''}">${r.tue}</td>
-          <td class="${getClassStyle(r.wed)} ${currentDayIdx===3 && isCurrentPeriod ? 'cell-now' : ''}">${r.wed}</td>
-          <td class="${getClassStyle(r.thu)} ${currentDayIdx===4 && isCurrentPeriod ? 'cell-now' : ''}">${r.thu}</td>
-          <td class="${getClassStyle(r.fri)} ${currentDayIdx===5 && isCurrentPeriod ? 'cell-now' : ''}">${r.fri}</td>
+          <td class="${getClassStyle(r.mon)} ${currentDayIdx===1 && isCurrentPeriod ? 'cell-now' : ''}">${formatCellContent(r.mon, r.start, currentDayIdx===1)}</td>
+          <td class="${getClassStyle(r.tue)} ${currentDayIdx===2 && isCurrentPeriod ? 'cell-now' : ''}">${formatCellContent(r.tue, r.start, currentDayIdx===2)}</td>
+          <td class="${getClassStyle(r.wed)} ${currentDayIdx===3 && isCurrentPeriod ? 'cell-now' : ''}">${formatCellContent(r.wed, r.start, currentDayIdx===3)}</td>
+          <td class="${getClassStyle(r.thu)} ${currentDayIdx===4 && isCurrentPeriod ? 'cell-now' : ''}">${formatCellContent(r.thu, r.start, currentDayIdx===4)}</td>
+          <td class="${getClassStyle(r.fri)} ${currentDayIdx===5 && isCurrentPeriod ? 'cell-now' : ''}">${formatCellContent(r.fri, r.start, currentDayIdx===5)}</td>
         </tr>
       `;
     });
     table.innerHTML = html;
+  }
+
+  // --- WP6: School Events Cloud Sync + Add/Delete + Week ICS Export ---
+
+  async function addSchoolEvent() {
+    const dateInput = document.getElementById('new-event-date');
+    const titleInput = document.getElementById('new-event-title');
+    const dateVal = dateInput.value;
+    const titleVal = titleInput.value.trim();
+
+    if (!dateVal || !titleVal) {
+      showToast('Please select a date and enter an event title.', 'warn');
+      return;
+    }
+
+    const newEv = {
+      id: Date.now(),
+      date: dateVal,
+      title: titleVal,
+      created_at: new Date().toISOString()
+    };
+
+    schoolEvents.push(newEv);
+    schoolEvents.sort((a, b) => a.date.localeCompare(b.date));
+    localStorage.setItem('teacher_dashboard_events_v1', JSON.stringify(schoolEvents));
+    dateInput.value = '';
+    titleInput.value = '';
+    renderEvents();
+
+    try {
+      const { error } = await supabaseClient.from('school_events').upsert(newEv, { onConflict: 'id' });
+      if (error) handleSupabaseError(error);
+      else showToast('School event saved', 'info');
+    } catch (e) {
+      handleSupabaseError(e);
+    }
+  }
+
+  async function deleteSchoolEvent(id) {
+    if (!confirm('Delete this school event?')) return;
+    schoolEvents = schoolEvents.filter(ev => ev.id !== id);
+    localStorage.setItem('teacher_dashboard_events_v1', JSON.stringify(schoolEvents));
+    renderEvents();
+
+    try {
+      const { error } = await supabaseClient.from('school_events').delete().eq('id', id);
+      if (error) handleSupabaseError(error);
+    } catch (e) {
+      handleSupabaseError(e);
+    }
   }
 
   function renderEvents() {
@@ -1644,23 +2439,106 @@
     const liveNow = new Date();
     const todayMidnight = new Date(liveNow.getFullYear(), liveNow.getMonth(), liveNow.getDate());
 
-    schoolEvents.forEach(e => {
+    const sortedEvents = [...schoolEvents].sort((a, b) => (a.date || '').localeCompare(b.date || ''));
+
+    sortedEvents.forEach(e => {
       if (e.date === todayStr) {
         todayEventsCount++;
-        todayBox.innerHTML += `<div class="event-item">📌 <strong>${escapeHtml(e.title)}</strong></div>`;
+        todayBox.innerHTML += `
+          <div class="event-item">
+            <div>📌 <strong>${escapeHtml(e.title)}</strong></div>
+            <button class="event-del-btn" aria-label="Delete event" title="Delete event" onclick="deleteSchoolEvent(${e.id})">✕</button>
+          </div>`;
       }
       const eDate = parseLocalDate(e.date);
       if (eDate) {
         const diffDays = Math.round((eDate - todayMidnight) / (1000 * 60 * 60 * 24));
         if (diffDays >= 0 && diffDays <= 7) {
           weekEventsCount++;
-          weekBox.innerHTML += `<div class="event-item">🗓️ <strong>${formatDateShort(e.date)}:</strong> ${escapeHtml(e.title)}</div>`;
+          weekBox.innerHTML += `
+            <div class="event-item">
+              <div>🗓️ <strong>${formatDateShort(e.date)}:</strong> ${escapeHtml(e.title)}</div>
+              <button class="event-del-btn" aria-label="Delete event" title="Delete event" onclick="deleteSchoolEvent(${e.id})">✕</button>
+            </div>`;
         }
       }
     });
 
     if (todayEventsCount === 0) todayBox.innerHTML = '<div style="font-size:13px; color:#666;">No official school events listed for today.</div>';
     if (weekEventsCount === 0) weekBox.innerHTML = '<div style="font-size:13px; color:#666;">No upcoming school events in the next 7 days.</div>';
+  }
+
+  function escapeICS(text) {
+    return String(text || '')
+      .replace(/\\/g, '\\\\')
+      .replace(/;/g, '\\;')
+      .replace(/,/g, '\\,')
+      .replace(/\n/g, '\\n');
+  }
+
+  function exportWeekICS() {
+    const liveNow = new Date();
+    const todayMidnight = new Date(liveNow.getFullYear(), liveNow.getMonth(), liveNow.getDate());
+    const stamp = new Date().toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+    const ymdToday = todayStr.replace(/-/g, '');
+
+    const lines = [
+      'BEGIN:VCALENDAR',
+      'VERSION:2.0',
+      'PRODID:-//Teacher Dashboard//Schedule Export//EN',
+      'CALSCALE:GREGORIAN'
+    ];
+
+    // 1. Next 7 days of school events as all-day VEVENTs
+    schoolEvents.forEach(ev => {
+      const eDate = parseLocalDate(ev.date);
+      if (!eDate) return;
+      const diffDays = Math.round((eDate - todayMidnight) / (1000 * 60 * 60 * 24));
+      if (diffDays >= 0 && diffDays <= 7) {
+        const ymdStart = ev.date.replace(/-/g, '');
+        const nextDay = new Date(eDate.getFullYear(), eDate.getMonth(), eDate.getDate() + 1);
+        const ymdEnd = `${nextDay.getFullYear()}${String(nextDay.getMonth() + 1).padStart(2, '0')}${String(nextDay.getDate()).padStart(2, '0')}`;
+        lines.push(
+          'BEGIN:VEVENT',
+          `UID:event-${ev.id}@teacherdashboard`,
+          `DTSTAMP:${stamp}`,
+          `DTSTART;VALUE=DATE:${ymdStart}`,
+          `DTEND;VALUE=DATE:${ymdEnd}`,
+          `SUMMARY:${escapeICS(ev.title)}`,
+          'END:VEVENT'
+        );
+      }
+    });
+
+    // 2. Today's timetable slots as timed VEVENTs
+    const todaySlots = getTodayTimetableSlots(currentWeekView);
+    todaySlots.forEach((slot, idx) => {
+      if (!slot.label || slot.label === 'RECESS') return;
+      const startHHMMSS = slot.start.replace(':', '') + '00';
+      const endHHMMSS = slot.end.replace(':', '') + '00';
+      lines.push(
+        'BEGIN:VEVENT',
+        `UID:slot-${ymdToday}-${idx}@teacherdashboard`,
+        `DTSTAMP:${stamp}`,
+        `DTSTART:${ymdToday}T${startHHMMSS}`,
+        `DTEND:${ymdToday}T${endHHMMSS}`,
+        `SUMMARY:${escapeICS(`${slot.period}: ${slot.label}`)}`,
+        'END:VEVENT'
+      );
+    });
+
+    lines.push('END:VCALENDAR');
+    const icsContent = lines.join('\r\n');
+    const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `week_${todayStr}.ics`;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+    showToast(`Exported week_${todayStr}.ics`, 'info');
   }
 
   function resetCreationTimer(id) {
@@ -1671,14 +2549,19 @@
     }
   }
 
-  // --- Single-Bar Affirmations (Cloud Synced) ---
+  // --- WP1: Affirmations with Auto-Timestamp & Ascending Sort ---
 
   async function addAffirmation() {
     const singleInput = document.getElementById('aff-single-input');
     const text = singleInput.value.trim();
     if (!text) return;
 
-    const newAff = { id: Date.now(), name: text, reason: '' };
+    const newAff = {
+      id: Date.now(),
+      name: text,
+      reason: '',
+      created_at: new Date().toISOString()
+    };
     affirmations.push(newAff);
     singleInput.value = '';
     localStorage.setItem('teacher_dashboard_affs_v17', JSON.stringify(affirmations));
@@ -1686,8 +2569,11 @@
 
     try {
       const { error } = await supabaseClient.from('affirmations').upsert(newAff, { onConflict: 'id' });
-      if (!error) updateDbStatusUI('connected', 'DB Connected');
-    } catch (e) {}
+      if (error) handleSupabaseError(error);
+      else updateDbStatusUI('connected', 'DB Connected');
+    } catch (e) {
+      handleSupabaseError(e);
+    }
   }
 
   async function deleteAffirmation(id) {
@@ -1696,8 +2582,11 @@
     renderAffirmations();
 
     try {
-      await supabaseClient.from('affirmations').delete().eq('id', id);
-    } catch (e) {}
+      const { error } = await supabaseClient.from('affirmations').delete().eq('id', id);
+      if (error) handleSupabaseError(error);
+    } catch (e) {
+      handleSupabaseError(e);
+    }
   }
 
   function renderAffirmations() {
@@ -1707,16 +2596,239 @@
       list.innerHTML = '<div style="font-size:13px; color:#888;">No affirmations queued for this week.</div>';
       return;
     }
-    affirmations.forEach(a => {
+
+    const sortedAffs = [...affirmations].sort((a, b) => {
+      if (a.created_at && b.created_at) return a.created_at.localeCompare(b.created_at);
+      return (a.id || 0) - (b.id || 0);
+    });
+
+    sortedAffs.forEach(a => {
       const displayText = a.reason ? `${a.name} — ${a.reason}` : a.name;
+      const formattedTime = formatAffirmationTimestamp(a.created_at);
+      const timeChipHtml = formattedTime ? `<div><span class="aff-time-chip">🕒 ${escapeHtml(formattedTime)}</span></div>` : '';
+
       const item = document.createElement('div');
       item.className = 'affirmation-item';
       item.innerHTML = `
-        <div><strong>🌟 ${escapeHtml(displayText)}</strong></div>
+        <div>
+          <div><strong>🌟 ${escapeHtml(displayText)}</strong></div>
+          ${timeChipHtml}
+        </div>
         <button class="action-btn" onclick="deleteAffirmation(${a.id})">✓ Done</button>
       `;
       list.appendChild(item);
     });
+  }
+
+  // --- WP3: "My Day" Panel ---
+
+  function toggleMyDayPanel() {
+    myDayCollapsed = !myDayCollapsed;
+    sessionStorage.setItem('dash_myday_collapsed', myDayCollapsed);
+    updateMyDayCollapseUI();
+  }
+
+  function updateMyDayCollapseUI() {
+    const body = document.getElementById('today-container');
+    const lbl = document.getElementById('my-day-toggle-label');
+    if (body) body.style.display = myDayCollapsed ? 'none' : 'block';
+    if (lbl) lbl.innerText = myDayCollapsed ? '▶ Show' : '▼ Hide';
+  }
+
+  function renderMyDayPanel(overdueTasks, todayTasks) {
+    const container = document.getElementById('today-container');
+    if (!container) return;
+    container.innerHTML = '';
+
+    const detectedWeek = detectCurrentWeek();
+    const slots = getTodayTimetableSlots(detectedWeek);
+    const liveNow = new Date();
+    const currentTimeStr = `${String(liveNow.getHours()).padStart(2, '0')}:${String(liveNow.getMinutes()).padStart(2, '0')}`;
+
+    const visibleSlots = slots.filter(s => s.label && s.label !== 'RECESS' && s.label !== 'Personal Lunch Time');
+
+    if (overdueTasks.length === 0 && todayTasks.length === 0 && visibleSlots.length === 0) {
+      container.innerHTML = '<div style="font-size:14px; color:#1e40af; font-weight:600;">🎉 Clear schedule for today! No pending items due.</div>';
+      return;
+    }
+
+    let html = '';
+
+    // Group A: Overdue
+    if (overdueTasks.length > 0) {
+      html += `<div class="my-day-group-title overdue-hdr">🚨 Overdue (${overdueTasks.length})</div>`;
+      overdueTasks.forEach(t => {
+        html += `
+          <div class="my-day-task-row overdue-row">
+            <div><strong>${escapeHtml(t.title)}</strong> (${escapeHtml(t.role)}) <span style="color:#dc2626; font-weight:800;">[Due ${formatDateShort(t.date)}]</span></div>
+            <div style="display:flex; gap:5px; flex-shrink:0;">
+              <button class="action-btn snooze-btn" onclick="snoozeTask(${t.id}, 1)">→ Tomorrow</button>
+              <button class="action-btn" onclick="markTaskDoneQuick(${t.id})">✅ Done</button>
+            </div>
+          </div>`;
+      });
+    }
+
+    // Group B: Timetable Slots (with attached dueTime tasks + duties)
+    const attachedTaskIds = new Set();
+    if (visibleSlots.length > 0) {
+      html += `<div class="my-day-group-title">🗓️ Today's Periods & Duties (Week ${detectedWeek})</div>`;
+      visibleSlots.forEach(slot => {
+        const isNow = currentTimeStr >= slot.start && currentTimeStr <= slot.end;
+        const isDuty = slot.label.includes('Lovepreet Duty');
+
+        const slotTasks = todayTasks.filter(t => {
+          if (!t.dueTime) return false;
+          return t.dueTime >= slot.start && t.dueTime <= slot.end;
+        });
+        slotTasks.forEach(t => attachedTaskIds.add(t.id));
+
+        const tasksHtml = slotTasks.map(t => `
+          <div class="my-day-task-row">
+            <div>⏰ <strong>${escapeHtml(t.dueTime)}</strong> — <strong>${escapeHtml(t.title)}</strong> (${escapeHtml(t.role)})</div>
+            <div style="display:flex; gap:5px; flex-shrink:0;">
+              <button class="action-btn snooze-btn" onclick="snoozeTask(${t.id}, 1)">→ Tomorrow</button>
+              <button class="action-btn" onclick="markTaskDoneQuick(${t.id})">✅ Done</button>
+            </div>
+          </div>
+        `).join('');
+
+        html += `
+          <div class="my-day-slot ${isNow ? 'slot-now' : ''} ${isDuty ? 'slot-duty' : ''}">
+            <div class="my-day-slot-top">
+              <div>
+                <span>${escapeHtml(slot.time)}</span> · <span>${escapeHtml(slot.label)}</span>
+                ${isNow ? '<span class="my-day-now-badge">NOW</span>' : ''}
+              </div>
+              <span style="font-size:11px; color:#64748b;">${escapeHtml(slot.period)}</span>
+            </div>
+            ${tasksHtml}
+          </div>`;
+      });
+    }
+
+    // Group C: Today — no time set (or outside timetable slots)
+    const unattachedToday = todayTasks.filter(t => !attachedTaskIds.has(t.id));
+    if (unattachedToday.length > 0) {
+      html += `<div class="my-day-group-title">📌 Today — No Time Set (${unattachedToday.length})</div>`;
+      unattachedToday.forEach(t => {
+        const timeTag = t.dueTime ? `⏰ ${escapeHtml(t.dueTime)} — ` : '';
+        html += `
+          <div class="my-day-task-row" style="margin-top:0; margin-bottom:6px; border-left: 4px solid #2563eb; background:#ffffff;">
+            <div>${timeTag}<strong>${escapeHtml(t.title)}</strong> (${escapeHtml(t.role)})</div>
+            <div style="display:flex; gap:5px; flex-shrink:0;">
+              <button class="action-btn snooze-btn" onclick="snoozeTask(${t.id}, 1)">→ Tomorrow</button>
+              <button class="action-btn" onclick="markTaskDoneQuick(${t.id})">✅ Done</button>
+            </div>
+          </div>`;
+      });
+    } else if (overdueTasks.length === 0 && todayTasks.length === 0) {
+      html += '<div style="font-size:13px; color:#1e40af; font-weight:600; margin-top:6px;">🎉 Clear task list for today! No pending tasks due.</div>';
+    }
+
+    container.innerHTML = html;
+    updateMyDayCollapseUI();
+  }
+
+  // --- WP5: Search Across All Collections ---
+
+  function scrollToStickyNote(id) {
+    const card = document.getElementById(`sticky-card-${id}`);
+    if (!card) return;
+    card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    card.classList.add('sticky-highlight');
+    setTimeout(() => card.classList.remove('sticky-highlight'), 1800);
+  }
+
+  function renderGlobalSearchResults(query) {
+    const section = document.getElementById('search-results-section');
+    const container = document.getElementById('search-results-container');
+    if (!section || !container) return;
+
+    const q = query.trim().toLowerCase();
+    if (!q) {
+      section.style.display = 'none';
+      container.innerHTML = '';
+      return;
+    }
+
+    const matchedTasks = tasks.filter(t =>
+      (t.title && t.title.toLowerCase().includes(q)) ||
+      (t.notes && t.notes.toLowerCase().includes(q)) ||
+      (t.workType && t.workType.toLowerCase().includes(q)) ||
+      (t.stakeholder && t.stakeholder.toLowerCase().includes(q))
+    );
+
+    const matchedAffs = affirmations.filter(a =>
+      (a.name && a.name.toLowerCase().includes(q)) ||
+      (a.reason && a.reason.toLowerCase().includes(q))
+    );
+
+    const matchedStickies = stickyNotes.filter(n =>
+      n.text && n.text.toLowerCase().includes(q)
+    );
+
+    const matchedEvents = schoolEvents.filter(ev =>
+      ev.title && ev.title.toLowerCase().includes(q)
+    );
+
+    section.style.display = 'block';
+    const total = matchedTasks.length + matchedAffs.length + matchedStickies.length + matchedEvents.length;
+
+    if (total === 0) {
+      container.innerHTML = `<div style="font-size:13.5px; color:#64748b;">No matches found across tasks, affirmations, sticky notes, or events for "<strong>${escapeHtml(query)}</strong>".</div>`;
+      return;
+    }
+
+    let html = '';
+
+    if (matchedTasks.length > 0) {
+      html += `<div class="search-subgroup-title">Tasks (${matchedTasks.length})</div>`;
+      matchedTasks.forEach(t => {
+        html += `
+          <div class="search-result-item" onclick="openEditModal(${t.id})">
+            <div><strong>${escapeHtml(t.title)}</strong> <span style="color:#64748b;">(${escapeHtml(t.role)}${t.stakeholder ? ' · 👤 ' + escapeHtml(t.stakeholder) : ''})</span></div>
+            <span style="font-size:12px; color:#2563eb; font-weight:700;">✏️ Edit</span>
+          </div>`;
+      });
+    }
+
+    if (matchedAffs.length > 0) {
+      html += `<div class="search-subgroup-title">Affirmations (${matchedAffs.length})</div>`;
+      matchedAffs.forEach(a => {
+        const display = a.reason ? `${a.name} — ${a.reason}` : a.name;
+        html += `
+          <div class="search-result-item" style="cursor:default;">
+            <div>🌟 <strong>${escapeHtml(display)}</strong></div>
+            <span style="font-size:11.5px; color:#64748b;">${escapeHtml(formatAffirmationTimestamp(a.created_at))}</span>
+          </div>`;
+      });
+    }
+
+    if (matchedStickies.length > 0) {
+      html += `<div class="search-subgroup-title">Sticky Notes (${matchedStickies.length})</div>`;
+      matchedStickies.forEach(n => {
+        const snippet = n.text.length > 90 ? n.text.substring(0, 87) + '...' : n.text;
+        html += `
+          <div class="search-result-item" onclick="scrollToStickyNote(${n.id})">
+            <div>📌 ${escapeHtml(snippet)}</div>
+            <span style="font-size:12px; color:#d97706; font-weight:700;">↑ Jump</span>
+          </div>`;
+      });
+    }
+
+    if (matchedEvents.length > 0) {
+      html += `<div class="search-subgroup-title">Events (${matchedEvents.length})</div>`;
+      matchedEvents.forEach(ev => {
+        html += `
+          <div class="search-result-item" style="cursor:default;">
+            <div>🗓️ <strong>${escapeHtml(ev.title)}</strong></div>
+            <span style="font-size:12px; color:#1e40af; font-weight:700;">${formatDateShort(ev.date)}</span>
+          </div>`;
+      });
+    }
+
+    container.innerHTML = html;
   }
 
   // --- Filtering & Task Actions ---
@@ -1724,7 +2836,9 @@
   function setFilter(role, btn) {
     currentFilter = role;
     sessionStorage.setItem('dash_filter', role);
-    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.filter-btn').forEach(b => {
+      if (b.id !== 'btn-filter-FREE') b.classList.remove('active');
+    });
     if (btn) {
       btn.classList.add('active');
     } else {
@@ -1744,10 +2858,7 @@
   function markTaskDoneQuick(id) {
     const task = tasks.find(t => t.id === id);
     if (task) {
-      task.status = 'completed';
-      task.isUrgent = false;
-      task.isWaitingOn = false;
-      task.completedDate = todayStr;
+      applyTrafficToTask(task, 'done');
       syncSingleTaskToSupabase(task);
     }
   }
@@ -1756,6 +2867,7 @@
     const task = tasks.find(t => t.id === id);
     if (task) {
       task.isWaitingOn = false;
+      if (task.priority === 'important') task.priority = 'whenever';
       syncSingleTaskToSupabase(task);
     }
   }
@@ -1785,15 +2897,51 @@
     render();
   }
 
+  function flushNotesSave(id, reRender = false) {
+    const task = tasks.find(t => t.id === id);
+    if (!task) return;
+    if (notesSaveTimers[id]) {
+      clearTimeout(notesSaveTimers[id]);
+      delete notesSaveTimers[id];
+    }
+    syncSingleTaskToSupabase(task, reRender);
+  }
+
   function updateNotes(id, newFreeText) {
     const task = tasks.find(t => t.id === id);
     if (task) {
       const { stamps } = parseStampsAndNotes(task.notes);
       task.notes = rebuildRawNotes(stamps, newFreeText);
-      clearTimeout(notesSaveTimer);
-      notesSaveTimer = setTimeout(() => {
+      clearTimeout(notesSaveTimers[id]);
+      notesSaveTimers[id] = setTimeout(() => {
+        delete notesSaveTimers[id];
         syncSingleTaskToSupabase(task, false);
       }, 600);
+    }
+  }
+
+  function handleNotesBlur(id) {
+    if (notesSaveTimers[id]) {
+      flushNotesSave(id, false);
+    }
+    if (deferredRenderAfterBlur) {
+      deferredRenderAfterBlur = false;
+      render();
+    }
+  }
+
+  function flushFocusedNotesTextarea() {
+    const active = document.activeElement;
+    if (active && active.classList && active.classList.contains('notes-input')) {
+      const id = parseInt(active.getAttribute('data-task-id'));
+      if (!isNaN(id)) {
+        const task = tasks.find(t => t.id === id);
+        if (task) {
+          const { stamps } = parseStampsAndNotes(task.notes);
+          task.notes = rebuildRawNotes(stamps, active.value);
+          flushNotesSave(id, false);
+        }
+      }
     }
   }
 
@@ -1812,6 +2960,9 @@
     document.getElementById('edit-task-title').value = task.title || '';
     document.getElementById('edit-task-stakeholder').value = task.stakeholder || '';
     document.getElementById('edit-task-date').value = task.date || '';
+    document.getElementById('edit-task-time').value = task.dueTime || '';
+    document.getElementById('edit-task-est').value = task.estimatedMinutes !== null && task.estimatedMinutes !== undefined ? task.estimatedMinutes : '';
+    document.getElementById('edit-task-priority').value = task.priority || '';
     document.getElementById('edit-task-worktype').value = task.workType || 'Admin & Paperwork';
 
     let roleVal = task.role;
@@ -1847,6 +2998,23 @@
     task.workType = document.getElementById('edit-task-worktype').value;
     task.stakeholder = document.getElementById('edit-task-stakeholder').value.trim();
     task.date = document.getElementById('edit-task-date').value;
+    task.dueTime = document.getElementById('edit-task-time').value;
+
+    const estRaw = document.getElementById('edit-task-est').value.trim();
+    task.estimatedMinutes = estRaw !== '' ? Math.max(1, parseInt(estRaw, 10)) : null;
+
+    const prioVal = document.getElementById('edit-task-priority').value;
+    task.priority = prioVal || null;
+    if (prioVal === 'blocking') {
+      task.isUrgent = true;
+      task.isWaitingOn = false;
+    } else if (prioVal === 'important') {
+      task.isUrgent = false;
+      task.isWaitingOn = true;
+    } else if (prioVal === 'whenever') {
+      task.isUrgent = false;
+      task.isWaitingOn = false;
+    }
 
     closeEditModal();
     syncSingleTaskToSupabase(task);
@@ -1855,12 +3023,14 @@
   async function deleteTask(id) {
     if (confirm("Delete this task?")) {
       tasks = tasks.filter(t => t.id !== id);
+      delete lastRenderedCardHash[id];
       localStorage.setItem('teacher_dashboard_tasks_v17', JSON.stringify(tasks));
       render();
       try {
-        await supabaseClient.from('tasks').delete().eq('id', id);
+        const { error } = await supabaseClient.from('tasks').delete().eq('id', id);
+        if (error) handleSupabaseError(error);
       } catch (e) {
-        console.error("Error deleting from Supabase:", e);
+        handleSupabaseError(e);
       }
     }
   }
@@ -1871,6 +3041,7 @@
     const workTypeSelect = document.getElementById('new-task-worktype');
     const stakeholderInput = document.getElementById('new-task-stakeholder');
     const dateInput = document.getElementById('new-task-date');
+    const timeInput = document.getElementById('new-task-time');
 
     if (!textInput.value.trim()) return;
 
@@ -1891,7 +3062,11 @@
       isWaitingOn: false,
       isUrgent: false,
       date: dateInput.value,
+      dueTime: timeInput.value,
+      estimatedMinutes: null,
+      priority: null,
       createdDate: todayStr,
+      updatedAt: new Date().toISOString(),
       status: 'not-started',
       notes: ''
     };
@@ -1901,6 +3076,7 @@
     textInput.value = '';
     stakeholderInput.value = '';
     dateInput.value = '';
+    timeInput.value = '';
     syncSingleTaskToSupabase(newTask);
   }
 
@@ -1979,14 +3155,23 @@
     });
   }
 
+  // --- WP2 & WP10: Export & Import with Schema Version, Flush & Counts Toast ---
+
   function exportData() {
+    flushFocusedNotesTextarea();
     const fullBackup = {
-      version: "19.0",
+      schema_version: 20,
+      version: "20.0",
       exportDate: new Date().toISOString(),
       user: "Lovepreet (DHoY)",
       stickyNotes: stickyNotes,
-      tasks: tasks,
-      affirmations: affirmations
+      tasks: tasks.map(t => ({
+        ...t,
+        created_at: t.createdDate || null,
+        updated_at: t.updatedAt || null
+      })),
+      affirmations: affirmations,
+      schoolEvents: schoolEvents
     };
     const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(fullBackup, null, 2));
     const downloadAnchor = document.createElement('a');
@@ -1998,11 +3183,12 @@
   }
 
   function exportCSV() {
-    let csv = "ID,Title,Role,WorkType,Stakeholder,Status,Urgent,WaitingOn,DueDate,CreatedDate,CompletedDate,Notes\n";
+    flushFocusedNotesTextarea();
+    let csv = "ID,Title,Role,WorkType,Stakeholder,Status,Priority,Urgent,WaitingOn,DueDate,DueTime,EstimatedMinutes,CreatedDate,created_at,CompletedDate,updated_at,Notes\n";
     tasks.forEach(t => {
       const cleanTitle = `"${(t.title || '').replace(/"/g, '""')}"`;
       const cleanNotes = `"${(t.notes || '').replace(/"/g, '""')}"`;
-      csv += `${t.id},${cleanTitle},${t.role},${t.workType},"${t.stakeholder || ''}",${t.status},${t.isUrgent ? 'Yes' : 'No'},${t.isWaitingOn ? 'Yes' : 'No'},${t.date || ''},${t.createdDate || ''},${t.completedDate || ''},${cleanNotes}\n`;
+      csv += `${t.id},${cleanTitle},${t.role},${t.workType},"${t.stakeholder || ''}",${t.status},${t.priority || ''},${t.isUrgent ? 'Yes' : 'No'},${t.isWaitingOn ? 'Yes' : 'No'},${t.date || ''},${t.dueTime || ''},${t.estimatedMinutes || ''},${t.createdDate || ''},${t.createdDate || ''},${t.completedDate || ''},${t.updatedAt || ''},${cleanNotes}\n`;
     });
     const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
     const url = URL.createObjectURL(blob);
@@ -2014,7 +3200,10 @@
     document.body.removeChild(link);
   }
 
-  function importData() { document.getElementById('import-file').click(); }
+  function importData() {
+    flushFocusedNotesTextarea();
+    document.getElementById('import-file').click();
+  }
 
   function handleFileImport(event) {
     const file = event.target.files[0];
@@ -2023,26 +3212,115 @@
     reader.onload = async function(e) {
       try {
         const imported = JSON.parse(e.target.result);
+        const schemaVer = Number(imported.schema_version || 0);
+        const fallbackNowIso = new Date().toISOString();
+
+        let rawTasks = [];
+        let importedAffs = [];
+        let importedStickies = [];
+
         if (imported.tasks) {
-          tasks = imported.tasks;
-          affirmations = imported.affirmations || [];
-          stickyNotes = imported.stickyNotes || [];
+          rawTasks = imported.tasks;
+          importedAffs = imported.affirmations || [];
+          importedStickies = imported.stickyNotes || [];
         } else if (Array.isArray(imported)) {
-          tasks = imported;
+          rawTasks = imported;
         }
+
+        const normalizedTasks = rawTasks.map(r => {
+          const t = dbRowToTask(r);
+          if (schemaVer < 20 && !t.updatedAt) {
+            t.updatedAt = fallbackNowIso;
+          }
+          return t;
+        });
+
+        // Merge by ID without auto-deleting existing DB rows
+        const taskMap = new Map(tasks.map(t => [t.id, t]));
+        normalizedTasks.forEach(t => taskMap.set(t.id, t));
+        tasks = Array.from(taskMap.values());
+
+        const affMap = new Map(affirmations.map(a => [a.id, a]));
+        importedAffs.forEach(a => affMap.set(a.id, {
+          id: a.id,
+          name: a.name,
+          reason: a.reason || '',
+          created_at: a.created_at || null
+        }));
+        affirmations = Array.from(affMap.values());
+
+        const stickyMap = new Map(stickyNotes.map(s => [s.id, s]));
+        importedStickies.forEach(s => stickyMap.set(s.id, s));
+        stickyNotes = Array.from(stickyMap.values());
+
         saveAllTasksBatch();
         localStorage.setItem('teacher_dashboard_affs_v17', JSON.stringify(affirmations));
         localStorage.setItem('teacher_dashboard_stickies_v1', JSON.stringify(stickyNotes));
         renderAffirmations();
         renderStickyNotes();
-        if (affirmations.length > 0) await supabaseClient.from('affirmations').upsert(affirmations, { onConflict: 'id' });
-        if (stickyNotes.length > 0) await supabaseClient.from('sticky_notes').upsert(stickyNotes, { onConflict: 'id' });
-        alert("Full backup imported and synced to Supabase!");
+
+        if (affirmations.length > 0) {
+          const { error } = await supabaseClient.from('affirmations').upsert(affirmations, { onConflict: 'id' });
+          if (error) handleSupabaseError(error);
+        }
+        if (stickyNotes.length > 0) {
+          const { error } = await supabaseClient.from('sticky_notes').upsert(stickyNotes, { onConflict: 'id' });
+          if (error) handleSupabaseError(error);
+        }
+
+        showToast(`Imported ${normalizedTasks.length} tasks, ${importedAffs.length} affirmations, ${importedStickies.length} stickies.`, 'info');
       } catch (err) {
-        alert("Invalid backup file.");
+        console.error(err);
+        showToast('Invalid backup file.', 'error');
       }
+      event.target.value = '';
     };
     reader.readAsText(file);
+  }
+
+  // --- WP8: Card Keyboard Navigation & Display Hash ---
+
+  function handleTaskCardKeydown(e, id) {
+    if (e.target && (e.target.tagName === 'TEXTAREA' || e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT')) {
+      return;
+    }
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      openEditModal(id);
+    } else if (e.key === 'x' || e.key === 'X') {
+      e.preventDefault();
+      const task = tasks.find(t => t.id === id);
+      if (task) {
+        applyTrafficToTask(task, task.status === 'completed' ? 'green' : 'done');
+        syncSingleTaskToSupabase(task);
+      }
+    } else if (e.key === 's' || e.key === 'S') {
+      e.preventDefault();
+      snoozeTask(id, 1);
+    }
+  }
+
+  function computeTaskDisplayHash(task, isUrgent, sortModeVal) {
+    return JSON.stringify({
+      title: task.title,
+      role: task.role,
+      subClass: task.subClass,
+      workType: task.workType,
+      stakeholder: task.stakeholder,
+      isWaitingOn: task.isWaitingOn,
+      isUrgent: task.isUrgent,
+      computedUrgent: isUrgent,
+      priority: task.priority,
+      date: task.date,
+      dueTime: task.dueTime,
+      estimatedMinutes: task.estimatedMinutes,
+      createdDate: task.createdDate,
+      completedDate: task.completedDate,
+      status: task.status,
+      notes: task.notes,
+      sortMode: sortModeVal,
+      todayStr
+    });
   }
 
   function renderCardHTML(task, isClone = false) {
@@ -2068,8 +3346,17 @@
 
     const labelBadgeHtml = displayLabel ? `<span class="class-tag ${tagCssClass}">${displayLabel}</span>` : '';
     const stakeholderBadgeHtml = task.stakeholder ? `<span class="stakeholder-tag">👤 ${escapeHtml(task.stakeholder)}</span>` : '';
+    const dueTimeHtml = task.date && task.dueTime ? ` <span style="color:#1d4ed8;">⏰ ${escapeHtml(task.dueTime)}</span>` : '';
+    const estMinsHtml = task.estimatedMinutes ? `<span class="est-time-chip">~${task.estimatedMinutes}m</span>` : '';
 
-    // Parse deletable/editable stamps separately from freeform notes
+    // WP4: Visible age chip on cards with no due date (not completed)
+    let ageChipHtml = '';
+    if (!task.date && task.status !== 'completed') {
+      const createdDT = task.createdDate ? parseLocalDate(task.createdDate) : new Date();
+      const ageDays = createdDT ? Math.max(0, Math.floor((new Date() - createdDT) / (1000 * 60 * 60 * 24))) : 0;
+      ageChipHtml = `<span class="age-chip">🕒 ${ageDays}d old</span>`;
+    }
+
     const { stamps, cleanNotes } = parseStampsAndNotes(task.notes);
     let stampsHtml = '';
     if (stamps.length > 0) {
@@ -2082,7 +3369,7 @@
         return `
           <span class="${sCls}">
             <span class="stamp-chip-text" title="Click to edit stamp" onclick="editStamp(${task.id}, ${idx})">${escapeHtml(s.label)} · ${escapeHtml(s.date)}</span>
-            <button class="stamp-chip-del" title="Remove stamp" onclick="deleteStamp(${task.id}, ${idx})">✕</button>
+            <button class="stamp-chip-del" aria-label="Remove stamp" title="Remove stamp" onclick="deleteStamp(${task.id}, ${idx})">✕</button>
           </span>
         `;
       }).join('');
@@ -2095,13 +3382,15 @@
           <div class="task-info">
             <div class="task-title">
               <span>${escapeHtml(task.title)}</span>
-              ${!isClone ? '<span class="drag-handle" title="Drag to reorder">⋮⋮</span>' : ''}
+              ${!isClone ? '<span class="drag-handle" role="button" aria-label="Drag to reorder task" title="Drag to reorder">⋮⋮</span>' : ''}
             </div>
             <div class="task-meta">
               ${labelBadgeHtml}
               <span class="worktype-tag">${escapeHtml(task.workType || 'General')}</span>
               ${stakeholderBadgeHtml}
-              <span class="due-date-text">${task.date ? '📅 Due: ' + formatDateShort(task.date) : 'No fixed date'}</span>
+              ${estMinsHtml}
+              <span class="due-date-text">${task.date ? '📅 Due: ' + formatDateShort(task.date) + dueTimeHtml : 'No fixed date'}</span>
+              ${ageChipHtml}
               <span class="created-tag">(Created ${formatDateShort(task.createdDate || todayStr)}${task.completedDate ? ' | Done ' + formatDateShort(task.completedDate) : ''})</span>
             </div>
           </div>
@@ -2111,35 +3400,38 @@
         </div>
         
         <div class="quick-actions-row">
-          ${!isClone && sortMode === 'manual' ? `<button class="action-btn" title="Move Up" onclick="moveTaskPriority(${task.id}, -1)">↑</button>` : ''}
-          ${!isClone && sortMode === 'manual' ? `<button class="action-btn" title="Move Down" onclick="moveTaskPriority(${task.id}, 1)">↓</button>` : ''}
+          ${!isClone && sortMode === 'manual' ? `<button class="action-btn" aria-label="Move task up" title="Move Up" onclick="moveTaskPriority(${task.id}, -1)">↑</button>` : ''}
+          ${!isClone && sortMode === 'manual' ? `<button class="action-btn" aria-label="Move task down" title="Move Down" onclick="moveTaskPriority(${task.id}, 1)">↓</button>` : ''}
           <button class="action-btn snooze-btn" onclick="snoozeTask(${task.id}, 1)">+1 Day</button>
           <button class="action-btn snooze-btn" onclick="snoozeTask(${task.id}, 7)">+1 Wk</button>
           <button class="action-btn chase-btn" onclick="chaseTask(${task.id})">⏰ Chase</button>
-          <button class="action-btn stamp-btn" onclick="appendStamp(${task.id}, 'SEQTA Logged')">+SEQTA</button>
-          <button class="action-btn stamp-btn" onclick="appendStamp(${task.id}, 'Email Sent')">+Email</button>
-          <button class="action-btn stamp-btn" onclick="appendStamp(${task.id}, 'Parent Called')">+Call</button>
+          <button class="action-btn stamp-btn" aria-label="Log SEQTA stamp" onclick="appendStamp(${task.id}, 'SEQTA Logged')">+SEQTA</button>
+          <button class="action-btn stamp-btn" aria-label="Log Email Sent stamp" onclick="appendStamp(${task.id}, 'Email Sent')">+Email</button>
+          <button class="action-btn stamp-btn" aria-label="Log Parent Called stamp" onclick="appendStamp(${task.id}, 'Parent Called')">+Call</button>
           <button class="action-btn" onclick="openEditModal(${task.id})">✏️ Edit</button>
-          <button class="action-btn" onclick="deleteTask(${task.id})">✕</button>
+          <button class="action-btn" aria-label="Delete task" onclick="deleteTask(${task.id})">✕</button>
         </div>
 
         ${stampsHtml}
       </div>
 
       <div class="task-notes-area">
-        <textarea class="notes-input" placeholder="Add notes or updates here..." oninput="updateNotes(${task.id}, this.value)">${escapeHtml(cleanNotes)}</textarea>
+        <textarea class="notes-input" data-task-id="${task.id}" placeholder="Add notes or updates here..." oninput="updateNotes(${task.id}, this.value)" onblur="handleNotesBlur(${task.id})">${escapeHtml(cleanNotes)}</textarea>
       </div>
     `;
   }
 
   function render() {
     todayStr = getTodayLocalStr();
-    const searchQuery = document.getElementById('search-bar').value.toLowerCase();
-    const todayContainer = document.getElementById('today-container');
+    const searchQuery = document.getElementById('search-bar').value;
+    const searchLower = searchQuery.toLowerCase();
+
+    // WP5: Render global search results above role sections when query is non-empty
+    renderGlobalSearchResults(searchQuery);
+
     const waitingContainer = document.getElementById('waiting-container');
     const staleContainer = document.getElementById('stale-container');
     
-    todayContainer.innerHTML = '';
     waitingContainer.innerHTML = '';
     staleContainer.innerHTML = '';
 
@@ -2151,18 +3443,29 @@
       urgent: document.getElementById('urgent-container')
     };
 
-    Object.values(containers).forEach(c => c.innerHTML = '');
+    // Preserve existing role card DOM nodes for WP8 diff-skipping
+    const existingRoleCardsById = {};
+    ['PTA', 'English', 'DHOY', 'House'].forEach(roleKey => {
+      const cont = containers[roleKey];
+      Array.from(cont.querySelectorAll('.task-card')).forEach(el => {
+        const tid = Number(el.getAttribute('data-task-id'));
+        if (!isNaN(tid)) existingRoleCardsById[tid] = el;
+      });
+      cont.innerHTML = '';
+    });
+    containers.urgent.innerHTML = '';
 
     let counts = { PTA: 0, English: 0, DHOY: 0, House: 0 };
     let urgentCount = 0;
-    let todayCount = 0;
     let waitingCount = 0;
     let staleCount = 0;
     let closestDeadline = null;
+    const overdueTasks = [];
+    const todayTasks = [];
 
     const liveNow = new Date();
+    const nextFreeMins = getNextFreeSlotMinutesToday();
 
-    // Sort tasks if 'due' mode is active (earliest due date first; tasks without due dates at bottom)
     const displayTasks = [...tasks];
     if (sortMode === 'due') {
       displayTasks.sort((a, b) => {
@@ -2181,17 +3484,10 @@
       const createdDT = task.createdDate ? parseLocalDate(task.createdDate) : liveNow;
       const daysOld = createdDT ? Math.floor((liveNow - createdDT) / (1000 * 60 * 60 * 24)) : 0;
       const isStale = !task.date && daysOld >= 7 && task.status !== 'completed';
-      const isDueTodayOrOverdue = task.date && task.date <= todayStr && task.status !== 'completed';
       
-      if (isDueTodayOrOverdue) {
-        todayCount++;
-        const todayItem = document.createElement('div');
-        todayItem.style.cssText = "background:#fff; padding:10px 14px; margin-bottom:8px; border-radius:8px; display:flex; justify-content:space-between; align-items:center; font-size:14px; border-left:4px solid #2563eb; box-shadow: 0 1px 3px rgba(0,0,0,0.03);";
-        todayItem.innerHTML = `
-          <div><strong>${escapeHtml(task.title)}</strong> (${task.role}) ${task.date < todayStr ? '<span style="color:#dc2626; font-weight:800;">[OVERDUE]</span>' : ''}</div>
-          <button class="action-btn" onclick="markTaskDoneQuick(${task.id})">✅ Done</button>
-        `;
-        todayContainer.appendChild(todayItem);
+      if (task.date && task.status !== 'completed') {
+        if (task.date < todayStr) overdueTasks.push(task);
+        else if (task.date === todayStr) todayTasks.push(task);
       }
 
       if (task.isWaitingOn && task.status !== 'completed') {
@@ -2223,33 +3519,59 @@
         staleContainer.appendChild(staleItem);
       }
 
+      if (task.date && task.status !== 'completed') {
+        const d = parseLocalDate(task.date);
+        if (d && (!closestDeadline || d < closestDeadline.date)) {
+          closestDeadline = { date: d, title: task.title };
+        }
+      }
+
       if (currentFilter !== 'ALL' && task.role !== currentFilter) return;
       if (!showCompleted && task.status === 'completed') return;
 
-      const matchesSearch = task.title.toLowerCase().includes(searchQuery) || 
-                            (task.notes && task.notes.toLowerCase().includes(searchQuery)) ||
-                            (task.workType && task.workType.toLowerCase().includes(searchQuery)) ||
-                            (task.stakeholder && task.stakeholder.toLowerCase().includes(searchQuery));
-      if (!matchesSearch) return;
-
-      const card = document.createElement('div');
-      const isDueDateNear = task.date && (parseLocalDate(task.date) - liveNow) / (1000 * 60 * 60 * 24) <= 3 && task.status !== 'completed';
-      const isUrgent = task.isUrgent || isDueDateNear;
-      
-      card.className = `task-card role-${task.role} ${task.subClass} ${isUrgent ? 'urgent-border' : ''}`;
-      card.setAttribute('draggable', sortMode === 'manual' ? 'true' : 'false');
-      card.setAttribute('data-task-id', task.id);
-      if (sortMode === 'manual') {
-        card.addEventListener('dragstart', handleDragStart);
-        card.addEventListener('dragend', handleDragEnd);
+      // WP4: "Fits in free period" filter
+      if (filterFreePeriodOnly) {
+        if (!nextFreeMins || !task.estimatedMinutes || task.estimatedMinutes > nextFreeMins) {
+          return;
+        }
       }
 
-      card.innerHTML = renderCardHTML(task, false);
+      const matchesSearch = task.title.toLowerCase().includes(searchLower) || 
+                            (task.notes && task.notes.toLowerCase().includes(searchLower)) ||
+                            (task.workType && task.workType.toLowerCase().includes(searchLower)) ||
+                            (task.stakeholder && task.stakeholder.toLowerCase().includes(searchLower));
+      if (!matchesSearch) return;
+
+      const isDueDateNear = task.date && (parseLocalDate(task.date) - liveNow) / (1000 * 60 * 60 * 24) <= 3 && task.status !== 'completed';
+      const isUrgent = task.isUrgent || task.priority === 'blocking' || isDueDateNear;
+
+      // WP8: Reuse existing DOM node if display hash hasn't changed
+      const newHash = computeTaskDisplayHash(task, isUrgent, sortMode);
+      let card = existingRoleCardsById[task.id];
+
+      if (card && lastRenderedCardHash[task.id] === newHash) {
+        card.className = `task-card role-${task.role} ${task.subClass} ${isUrgent ? 'urgent-border' : ''}`;
+      } else {
+        card = document.createElement('div');
+        card.className = `task-card role-${task.role} ${task.subClass} ${isUrgent ? 'urgent-border' : ''}`;
+        card.setAttribute('draggable', sortMode === 'manual' ? 'true' : 'false');
+        card.setAttribute('data-task-id', task.id);
+        card.setAttribute('tabindex', '0');
+        card.addEventListener('keydown', (e) => handleTaskCardKeydown(e, task.id));
+        if (sortMode === 'manual') {
+          card.addEventListener('dragstart', handleDragStart);
+          card.addEventListener('dragend', handleDragEnd);
+        }
+        card.innerHTML = renderCardHTML(task, false);
+        lastRenderedCardHash[task.id] = newHash;
+      }
 
       if (isUrgent && task.status !== 'completed') {
         urgentCount++;
         const cloneCard = document.createElement('div');
         cloneCard.className = `task-card role-${task.role} ${task.subClass} urgent-border`;
+        cloneCard.setAttribute('tabindex', '0');
+        cloneCard.addEventListener('keydown', (e) => handleTaskCardKeydown(e, task.id));
         cloneCard.innerHTML = renderCardHTML(task, true);
         containers.urgent.appendChild(cloneCard);
       }
@@ -2257,14 +3579,10 @@
       if (containers[task.role]) {
         containers[task.role].appendChild(card);
       }
-
-      if (task.date && task.status !== 'completed') {
-        const d = parseLocalDate(task.date);
-        if (d && (!closestDeadline || d < closestDeadline.date)) {
-          closestDeadline = { date: d, title: task.title };
-        }
-      }
     });
+
+    // WP3: Render My Day panel
+    renderMyDayPanel(overdueTasks, todayTasks);
 
     document.getElementById('count-pta').innerText = counts.PTA;
     document.getElementById('count-eng').innerText = counts.English;
@@ -2275,10 +3593,6 @@
     document.getElementById('count-badge-english').innerText = counts.English;
     document.getElementById('count-badge-dhoy').innerText = counts.DHOY;
     document.getElementById('count-badge-house').innerText = counts.House;
-
-    if (todayCount === 0) {
-      todayContainer.innerHTML = '<div style="font-size:14px; color:#1e40af; font-weight:600;">🎉 Clear schedule for today! No pending items due.</div>';
-    }
 
     document.getElementById('waiting-count').innerText = waitingCount;
     document.getElementById('waiting-banner').style.display = waitingCount > 0 ? 'block' : 'none';
@@ -2297,11 +3611,32 @@
     attachDragListeners();
   }
 
-  setInterval(() => {
+  // --- WP8: Visibility-aware 30s Timetable Refresh ---
+  let timetableTicker = null;
+
+  function runPeriodicTick() {
+    if (document.visibilityState !== 'visible') return;
     todayStr = getTodayLocalStr();
     renderTimetable();
     document.getElementById('current-date').innerText = formatDateShort(todayStr);
-  }, 30000);
+  }
+
+  function startTimetableTicker() {
+    if (timetableTicker) clearInterval(timetableTicker);
+    timetableTicker = setInterval(runPeriodicTick, 30000);
+  }
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') {
+      runPeriodicTick();
+      startTimetableTicker();
+    } else if (timetableTicker) {
+      clearInterval(timetableTicker);
+      timetableTicker = null;
+    }
+  });
+
+  startTimetableTicker();
 
   // Restore saved UI state on boot
   renderStickyNotes();
@@ -2311,6 +3646,7 @@
   setFocusMode(currentFocusMode, null);
   setFilter(currentFilter, null);
   updateSortButtonUI();
+  updateMyDayCollapseUI();
   document.getElementById('archive-toggle-text').innerText = showCompleted ? "Hide Completed Tasks" : "Show Completed / Archive";
   checkAuthSession();
 </script>
