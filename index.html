@@ -1253,7 +1253,7 @@
    * - WP3: Replaced flat Due Today banner with collapsible "My Day" period-merged agenda (Overdue, Timetable Slots + Duties, Today No Time).
    * - WP4: Added optional dueTime, estimatedMinutes ("Fits in free period" filter), priority tier synced with traffic lights, and age chip on undated tasks.
    * - WP5: Extended search bar across tasks, affirmations, sticky notes, and school events with an interactive Search Results panel.
-   * - WP6: Added cloud-synced school_events table with fallback seed, inline Add/Delete event controls, realtime subscription, and .ics calendar export.
+   * - WP6: Added cloud-synced school_events table with updated Dec 2026–Jul 2027 fallback seed, inline Add/Delete event controls, realtime subscription, and .ics calendar export.
    * - WP7: Added live "Now:" timetable strip, duty 10-min Reminder button via Notification API, and "Jump to current week" link.
    * - WP8: Added aria-labels to icon buttons, task card keyboard shortcuts (Enter/x/s), visibility-paused 30s interval, DOM-diff card skipping, and print unhide rules.
    * - WP9: Documented required Supabase RLS policies and added persistent red toast detection for RLS (42501 / row-level security) errors.
@@ -1261,6 +1261,7 @@
    *
    * REQUIRED SUPABASE SQL MIGRATIONS & RLS VERIFICATION:
    *   alter table affirmations add column if not exists created_at timestamptz default now();
+   *   alter table tasks add column if not exists completed_date date;
    *   alter table tasks add column if not exists updated_at timestamptz default now();
    *   alter table tasks add column if not exists due_time text;
    *   alter table tasks add column if not exists estimated_minutes integer;
@@ -1515,34 +1516,31 @@
   const lastRenderedCardHash = {};
 
   const seedSchoolEvents = [
-    { id: 1001, date: "2026-10-05", title: "SWT Meeting / Coffee Meeting F.1 & 2 / HKSSF Swimming" },
-    { id: 1002, date: "2026-10-06", title: "KMS Survey (F.4) / Coffee Meeting F.3-6 / HKSSF Swimming" },
-    { id: 1003, date: "2026-10-07", title: "Assembly / 1st Progress Report LOA & Effort Grade Input" },
-    { id: 1004, date: "2026-10-08", title: "Inter-house Badminton Competition (After School)" },
-    { id: 1005, date: "2026-10-09", title: "PTA Teachers Meeting Presentation & Australia Study Tour" },
-    { id: 1006, date: "2026-10-10", title: "Admission Briefing (Back-up Day) / UK Study Tour" },
-    { id: 1007, date: "2026-10-12", title: "Student Council Campaign Day" },
-    { id: 1008, date: "2026-10-13", title: "Student Council Campaign Day" },
-    { id: 1009, date: "2026-10-14", title: "Life-wide Learning Week (F.1-F.6)" },
-    { id: 1010, date: "2026-10-15", title: "Life-wide Learning Week (F.1-F.6)" },
-    { id: 1011, date: "2026-10-16", title: "Life-wide Learning Week (F.1-F.6)" },
-    { id: 1012, date: "2026-10-23", title: "1st Progress Report SEQTA Release" },
-    { id: 1013, date: "2026-10-26", title: "Student-Teacher Conference (PM)" },
-    { id: 1014, date: "2026-10-27", title: "Student-Teacher Conference (PM) / KMS Survey (F.3)" },
-    { id: 1015, date: "2026-10-28", title: "Assembly / Academic Meeting / Student Council Debate" },
-    { id: 1016, date: "2026-10-30", title: "Parent-Teacher Conference (Whole Day)" },
-    { id: 1017, date: "2026-10-31", title: "Parent-Teacher Conference (Whole Day)" },
-    { id: 1018, date: "2026-11-02", title: "HKSSF Cross Country / Student Council Election" },
-    { id: 1019, date: "2026-11-03", title: "Inter-house Volleyball Competition (Lunch) / Student Council Election" },
-    { id: 1020, date: "2026-11-04", title: "Department Meeting / Inter-house Volleyball Competition (Lunch)" },
-    { id: 1021, date: "2026-11-05", title: "International Fun Fair Preparation (Half Day School)" },
-    { id: 1022, date: "2026-11-06", title: "International Fun Fair 2026 / PTA EXCO Meeting" },
-    { id: 1023, date: "2026-11-07", title: "Staff Development Day (No School for Students)" },
-    { id: 1024, date: "2026-11-09", title: "SWT Meeting / Inter-house Volleyball Competition (Lunch)" },
-    { id: 1025, date: "2026-11-10", title: "KMS Survey (F.2)" },
-    { id: 1026, date: "2026-11-11", title: "Assembly / Casual Dress Day (Watoto)" },
-    { id: 1027, date: "2026-11-12", title: "Inter-house Drama Competition (After School)" },
-    { id: 1028, date: "2026-11-13", title: "Influenza Seasonal Vaccination" }
+    { id: 2001, date: "2026-12-14", title: "Inter-house Football Competition (Lunch) / Beijing Study Tour" },
+    { id: 2002, date: "2026-12-15", title: "Inter-house Football Competition (Lunch) / Beijing Study Tour" },
+    { id: 2003, date: "2026-12-16", title: "Inter-house Football Competition (Lunch) / Beijing Study Tour" },
+    { id: 2004, date: "2026-12-17", title: "Inter-house Girls Football Competition (Lunch) / Deadline for setters to check sample exam papers" },
+    { id: 2005, date: "2026-12-18", title: "Christmas Party, Christmas Service & Parade (Half School Day) / Staff Lunch" },
+    { id: 2006, date: "2026-12-19", title: "Christmas & New Year Holiday" },
+    { id: 2007, date: "2027-01-05", title: "Submission of HKDSE SBA - ERL" },
+    { id: 2008, date: "2027-01-06", title: "HKDSE & GCE Information Evening / Mid-Year Exams" },
+    { id: 2009, date: "2027-01-26", title: "Exam Paper Review / Coffee Meeting F.1 & 2" },
+    { id: 2010, date: "2027-01-28", title: "Exam Paper Review / Staff CNY Dinner" },
+    { id: 2011, date: "2027-02-12", title: "Chinese New Year Holiday (Ends)" },
+    { id: 2012, date: "2027-02-14", title: "Start of Semester II / Academic Meeting" },
+    { id: 2013, date: "2027-03-01", title: "1st Semester Report: Checking and update" },
+    { id: 2014, date: "2027-03-08", title: "Sports Day" },
+    { id: 2015, date: "2027-03-12", title: "Parent-Teacher Conference (All Forms)" },
+    { id: 2016, date: "2027-03-24", title: "Drama Production - Sound of Music" },
+    { id: 2017, date: "2027-04-07", title: "SWT Meeting" },
+    { id: 2018, date: "2027-04-19", title: "IGCSE/ AS Art & Design Practical Exam / HKDSE - ELit" },
+    { id: 2019, date: "2027-05-01", title: "Labour Day Holiday" },
+    { id: 2020, date: "2027-05-06", title: "Swimming Gala" },
+    { id: 2021, date: "2027-05-26", title: "Staff Development Day (No School for Students)" },
+    { id: 2022, date: "2027-06-05", title: "Final Examinations" },
+    { id: 2023, date: "2027-06-19", title: "Graduation Day [Counted]" },
+    { id: 2024, date: "2027-06-28", title: "Enrichment Week" },
+    { id: 2025, date: "2027-07-01", title: "Hong Kong SAR Establishment Day Holiday" }
   ];
 
   let tasks = (JSON.parse(localStorage.getItem('teacher_dashboard_tasks_v17')) || []).map(r => dbRowToTask(r));
