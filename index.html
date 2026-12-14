@@ -25,7 +25,7 @@
       --color-eng-13: #16a34a;
       --color-eng-23: #0284c7;
       --color-eng-26: #0891b2;
-      --color-eng-32: #d97706;
+      --color-eng-32: #ccae9f;
       --color-eng-42: #e11d48;
 
       /* Status Colors */
@@ -263,13 +263,13 @@
 
     .sticky-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
       gap: 14px;
     }
 
     .sticky-note {
-      background: #fef08a;
-      border: 1px solid #fde047;
+      background: #fce7f3;
+      border: 1px solid #f9a8d4;
       border-radius: 10px;
       padding: 12px;
       min-height: 155px;
@@ -282,9 +282,17 @@
     }
 
     .sticky-note:hover { transform: translateY(-2px); }
-    .sticky-note.color-pink { background: #fce7f3; border-color: #fbcfe8; }
-    .sticky-note.color-blue { background: #e0f2fe; border-color: #bae6fd; }
-    .sticky-note.color-green { background: #dcfce7; border-color: #bbf7d0; }
+
+    /* Duty & Class Matched Sticky Note Colors */
+    .sticky-note.color-pink   { background: #fce7f3; border-color: #f9a8d4; } /* 4.2 */
+    .sticky-note.color-green  { background: #dcfce7; border-color: #86efac; } /* 1.3 Light Green */
+    .sticky-note.color-taupe  { background: #ccae9f; border-color: #b59281; } /* 3.2 #ccae9f */
+    .sticky-note.color-blue   { background: #e0f2fe; border-color: #7dd3fc; } /* 2.3 Blue */
+    .sticky-note.color-cyan   { background: #cffafe; border-color: #67e8f9; } /* 2.6 Cyan */
+    .sticky-note.color-orange { background: #ffedd5; border-color: #fdba74; } /* DHOY Orange */
+    .sticky-note.color-purple { background: #f3e8ff; border-color: #d8b4fe; } /* Morrison Purple */
+    .sticky-note.color-lime   { background: #ecfccb; border-color: #bef264; } /* PTA Lime */
+    .sticky-note.color-yellow { background: #fef08a; border-color: #fde047; } /* Legacy fallback */
 
     .sticky-note-top {
       display: flex;
@@ -297,16 +305,19 @@
     .sticky-color-dots {
       display: flex;
       gap: 5px;
+      flex-wrap: wrap;
     }
 
     .color-dot-btn {
-      width: 12px;
-      height: 12px;
+      width: 14px;
+      height: 14px;
       border-radius: 50%;
-      border: 1px solid rgba(0,0,0,0.2);
+      border: 1.5px solid rgba(0,0,0,0.25);
       cursor: pointer;
       padding: 0;
+      transition: transform 0.1s ease;
     }
+    .color-dot-btn:hover { transform: scale(1.2); }
 
     .sticky-textarea {
       width: 100%;
@@ -316,7 +327,8 @@
       resize: none;
       font-family: inherit;
       font-size: 13.5px;
-      color: #1f2937;
+      color: #111827;
+      font-weight: 500;
       line-height: 1.4;
       outline: none;
     }
@@ -327,7 +339,7 @@
       align-items: center;
       margin-top: 8px;
       padding-top: 6px;
-      border-top: 1px dashed rgba(0,0,0,0.12);
+      border-top: 1px dashed rgba(0,0,0,0.15);
     }
 
     .sticky-mini-btn {
@@ -390,7 +402,7 @@
     .cell-13 { background: #dcfce7; font-weight: 800; color: #14532d; }
     .cell-23 { background: #e0f2fe; font-weight: 800; color: #075985; }
     .cell-26 { background: #cffafe; font-weight: 800; color: #155e75; }
-    .cell-32 { background: #fef3c7; color: #78350f; font-weight: 800; }
+    .cell-32 { background: #ccae9f; color: #291811; font-weight: 800; }
     .cell-42 { background: #ffe4e6; color: #881337; font-weight: 800; }
     .cell-ctp { background: #fef9c3; font-weight: 800; }
     .cell-pshe { background: #f3f4f6; font-style: italic; font-weight: 600; }
@@ -556,7 +568,7 @@
     .class-tag.tag-class-13 { background: var(--color-eng-13); }
     .class-tag.tag-class-23 { background: var(--color-eng-23); }
     .class-tag.tag-class-26 { background: var(--color-eng-26); }
-    .class-tag.tag-class-32 { background: var(--color-eng-32); }
+    .class-tag.tag-class-32 { background: var(--color-eng-32); color: #291811; }
     .class-tag.tag-class-42 { background: var(--color-eng-42); }
     .class-tag.tag-PTA { background: var(--color-pta); }
     .class-tag.tag-DHOY { background: var(--color-dhoy); }
@@ -642,7 +654,7 @@
     .stamp-btn { background: #dcfce7; color: #15803d; font-weight: 700; }
     .stamp-btn:hover { background: #bbf7d0; }
 
-    /* WP2 Toast Component */
+    /* Toast Component */
     .toast-container {
       position: fixed;
       bottom: 22px;
@@ -677,7 +689,7 @@
     .toast-warn { background: #d97706; }
     .toast-error { background: #dc2626; }
 
-    /* WP1 Affirmation timestamp chip */
+    /* Affirmation timestamp chip */
     .aff-time-chip {
       display: inline-block;
       font-size: 11.5px;
@@ -686,7 +698,7 @@
       font-weight: 500;
     }
 
-    /* WP3 My Day Panel */
+    /* My Day Panel */
     .my-day-header {
       display: flex;
       justify-content: space-between;
@@ -773,7 +785,7 @@
       margin-bottom: 6px;
     }
 
-    /* WP5 Global Search Results */
+    /* Global Search Results */
     .search-results-card {
       background: #ffffff;
       border: 2px solid #3b82f6;
@@ -818,7 +830,7 @@
       transform: scale(1.03);
     }
 
-    /* WP6 School Events Add Form & Delete Button */
+    /* School Events Add Form & Delete Button */
     .event-del-btn {
       background: none;
       border: none;
@@ -859,7 +871,7 @@
       cursor: pointer;
     }
 
-    /* WP7 Timetable Now Strip, Duty Remind & Jump Link */
+    /* Timetable Now Strip, Duty Remind & Jump Link */
     .tt-now-strip {
       background: #eff6ff;
       border: 1px solid #bfdbfe;
@@ -906,7 +918,7 @@
 </head>
 <body>
 
-<!-- WP2 Non-blocking Toast Container -->
+<!-- Non-blocking Toast Container -->
 <div class="toast-container" id="toast-container" aria-live="polite"></div>
 
 <!-- Standard Email & Password Login Overlay -->
@@ -1096,7 +1108,7 @@
     <div class="sticky-grid" id="sticky-grid"></div>
   </div>
 
-  <!-- Side-by-Side Top Alert Banners (WP3 My Day + Waiting + Stale) -->
+  <!-- Side-by-Side Top Alert Banners (My Day + Waiting + Stale) -->
   <div class="top-banner-grid">
     <div class="today-banner" id="today-banner">
       <div class="my-day-header" onclick="toggleMyDayPanel()">
@@ -1120,7 +1132,7 @@
     </div>
   </div>
 
-  <!-- Events Calendar Section (WP6 Cloud-Synced + Add Event) -->
+  <!-- Events Calendar Section -->
   <div class="events-grid" id="events-section">
     <div class="events-box">
       <h4>📌 School Events Today</h4>
@@ -1137,7 +1149,7 @@
     </div>
   </div>
 
-  <!-- Full Week Timetable Visual (WP6 ICS Export + WP7 Now Strip & Jump Link) -->
+  <!-- Full Week Timetable Visual -->
   <div class="timetable-card" id="timetable-section">
     <div class="tt-header">
       <h3>📚 Teaching & Duty Schedule — <span id="week-label" style="color:var(--primary);">Week A</span></h3>
@@ -1217,7 +1229,7 @@
     </div>
   </div>
 
-  <!-- WP5 Global Search Results Section -->
+  <!-- Global Search Results Section -->
   <div class="search-results-card" id="search-results-section" style="display: none;">
     <h3>🔎 Search Results</h3>
     <div id="search-results-container"></div>
@@ -1289,7 +1301,7 @@
     "2027-06-14"  // Wk 35
   ]);
 
-  // --- WP2 & WP9: Non-blocking Toast & RLS / Missing Column Error Helper ---
+  // --- Non-blocking Toast & RLS / Missing Column Error Helper ---
   const toastThrottleMap = {};
 
   function showToast(message, variant = 'info', persistent = false) {
@@ -1404,7 +1416,6 @@
   function detectCurrentWeek(targetDate = new Date()) {
     const d = new Date(targetDate.getFullYear(), targetDate.getMonth(), targetDate.getDate());
     const day = d.getDay(); // 0=Sun .. 6=Sat
-    // Find Monday of target date's week (Sat/Sun look ahead to upcoming Monday)
     const diffToMon = day === 0 ? 1 : (day === 6 ? 2 : 1 - day);
     const mon = new Date(d.getFullYear(), d.getMonth(), d.getDate() + diffToMon);
     const monStr = [
@@ -1436,7 +1447,7 @@
     return `${weekday} ${day} ${month}, ${time}`;
   }
 
-  // --- WP2: Pure snake_case <-> camelCase Mapping Functions for Tasks ---
+  // --- Pure snake_case <-> camelCase Mapping Functions for Tasks ---
   function dbRowToTask(row, existingLocal = null) {
     const base = existingLocal ? { ...existingLocal } : {};
     const mapped = { ...base };
@@ -1556,7 +1567,7 @@
 
   const legacyPad = localStorage.getItem('teacher_dashboard_scratchpad');
   if (legacyPad && legacyPad.trim() && stickyNotes.length === 0) {
-    stickyNotes.push({ id: Date.now(), text: legacyPad.trim(), color: 'yellow' });
+    stickyNotes.push({ id: Date.now(), text: legacyPad.trim(), color: 'pink' });
     localStorage.setItem('teacher_dashboard_stickies_v1', JSON.stringify(stickyNotes));
     localStorage.removeItem('teacher_dashboard_scratchpad');
   }
@@ -1674,7 +1685,7 @@
         renderAffirmations();
       }
 
-      // 4. Load School Events (WP6)
+      // 4. Load School Events
       const { data: eventData, error: eventError } = await supabaseClient
         .from('school_events')
         .select('*')
@@ -1713,7 +1724,6 @@
           const existing = idx !== -1 ? tasks[idx] : null;
           const incomingTask = dbRowToTask(payload.new, existing);
 
-          // WP2: Last-write-wins by updated_at timestamp
           if (existing && existing.updatedAt && incomingTask.updatedAt) {
             const localTime = Date.parse(existing.updatedAt);
             const incomingTime = Date.parse(incomingTask.updatedAt);
@@ -1727,7 +1737,6 @@
 
           localStorage.setItem('teacher_dashboard_tasks_v17', JSON.stringify(tasks));
 
-          // WP2: Skip re-render while user is actively typing in this task's notes textarea
           if (isNotesTextareaFocusedForTask(incomingTask.id)) {
             deferredRenderAfterBlur = true;
             return;
@@ -1825,8 +1834,19 @@
 
   // --- Sticky Notes Board ---
 
+  const STICKY_COLOR_TO_ROLE = {
+    pink: 'ENG-4.2',
+    green: 'ENG-1.3',
+    taupe: 'ENG-3.2',
+    blue: 'ENG-2.3',
+    cyan: 'ENG-2.6',
+    orange: 'DHOY',
+    purple: 'House',
+    lime: 'PTA'
+  };
+
   async function addStickyNote() {
-    const note = { id: Date.now(), text: '', color: 'yellow' };
+    const note = { id: Date.now(), text: '', color: 'pink' };
     stickyNotes.push(note);
     localStorage.setItem('teacher_dashboard_stickies_v1', JSON.stringify(stickyNotes));
     renderStickyNotes();
@@ -1900,7 +1920,7 @@
     const lines = note.text.trim().split('\n');
     document.getElementById('sticky-convert-id').value = id;
     document.getElementById('sticky-task-title').value = lines[0];
-    document.getElementById('sticky-task-role').value = 'PTA';
+    document.getElementById('sticky-task-role').value = STICKY_COLOR_TO_ROLE[note.color] || 'PTA';
     document.getElementById('sticky-task-worktype').value = 'Admin & Paperwork';
     document.getElementById('sticky-task-stakeholder').value = '';
     document.getElementById('sticky-task-date').value = '';
@@ -1969,14 +1989,18 @@
     stickyNotes.forEach(note => {
       const card = document.createElement('div');
       card.id = `sticky-card-${note.id}`;
-      card.className = `sticky-note color-${note.color || 'yellow'}`;
+      card.className = `sticky-note color-${note.color || 'pink'}`;
       card.innerHTML = `
         <div class="sticky-note-top">
           <div class="sticky-color-dots">
-            <button class="color-dot-btn" style="background:#fef08a;" aria-label="Yellow sticky color" title="Yellow" onclick="changeStickyColor(${note.id}, 'yellow')"></button>
-            <button class="color-dot-btn" style="background:#fce7f3;" aria-label="Pink sticky color" title="Pink" onclick="changeStickyColor(${note.id}, 'pink')"></button>
-            <button class="color-dot-btn" style="background:#e0f2fe;" aria-label="Blue sticky color" title="Blue" onclick="changeStickyColor(${note.id}, 'blue')"></button>
-            <button class="color-dot-btn" style="background:#dcfce7;" aria-label="Green sticky color" title="Green" onclick="changeStickyColor(${note.id}, 'green')"></button>
+            <button class="color-dot-btn" style="background:#f9a8d4;" aria-label="Color 1" onclick="changeStickyColor(${note.id}, 'pink')"></button>
+            <button class="color-dot-btn" style="background:#86efac;" aria-label="Color 2" onclick="changeStickyColor(${note.id}, 'green')"></button>
+            <button class="color-dot-btn" style="background:#ccae9f;" aria-label="Color 3" onclick="changeStickyColor(${note.id}, 'taupe')"></button>
+            <button class="color-dot-btn" style="background:#7dd3fc;" aria-label="Color 4" onclick="changeStickyColor(${note.id}, 'blue')"></button>
+            <button class="color-dot-btn" style="background:#67e8f9;" aria-label="Color 5" onclick="changeStickyColor(${note.id}, 'cyan')"></button>
+            <button class="color-dot-btn" style="background:#f97316;" aria-label="Color 6" onclick="changeStickyColor(${note.id}, 'orange')"></button>
+            <button class="color-dot-btn" style="background:#9333ea;" aria-label="Color 7" onclick="changeStickyColor(${note.id}, 'purple')"></button>
+            <button class="color-dot-btn" style="background:#65a30d;" aria-label="Color 8" onclick="changeStickyColor(${note.id}, 'lime')"></button>
           </div>
           <button class="sticky-mini-btn" aria-label="Delete sticky note" title="Delete sticky" onclick="deleteStickyNote(${note.id})">✕</button>
         </div>
@@ -2077,7 +2101,7 @@
     syncSingleTaskToSupabase(task);
   }
 
-  // --- WP4: Traffic Light & Priority Tier Sync ---
+  // --- Traffic Light & Priority Tier Sync ---
 
   function getTrafficState(task) {
     if (task.status === 'completed') return 'done';
@@ -2128,7 +2152,7 @@
     syncSingleTaskToSupabase(task);
   }
 
-  // --- Timetable, Free Period Detection (WP4), Now Strip & Duty Reminders (WP7) ---
+  // --- Timetable, Free Period Detection, Now Strip & Duty Reminders ---
 
   const timetableData = {
     A: [
@@ -2378,7 +2402,7 @@
     table.innerHTML = html;
   }
 
-  // --- WP6: School Events Cloud Sync + Add/Delete + Week ICS Export ---
+  // --- School Events Cloud Sync + Add/Delete + Week ICS Export ---
 
   async function addSchoolEvent() {
     const dateInput = document.getElementById('new-event-date');
@@ -2489,7 +2513,6 @@
       'CALSCALE:GREGORIAN'
     ];
 
-    // 1. Next 7 days of school events as all-day VEVENTs
     schoolEvents.forEach(ev => {
       const eDate = parseLocalDate(ev.date);
       if (!eDate) return;
@@ -2510,7 +2533,6 @@
       }
     });
 
-    // 2. Today's timetable slots as timed VEVENTs
     const todaySlots = getTodayTimetableSlots(currentWeekView);
     todaySlots.forEach((slot, idx) => {
       if (!slot.label || slot.label === 'RECESS') return;
@@ -2549,7 +2571,7 @@
     }
   }
 
-  // --- WP1: Affirmations with Auto-Timestamp & Ascending Sort ---
+  // --- Affirmations with Auto-Timestamp & Ascending Sort ---
 
   async function addAffirmation() {
     const singleInput = document.getElementById('aff-single-input');
@@ -2620,7 +2642,7 @@
     });
   }
 
-  // --- WP3: "My Day" Panel ---
+  // --- "My Day" Panel ---
 
   function toggleMyDayPanel() {
     myDayCollapsed = !myDayCollapsed;
@@ -2654,7 +2676,6 @@
 
     let html = '';
 
-    // Group A: Overdue
     if (overdueTasks.length > 0) {
       html += `<div class="my-day-group-title overdue-hdr">🚨 Overdue (${overdueTasks.length})</div>`;
       overdueTasks.forEach(t => {
@@ -2669,7 +2690,6 @@
       });
     }
 
-    // Group B: Timetable Slots (with attached dueTime tasks + duties)
     const attachedTaskIds = new Set();
     if (visibleSlots.length > 0) {
       html += `<div class="my-day-group-title">🗓️ Today's Periods & Duties (Week ${activeWeek})</div>`;
@@ -2707,7 +2727,6 @@
       });
     }
 
-    // Group C: Today — no time set (or outside timetable slots)
     const unattachedToday = todayTasks.filter(t => !attachedTaskIds.has(t.id));
     if (unattachedToday.length > 0) {
       html += `<div class="my-day-group-title">📌 Today — No Time Set (${unattachedToday.length})</div>`;
@@ -2730,7 +2749,7 @@
     updateMyDayCollapseUI();
   }
 
-  // --- WP5: Search Across All Collections ---
+  // --- Search Across All Collections ---
 
   function scrollToStickyNote(id) {
     const card = document.getElementById(`sticky-card-${id}`);
@@ -3162,7 +3181,7 @@
     });
   }
 
-  // --- WP2 & WP10: Export & Import with Schema Version, Flush & Counts Toast ---
+  // --- Export & Import ---
 
   function exportData() {
     flushFocusedNotesTextarea();
@@ -3242,7 +3261,6 @@
           return t;
         });
 
-        // Merge by ID without auto-deleting existing DB rows
         const taskMap = new Map(tasks.map(t => [t.id, t]));
         normalizedTasks.forEach(t => taskMap.set(t.id, t));
         tasks = Array.from(taskMap.values());
@@ -3285,7 +3303,7 @@
     reader.readAsText(file);
   }
 
-  // --- WP8: Card Keyboard Navigation & Display Hash ---
+  // --- Card Keyboard Navigation & Display Hash ---
 
   function handleTaskCardKeydown(e, id) {
     if (e.target && (e.target.tagName === 'TEXTAREA' || e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT')) {
@@ -3356,7 +3374,6 @@
     const dueTimeHtml = task.date && task.dueTime ? ` <span style="color:#1d4ed8;">⏰ ${escapeHtml(task.dueTime)}</span>` : '';
     const estMinsHtml = task.estimatedMinutes ? `<span class="est-time-chip">~${task.estimatedMinutes}m</span>` : '';
 
-    // WP4: Visible age chip on cards with no due date (not completed)
     let ageChipHtml = '';
     if (!task.date && task.status !== 'completed') {
       const createdDT = task.createdDate ? parseLocalDate(task.createdDate) : new Date();
@@ -3433,7 +3450,6 @@
     const searchQuery = document.getElementById('search-bar').value;
     const searchLower = searchQuery.toLowerCase();
 
-    // WP5: Render global search results above role sections when query is non-empty
     renderGlobalSearchResults(searchQuery);
 
     const waitingContainer = document.getElementById('waiting-container');
@@ -3450,7 +3466,6 @@
       urgent: document.getElementById('urgent-container')
     };
 
-    // Preserve existing role card DOM nodes for WP8 diff-skipping
     const existingRoleCardsById = {};
     ['PTA', 'English', 'DHOY', 'House'].forEach(roleKey => {
       const cont = containers[roleKey];
@@ -3536,7 +3551,6 @@
       if (currentFilter !== 'ALL' && task.role !== currentFilter) return;
       if (!showCompleted && task.status === 'completed') return;
 
-      // WP4: "Fits in free period" filter
       if (filterFreePeriodOnly) {
         if (!nextFreeMins || !task.estimatedMinutes || task.estimatedMinutes > nextFreeMins) {
           return;
@@ -3552,7 +3566,6 @@
       const isDueDateNear = task.date && (parseLocalDate(task.date) - liveNow) / (1000 * 60 * 60 * 24) <= 3 && task.status !== 'completed';
       const isUrgent = task.isUrgent || task.priority === 'blocking' || isDueDateNear;
 
-      // WP8: Reuse existing DOM node if display hash hasn't changed
       const newHash = computeTaskDisplayHash(task, isUrgent, sortMode);
       let card = existingRoleCardsById[task.id];
 
@@ -3588,7 +3601,6 @@
       }
     });
 
-    // WP3: Render My Day panel
     renderMyDayPanel(overdueTasks, todayTasks);
 
     document.getElementById('count-pta').innerText = counts.PTA;
@@ -3618,7 +3630,7 @@
     attachDragListeners();
   }
 
-  // --- WP8: Visibility-aware 30s Timetable Refresh ---
+  // --- Visibility-aware 30s Timetable Refresh ---
   let timetableTicker = null;
 
   function runPeriodicTick() {
